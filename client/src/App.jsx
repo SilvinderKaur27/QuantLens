@@ -358,6 +358,7 @@ function App() {
   const rsi = getIndicator(trend, ["rsi", "rsi14", "rsi_14", "RSI"]);
   const macd = getIndicator(trend, ["macd", "macdLine", "macd_line"]);
   const macdSignalLine = getIndicator(trend, [
+    "macdSignal",
     "macdSignalLine",
     "macd_signal_line",
     "signalLine",
@@ -370,11 +371,13 @@ function App() {
     "macd_hist",
   ]);
 
-  const volatility = pick(options, [
-    "volatility",
-    "volatility_percent",
-    "sigma",
-  ]);
+  // API: assumptions.volatility is an annualised decimal (0.2503); the card shows percent.
+  const volatilityDecimal = numberOrNull(options?.assumptions?.volatility);
+  const volatility =
+    volatilityDecimal !== null
+      ? volatilityDecimal * 100
+      : pick(options, ["volatility_percent", "volatility", "sigma"]);
+  const volatilitySource = options?.assumptions?.volatility_source ?? null;
 
   const priceRows = getPriceRows(data?.stock ?? {}).slice(-5).reverse();
 
@@ -707,11 +710,11 @@ function App() {
                     : `${formatNumber(volatility, 2)}%`
                 }
                 note={
-                  options?.price_source === "user"
+                  volatilitySource === "user-supplied volatility"
                     ? "User-supplied override"
-                    : options?.price_source === "historical"
-                      ? "Historical volatility"
-                      : "Source label depends on API response"
+                    : volatilitySource
+                      ? `${volatilitySource[0].toUpperCase()}${volatilitySource.slice(1)}`
+                      : "Source not reported"
                 }
               />
               <MetricCard

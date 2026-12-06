@@ -52,6 +52,11 @@ async function buildReport(input, services, opts = {}) {
   const outlook = { stock: by.technical?.outlook || null, market: by.marketRisk?.benchmarkOutlook || null };
   const synthesis = await synthesize({ agents, conflicts, outlook: outlook.stock, llm: services.llm });
 
+  // Raw provider errors: server logs and meta.debug only, never in agent/synthesis fields.
+  const debug = [];
+  for (const a of agents) if (a._debug) { debug.push(...a._debug); delete a._debug; }
+  if (synthesis._debug) { debug.push(...synthesis._debug); delete synthesis._debug; }
+
   const completed = agents.filter((a) => a.status === "completed").map((a) => a.agentName);
   const notCompleted = agents.filter((a) => a.status !== "completed").map((a) => ({ agent: a.agentName, status: a.status }));
   const baseUncertainty = by.technical?.uncertainty || {
@@ -102,6 +107,7 @@ async function buildReport(input, services, opts = {}) {
       promptVersion: { synthesis: synthesisPrompt.VERSION, events: eventsPrompt.VERSION },
       latencyMs, mode: synthesis.mode, generatedAt,
       stale: agents.some((a) => a.stale === true),
+      ...(debug.length ? { debug } : {}),
     },
   };
 }

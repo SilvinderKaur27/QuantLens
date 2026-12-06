@@ -140,7 +140,10 @@ test("news agent: no LLM -> partial, no findings; no articles -> completed with 
   assert.ok(contract(noLlm).ok && contract(none).ok);
 });
 
-test("news agent: LLM exception isolated as failed result", async () => {
-  const a = await runNewsAgent(baseInput, { analytics: fakeAnalytics(), llm: fakeLLM([new Error("quota")]) });
-  assert.equal(a.status, "failed");
+test("news agent: LLM exception with articles retrieved -> partial with a safe message", async () => {
+  const a = await runNewsAgent(baseInput, { analytics: fakeAnalytics(), llm: fakeLLM([new Error("boom secret detail")]) });
+  assert.equal(a.status, "partial");
+  assert.ok(a.articles.length > 0);
+  assert.ok(a.warnings.includes("AI service unavailable; rule-based summary shown."));
+  assert.ok(!JSON.stringify(a.warnings).includes("secret"));
 });

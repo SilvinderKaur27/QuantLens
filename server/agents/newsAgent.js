@@ -1,5 +1,6 @@
 // Findings come ONLY from validated event records (verbatim excerpt verified).
 const { ClaimBuilder, result, failed, skipped, cleanMetrics } = require("../lib/agentResult");
+const { userMessage, debugRecord } = require("../lib/llmErrors");
 const { extractEvents } = require("../lib/events");
 
 const NAME = "news";
@@ -21,7 +22,16 @@ async function runNewsAgent(input = {}, services = {}) {
         warnings: [...warnings, "Event extraction unavailable (no LLM configured); articles retrieved but no events were validated."],
         metrics: { articlesRetrieved: articles.length, eventsValidated: 0, eventsUnsupported: 0 }, events: [] });
     }
-    const ex = await extractEvents({ ticker, articles, llm: services.llm });
+    let ex;
+    try {
+      ex = await extractEvents({ ticker, articles, llm: services.llm });
+    } catch (llmError) {
+      // Only the LLM step failed: keep the retrieved articles and report a partial result with a safe message.
+      return result(NAME, { status: "partial", ticker, findings: [], claims: [], articles, events: [],
+        warnings: [...warnings, userMessage(llmError)],
+        metrics: { articlesRetrieved: articles.length, eventsValidated: 0, eventsUnsupported: 0 },
+        _debug: [debugRecord("newsAgent.extractEvents", llmError)] });
+    }
     const c = new ClaimBuilder(NAME);
     for (const ev of ex.validated) {
       c.add(`${ev.event_type.replace("_", " ")} event (${ev.sentiment}): "${ev.excerpt}" (${ev.source || "unknown source"}, ${String(ev.publishedAt).slice(0, 10)}).`,

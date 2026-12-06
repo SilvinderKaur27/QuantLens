@@ -2,6 +2,7 @@
 // checks (numerical fidelity, claim-id validity). One retry with the error fed
 // back, then a deterministic template. mode is "llm" or "fallback", never silent.
 const prompts = require("../prompts/synthesis");
+const { userMessage, debugRecord } = require("../lib/llmErrors");
 const { checkFidelity } = require("../lib/fidelity");
 
 const MAX_STATEMENTS = 6;
@@ -88,6 +89,7 @@ async function synthesize({ agents, conflicts = [], outlook = null, llm, maxAtte
   }
   let feedback = null;
   const attemptsLog = [];
+  const debug = [];
   const metas = [];
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -108,16 +110,18 @@ async function synthesize({ agents, conflicts = [], outlook = null, llm, maxAtte
         checks.claimIds.uncited.length ? `Statements without any claim id: ${checks.claimIds.uncited.join(" | ")}` : null,
       ].filter(Boolean).join("\n");
     } catch (error) {
-      attemptsLog.push({ attempt, ok: false, error: error.message });
-      feedback = `The previous call failed: ${error.message}`;
+      attemptsLog.push({ attempt, ok: false, error: userMessage(error) });
+      debug.push(debugRecord(`synthesis attempt ${attempt}`, error));
+      feedback = "The previous call failed.";
       if (error.name === "LLMUnavailableError" || error.name === "LLMDeadlineError") break;
     }
   }
   const t = templateSynthesis(payload, agents, conflicts, outlook);
   const lastErr = attemptsLog.length && attemptsLog.every((a) => a.error) ? attemptsLog[attemptsLog.length - 1].error : null;
-  return { mode: "fallback", fallbackReason: lastErr ? `LLM call failed (deadline, quota or error): ${lastErr}`
+  return { mode: "fallback", fallbackReason: lastErr ? lastErr
       : `LLM output failed validation after ${attemptsLog.length} attempt(s).`,
-    ...base, attempts: attemptsLog.length, attemptsLog, ...t, checks: validate(t, payload), llmMeta: metas };
+    ...base, attempts: attemptsLog.length, attemptsLog, ...t, checks: validate(t, payload), llmMeta: metas,
+    ...(debug.length ? { _debug: debug } : {}) };
 }
 
 module.exports = { synthesize, buildPayload, validate, templateSynthesis };
