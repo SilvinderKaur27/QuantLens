@@ -1,3 +1,6 @@
+// LEGACY - DO NOT CITE. Pre-protocol latency comparison (single LLM vs the early agent endpoint: latency and a completeness score, 3 tickers x 3 runs, no outcome labels).
+// It is not the S0-S4 benchmark and its saved results (server/evaluation/results/) are not evidence of anything about
+// accuracy or risk assessment. The authoritative benchmark is evaluation/ with results/ (see results/README.md).
 const fs = require("fs");
 const path = require("path");
 const { performance } = require("perf_hooks");
