@@ -110,11 +110,13 @@ async function synthesize({ agents, conflicts = [], outlook = null, llm, maxAtte
     } catch (error) {
       attemptsLog.push({ attempt, ok: false, error: error.message });
       feedback = `The previous call failed: ${error.message}`;
-      if (error.name === "LLMUnavailableError") break;
+      if (error.name === "LLMUnavailableError" || error.name === "LLMDeadlineError") break;
     }
   }
   const t = templateSynthesis(payload, agents, conflicts, outlook);
-  return { mode: "fallback", fallbackReason: `LLM output failed validation after ${attemptsLog.length} attempt(s).`,
+  const lastErr = attemptsLog.length && attemptsLog.every((a) => a.error) ? attemptsLog[attemptsLog.length - 1].error : null;
+  return { mode: "fallback", fallbackReason: lastErr ? `LLM call failed (deadline, quota or error): ${lastErr}`
+      : `LLM output failed validation after ${attemptsLog.length} attempt(s).`,
     ...base, attempts: attemptsLog.length, attemptsLog, ...t, checks: validate(t, payload), llmMeta: metas };
 }
 

@@ -66,3 +66,17 @@ def test_uncertainty_components_are_separate():
     assert u["conflictCount"] is None
     u2 = build_uncertainty({"price": 1}, classify_outlook({"price": 1}))
     assert u2["dataCompleteness"] == 0.25 and u2["indicatorAgreement"] is None
+
+
+@pytest.mark.parametrize("missing", ["price", "sma50", "rsi", "macdHistogram"])
+def test_t9_missing_indicator_adds_named_warning(missing):
+    trend = {"price": 110, "sma50": 100, "rsi": 60, "macdHistogram": 1.0}
+    full = classify_outlook(trend)
+    assert full["warnings"] == [] and full["score"] == 100
+    trend.pop(missing)
+    o = classify_outlook(trend)
+    assert any(f"'{missing}'" in w for w in o["warnings"])
+    assert o["score"] is None or o["score"] < full["score"]
+    u = build_uncertainty(trend, o)
+    assert missing in u["missingIndicators"] and any(f"'{missing}'" in w for w in u["warnings"])
+    assert u["dataCompleteness"] < 1

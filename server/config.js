@@ -14,7 +14,9 @@ module.exports = {
     analyticsMs: num(process.env.ANALYTICS_TIMEOUT_MS, 25000),
     newsMs: num(process.env.NEWS_TIMEOUT_MS, 45000),
     healthMs: 3000,
-    llmMs: num(process.env.LLM_TIMEOUT_MS, 60000),
+    llmMs: num(process.env.LLM_TIMEOUT_MS, 15000),
+    llmTotalMs: num(process.env.LLM_DEADLINE_MS, 25000),   // total budget for the LLM parts of one report
+    llmMaxRetryWaitMs: num(process.env.LLM_MAX_RETRY_WAIT_MS, 5000),
     agentMs: num(process.env.AGENT_TIMEOUT_MS, 90000),
   },
   retry: { retries: num(process.env.RETRIES, 2), baseMs: 400, factor: 2, maxMs: 4000 },

@@ -3,6 +3,7 @@ const config = require("../config");
 const { runAgents, overallStatusOf } = require("./runAnalysis");
 const { detectConflicts, THRESHOLDS } = require("./conflicts");
 const { synthesize } = require("./synthesizer");
+const { withDeadline } = require("../lib/llm");
 const synthesisPrompt = require("../prompts/synthesis");
 const eventsPrompt = require("../prompts/events");
 const { RULES: FUNDAMENTAL_RULES } = require("../agents/fundamentalAgent");
@@ -44,6 +45,7 @@ function newsRecencyDays(news, asOf) {
 
 async function buildReport(input, services, opts = {}) {
   const started = Date.now();
+  services = { ...services, llm: withDeadline(services.llm) };   // 25 s shared budget for event extraction + synthesis
   const agents = await runAgents(input, services, opts);
   const conflicts = detectConflicts(agents);
   const by = Object.fromEntries(agents.map((a) => [a.agentName, a]));

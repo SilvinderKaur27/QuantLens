@@ -21,7 +21,7 @@ as of 2026-12-06. All research numbers are preliminary (`docs/RESULTS_TABLES.md`
 | Sec. 7.5 | Evidence traceability and conflict reporting "planned, not built" | Built (claims with evidence references, deterministic conflict checker); evidence-support **rate not measured** |
 | Sec. 8.2 | NIFTY 50 as benchmark case; a stated liquidity rule chooses the stocks | Nine NSE large caps (RELIANCE, TCS, INFY, HDFCBANK, ICICIBANK, SBIN, ITC, LT, BHARTIARTL) fixed by the project beforehand; **no liquidity rule was run to choose them** (`evaluation/config.json` selectionRule; `results/universe_liquidity.csv` is descriptive only). ^NSEI is the market benchmark, not a case. LLM systems run on 120 of the 432 test cases; decision dates every 5 sessions |
 | Sec. 8.4 | S3 = four-agent system | Historical S3 is not run. **S3q** (quant-only agents, no news/fundamentals) is the historical stand-in; full S3, S2 and S4-A are forward-test only |
-| Table 9.1 | All tests "Not run", "pytest suite planned" | 254 offline tests pass; T1-T8 pass, T9 partial (`docs/TEST_RESULTS.md`) |
+| Table 9.1 | All tests "Not run", "pytest suite planned" | 260 offline tests pass; T1-T8 pass, T9 partial (`docs/TEST_RESULTS.md`) |
 | Table 10.1, 10.2 | Templates with "Not yet measured" | Filled for what was run (`docs/RESULTS_TABLES.md`); S2, S3, S4-A "not run", S4-C "not run" on test |
 | Sec. 10.4 | H1-H4 untested | H1 (event features): not testable on historical data, forward test only. H2 (S2 vs S3, evidence support): not tested. H3 (S3 vs S4-C, Brier): S4-C not run on test. H4: latency measured (median/p95), **cost not recorded** |
 | Sec. 11 | Limitations "planned mitigation" | Mitigations implemented: frozen protocol, point-in-time as-of layer, purge gap, calibration check (negative result); new limitations in `docs/LIMITATIONS.md` |
@@ -34,7 +34,7 @@ as of 2026-12-06. All research numbers are preliminary (`docs/RESULTS_TABLES.md`
 | Sec. 5-7 | Bollinger Bands, volume, momentum, support/resistance, Monte Carlo, implied volatility, put-call ratio/open interest, fundamentals, news agent: "Planned" | Built. Put-call ratio and open interest degrade to `available:false`; not tried against a live NSE chain |
 | Sec. 7 | News and Fundamental agents "planned" | Built (six-agent contract) |
 | Sec. 6 | Dashboard watchlist, news, evidence and history views "planned" | Backend routes built (`/api/watchlist`, `/api/news`, `/api/evidence`, `/api/reports`); **no UI for them** |
-| Sec. 9 | pytest and Postman planned | pytest in use (254 tests); Postman not used |
+| Sec. 9 | pytest and Postman planned | pytest in use (260 tests); Postman not used |
 | Sec. 10 | Expected: benchmark spec, scripts, saved records, comparison and ablation tables, confidence calibration | Exist, incomplete (see below). Calibration done for the alignment score; result is negative, so no probability is shown |
 | naming | StockLens vs QuantLens | Report says "QuantLens (formerly StockLens)"; README and UI brand text may still say StockLens |
 

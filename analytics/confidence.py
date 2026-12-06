@@ -52,7 +52,26 @@ def collect_signals(trend: dict) -> list:
     return votes
 
 
+EXPECTED_KEYS = ["price", "sma50", "rsi", "macdHistogram"]
+
+
+def missing_indicators(trend: dict) -> list:
+    t = trend or {}
+    return [k for k in EXPECTED_KEYS if _num(t.get(k)) is None]
+
+
+def missing_warnings(trend: dict) -> list:
+    return [f"Indicator '{k}' is missing; the alignment score is lowered or withheld accordingly."
+            for k in missing_indicators(trend)]
+
+
 def classify_outlook(trend: dict) -> dict:
+    out = _classify(trend)
+    out["warnings"] = missing_warnings(trend)
+    return out
+
+
+def _classify(trend: dict) -> dict:
     votes = collect_signals(trend or {})
     total = len(votes)
     bull = sum(1 for _, v in votes if v == "bullish")
@@ -88,7 +107,7 @@ def classify_outlook(trend: dict) -> dict:
 def build_uncertainty(trend: dict, outlook: dict, today=None, conflict_count=None) -> dict:
     """Separate uncertainty components (deliberately not blended into one number)."""
     t = trend or {}
-    expected_keys = ["price", "sma50", "rsi", "macdHistogram"]
+    expected_keys = EXPECTED_KEYS
     present = sum(1 for k in expected_keys if _num(t.get(k)) is not None)
 
     age = None
@@ -114,6 +133,8 @@ def build_uncertainty(trend: dict, outlook: dict, today=None, conflict_count=Non
         "dataCompleteness": round(present / len(expected_keys), 4),
         "dataRecencyDays": age,
         "indicatorAgreement": agreement,
+        "missingIndicators": missing_indicators(t),
+        "warnings": missing_warnings(t),
         "conflictCount": conflict_count,
         "notes": "Components are reported separately. conflictCount is filled by the report "
                  "pipeline (null when only the indicator outlook was computed).",

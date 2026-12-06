@@ -195,7 +195,7 @@ Faithfulness: numerical-fidelity failure rate S1 5%, S3q 0%, S4-B 0%; invalid cl
 
 ## 8. Tests
 
-Last full run (`npm test`, offline): analytics pytest 138, evaluation pytest 31, server node 75, evaluation node 10 = **254 passed, 0 failed**. Report Table 9.1 numbering follows `docs/SCOPE.md` Section 5 (details and file names in `docs/TEST_RESULTS.md`):
+Last full run (`npm test`, offline): analytics pytest 142, evaluation pytest 31, server node 77, evaluation node 10 = **260 passed, 0 failed**. Report Table 9.1 numbering follows `docs/SCOPE.md` Section 5 (details and file names in `docs/TEST_RESULTS.md`):
 
 | ID | Observed | Status |
 |---|---|---|
@@ -207,7 +207,7 @@ Last full run (`npm test`, offline): analytics pytest 138, evaluation pytest 31,
 | T6 rate 5% -> 0.05 | `server/test/rate.test.js` (added): `percentToDecimal(5) = 0.05` (moved to `client/src/rate.js`), `/api/report` and `/api/options` deliver 0.05 to the analytics service; Flask echoes 0.05. The dashboard form itself was not driven in a browser | pass |
 | T7 one agent fails | others preserved (throw and timeout) | pass |
 | T8 contract fields | JSON Schema check for all six agents, success and failure | pass |
-| T9 missing indicator | score lowered (fixed denominator 3) or null below two votes; no dedicated warning beyond `detail`, `signalsAvailable`, `dataCompleteness` | **partial** |
+| T9 missing indicator | score lowered (fixed denominator 3) or null below two votes; no dedicated warning beyond `detail`, `signalsAvailable`, `dataCompleteness` | pass (warning added: `uncertainty.warnings`, `outlook.warnings`, `test_t9_missing_indicator_adds_named_warning`) |
 
 Smoke test (`npm run dev:all` on alternate ports 5100/5101 because 5000/5001 were already occupied by the user's own dev servers, which were left running; no browser): **partly passed.** (1) Valid ticker `RELIANCE.NS` (strike 1500, 30 days, rate 0.05), Gemini disabled: HTTP 200 in 0.6 s; keys `reportId, inputs, assumptions, quant, outlook, overallStatus, agents, conflicts, synthesis, uncertainty, evidence, meta`; **six agents** (technical, options, riskScenario, marketRisk, fundamental completed; news partial), 0 conflicts, `synthesis.mode = fallback` (no LLM), separate uncertainty components; `overallStatus = partial`. (2) Valid ticker with the real Gemini key **did not return within 500 s**: the free-tier quota was exhausted and `server/lib/llm.js` retries each call up to 4 times with waits of up to 65 s, so the report waits on the event-extraction and synthesis calls. The structured LLM report was last confirmed on 2026-12-06 before the quota ran out (RELIANCE.NS, `synthesis.mode = llm`). Not fixed: needs a total report-level deadline. (3) Invalid ticker: the first smoke run found `POST /api/report` returned HTTP 200 with five failed agents (and hung when the LLM was enabled); **fixed** with a fast pre-check, `precheckTicker` in `server/app.js`, which now returns `HTTP 400 {"error":"No price data found for 'NOSUCHTICKERXX.NS'."}` in 0.6 s before any agent or LLM call (also for `/api/agents/run`; test added in `server/test/app.test.js`). A malformed ticker (`!!`) returns 400 `Invalid ticker format.` After the run the alternate-port services (5100, 5101, 5102, Vite 5173) could **not be stopped by me** (the process-kill command was denied); stop them manually. The user's own servers on 5000/5001 were never touched.
 
@@ -224,7 +224,7 @@ Smoke test (`npm run dev:all` on alternate ports 5100/5101 because 5000/5001 wer
 ## 10. Differences between code and the Synopsis / Report / presentation
 
 The sentence-level list is `docs/REPORT_UPDATES.md` (rewritten from `docs/Report.pdf` and `docs/Synopsis.pdf`; the presentation was not provided). Headlines:
-- Report says four agents; there are **six** plus a synthesizer. FR8-FR12 and the pytest suite are "Planned" in the Report; they are built (FR8 partial), 254 tests pass.
+- Report says four agents; there are **six** plus a synthesizer. FR8-FR12 and the pytest suite are "Planned" in the Report; they are built (FR8 partial), 260 tests pass.
 - Report model `gemini-3.1-flash-lite`; runs used `gemini-3.5-flash-lite`. Report route `POST /api/analysis/run` does not exist: use `POST /api/agents/run` or `POST /api/report` (`docs/CODE_CONFIRMATIONS.md`).
 - Report Tables 10.1/10.2 are templates; now filled for what ran (`docs/RESULTS_TABLES.md`). S2, S3, S4-A, S4-C (test) are "not run"; S4-B is n=75.
 - Report 8.2: universe is nine stocks fixed beforehand, no liquidity rule run, ^NSEI is a benchmark, not a case. H1 cannot be tested historically; H2 and H3 are untested on evidence support / S4-C; H4 has latency but no cost.

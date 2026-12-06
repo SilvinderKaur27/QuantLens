@@ -1,8 +1,8 @@
 # Test results (Report Table 9.1, numbering per `docs/SCOPE.md` Section 5)
 
 Observed on 2026-12-06 with `npm test` (offline; yfinance and Gemini mocked or fixture-backed):
-**pytest analytics 138 passed, pytest evaluation 31 passed, node server 75 passed, node evaluation 10 passed
-(254 total, 0 failed).**
+**pytest analytics 142 passed, pytest evaluation 31 passed, node server 77 passed, node evaluation 10 passed
+(260 total, 0 failed).**
 
 The earlier version of this file used a guessed numbering for T2-T6; that was wrong and is replaced below.
 
@@ -16,7 +16,7 @@ The earlier version of this file used a guessed numbering for T2-T6; that was wr
 | T6 | Rate typed as 5 % reaches the backend as 0.05 | `test_app.py::test_t6_rate_decimal_is_echoed` (API echoes 0.05); **new** `server/test/rate.test.js` (`percentToDecimal(5) === 0.05`, then `/api/report` and `/api/options` hand `rate: 0.05` to the analytics service) | passes; the converter now lives in `client/src/rate.js` (re-exported by `api.js`) so it can be unit tested without a browser | Pass (the dashboard form wiring itself is by code review, not a browser test) |
 | T7 | Orchestrator with one failing agent keeps the others | `server/test/orchestrator.test.js::T7 ...` (throw and timeout) | failed agent isolated, others `completed`, report complete | Pass |
 | T8 | Agent contract fields | `server/test/agents.test.js`, `orchestrator.test.js::T8` (JSON Schema `server/schemas/agent.schema.json`) | all six agents plus failure shapes validate | Pass |
-| T9 | Confidence Outlook with a missing indicator: score lowered or withheld, warning shown | `analytics/tests/test_confidence.py::test_rsi_out_of_range_ignored`, `test_too_few_indicators_gives_null_score`, `test_two_neutral_one_bullish_is_neutral_67`, `test_uncertainty_components_are_separate` | one indicator missing: score is computed over the fixed denominator 3 (two bullish votes of three -> 67, not 100); fewer than two usable indicators: score `null` with detail "Insufficient indicator data to classify the outlook reliably." | **Partial**: lowered/withheld is tested; a dedicated warning is only the `detail` text when withheld plus `signalsAvailable` and `dataCompleteness` fields (nothing flags the single-missing-indicator case explicitly) |
+| T9 | Confidence Outlook with a missing indicator: score lowered or withheld, warning shown | `test_confidence.py::test_t9_missing_indicator_adds_named_warning` (price, sma50, rsi, macdHistogram), `test_rsi_out_of_range_ignored`, `test_too_few_indicators_gives_null_score` | one indicator missing: score lowered (fixed denominator 3) or `null`; `outlook.warnings` and `uncertainty.missingIndicators/warnings` name it | Pass |
 
 Additional guards: point-in-time leakage (`evaluation/tests/test_protocol.py::test_bundle_is_independent_of_future_prices`),
 retrieval date filtering (`test_news.py`), frozen-protocol refusal (Python and Node), fidelity checker, claim-id

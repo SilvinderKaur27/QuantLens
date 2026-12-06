@@ -8,6 +8,7 @@ const { retry, withTimeout, isTransient } = require("./resilience");
 
 class LLMUnavailableError extends Error { constructor(m) { super(m); this.name = "LLMUnavailableError"; } }
 class LLMTruncatedError extends Error { constructor(m) { super(m); this.name = "LLMTruncatedError"; } }
+class LLMDeadlineError extends Error { constructor(m) { super(m); this.name = "LLMDeadlineError"; } }
 class LLMInvalidOutputError extends Error { constructor(m, raw) { super(m); this.name = "LLMInvalidOutputError"; this.raw = raw; } }
 
 // Neutral lowercase JSON-schema-lite -> Gemini responseSchema (uppercase types).
@@ -117,10 +118,15 @@ function createLLM(options = {}) {
       }
     }, {
       ...config.retry,
-      retries: req.retries ?? 4,
-      maxMs: 65000,
+      retries: req.retries ?? 2,
+      maxMs: config.timeouts.llmMaxRetryWaitMs,
       delayFn: (e, attempt, d) => parseRetryDelayMs(e) ?? d,
-      shouldRetry: (e) => e instanceof LLMTruncatedError || e instanceof LLMInvalidOutputError || isTransient(e),
+      // A 429 that asks us to wait longer than the cap fails fast instead of blocking the caller.
+      shouldRetry: (e) => {
+        const wait = parseRetryDelayMs(e);
+        if (wait !== null && wait > config.timeouts.llmMaxRetryWaitMs) return false;
+        return e instanceof LLMTruncatedError || e instanceof LLMInvalidOutputError || isTransient(e);
+      },
     });
     const cost = pricing.inPerMTok != null && pricing.outPerMTok != null && result.tokens.input != null
       ? (result.tokens.input * pricing.inPerMTok + (result.tokens.output || 0) * pricing.outPerMTok) / 1e6
@@ -137,4 +143,27 @@ function createLLM(options = {}) {
   return { model, generateJson, available: () => !!(options.apiKey || process.env.GEMINI_API_KEY) };
 }
 
-module.exports = { parseRetryDelayMs, createLLM, toGeminiSchema, LLMUnavailableError, LLMTruncatedError, LLMInvalidOutputError, sha };
+/**
+ * Wrap an llm so that all calls in one report share a total time budget. The clock starts at the first call;
+ * once it is spent (or a call outruns it) generateJson rejects with LLMDeadlineError so callers can fall back.
+ */
+function withDeadline(llm, totalMs = config.timeouts.llmTotalMs) {
+  if (!llm) return llm;
+  let t0 = null;
+  return {
+    ...llm,
+    model: llm.model,
+    available: () => (llm.available ? llm.available() : true),
+    async generateJson(req) {
+      if (t0 === null) t0 = Date.now();
+      const left = totalMs - (Date.now() - t0);
+      if (left <= 0) throw new LLMDeadlineError(`LLM time budget of ${totalMs} ms for this report is spent.`);
+      return withTimeout(llm.generateJson(req), left, "LLM total budget").catch((e) => {
+        if (e && e.name === "TimeoutError") throw new LLMDeadlineError(`LLM time budget of ${totalMs} ms for this report is spent.`);
+        throw e;
+      });
+    },
+  };
+}
+
+module.exports = { withDeadline, LLMDeadlineError, parseRetryDelayMs, createLLM, toGeminiSchema, LLMUnavailableError, LLMTruncatedError, LLMInvalidOutputError, sha };
