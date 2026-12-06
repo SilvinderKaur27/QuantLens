@@ -20,8 +20,3 @@ S2: not run - forward test only (no point-in-time historical news).
 S3: not run - forward test only (needs fundamentals and news).
 
 S4-A: not run - forward test only (needs news to ablate).
-
-**Not completed (2026-12-06):** S4-B was stopped at 75 of 120 cases and S4-C was not run, and the 3-repeat non-determinism
-run and the LLM evidence judge did not run, because the Gemini free-tier daily limit (500 requests/day) was exhausted
-partway through. S4-B is compared only on its 75 matched cases. Resume with the commands in `results/README.md` once the
-quota resets (the runner skips finished cases).

@@ -155,6 +155,16 @@ def main(argv=None):
     runs = {s: read_runs(args.split, s) for s in args.systems}
     runs = {s: r for s, r in runs.items() if r}
     out = {"split": args.split, "preliminary": True, "systems": {}, "paired": {}, "notes": []}
+    # LLM systems are scored on the frozen stratified subsample only (stray out-of-sample records are ignored).
+    subs = sorted((RESULTS / "subsamples").glob(f"{args.split}_*.json"))
+    if len(subs) == 1:
+        keep = set(json.loads(subs[0].read_text(encoding="utf-8"))["case_ids"])
+        for s in list(runs):
+            if s not in ("S0", "S0m"):
+                dropped = sum(1 for r in runs[s] if r["case_id"] not in keep)
+                runs[s] = [r for r in runs[s] if r["case_id"] in keep]
+                if dropped:
+                    out["notes"].append(f"{s}: {dropped} record(s) outside the frozen subsample {subs[0].name} excluded from scoring.")
     allrecs = [r for rs in runs.values() for r in rs]
     order = check_label_order(args.split, allrecs)
     if order:

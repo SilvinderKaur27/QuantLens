@@ -253,7 +253,12 @@
    "latency_ms_median": 1226.0,
    "latency_ms_p95": 1483.8,
    "cost_per_assessment": null,
-   "fidelity_error_rate": 0.05
+   "fidelity_error_rate": 0.05,
+   "nondeterminism": {
+    "cases_with_repeats": 1,
+    "direction_disagreement_rate": 0.0,
+    "risk_flag_disagreement_rate": 0.0
+   }
   },
   "S3q": {
    "n_cases": 120,
@@ -675,9 +680,12 @@
    }
   }
  },
- "notes": [],
+ "notes": [
+  "S1: 1 record(s) outside the frozen subsample test_120.json excluded from scoring.",
+  "WARNING: some run records were created after the test labels were computed."
+ ],
  "labelOrdering": {
   "labelsComputedAt": "2026-12-06T04:46:57.788480+00:00",
-  "recordsCreatedAfterLabels": 0
+  "recordsCreatedAfterLabels": 1
  }
 }
