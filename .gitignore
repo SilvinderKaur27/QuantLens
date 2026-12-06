@@ -16,3 +16,10 @@ dist/
 
 # Historical research datasets
 analytics/data/
+# Evaluation artefacts that are regenerable or large
+results/cases/
+results/llm_cache/
+results/val_run.log
+results/evidence/
+*.log
+report_live.json

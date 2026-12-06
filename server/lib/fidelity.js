@@ -41,6 +41,8 @@ function matches(n, pool) {
   const candidates = [n.value];
   for (const b of pool) {
     for (const scaled of [b, b * 100, Math.abs(b)]) {
+      // very long decimals (e.g. 0.24141125000000002) are copies of a float: compare relatively
+      if (n.decimals > 8) { if (Math.abs(scaled - n.value) <= 1e-9 * Math.max(1, Math.abs(scaled))) return true; continue; }
       if (Math.abs(roundTo(scaled, n.decimals) - n.value) < 10 ** -(n.decimals + 6)) return true;
       if (Math.abs(roundTo(scaled, n.decimals) - Math.abs(n.value)) < 10 ** -(n.decimals + 6) && n.value < 0) return true;
     }

@@ -26,7 +26,23 @@ function toGeminiSchema(s) {
 
 const sha = (x) => crypto.createHash("sha256").update(typeof x === "string" ? x : JSON.stringify(x)).digest("hex");
 
+/** Gemini 429s say "Please retry in 11.9s" / retryDelay "11s". Returns ms or null. */
+function parseRetryDelayMs(error) {
+  const m = /retry in ([\d.]+)s/i.exec(String(error?.message)) || /"retryDelay":"(\d+)s"/.exec(String(error?.message));
+  return m ? Math.ceil(Number(m[1]) * 1000) + 1000 : null;
+}
+
 function createLLM(options = {}) {
+  // Optional shared gate so every caller in this process stays under a requests-per-minute quota.
+  const minIntervalMs = options.minIntervalMs || 0;
+  let nextSlot = 0;
+  const gate = async () => {
+    if (!minIntervalMs) return;
+    const now = Date.now();
+    const start = Math.max(now, nextSlot);
+    nextSlot = start + minIntervalMs;
+    if (start > now) await new Promise((r) => setTimeout(r, start - now));
+  };
   const model = options.model || config.gemini.model;
   const cacheDir = options.cacheDir || null;
   const clientFactory = options.clientFactory || ((apiKey) => {
@@ -49,6 +65,7 @@ function createLLM(options = {}) {
 
   async function callOnce({ system, user, schema, temperature, maxOutputTokens }) {
     const ai = getClient();
+    await gate();
     const started = Date.now();
     const response = await withTimeout(
       ai.models.generateContent({
@@ -100,7 +117,9 @@ function createLLM(options = {}) {
       }
     }, {
       ...config.retry,
-      retries: req.retries ?? 2,
+      retries: req.retries ?? 4,
+      maxMs: 65000,
+      delayFn: (e, attempt, d) => parseRetryDelayMs(e) ?? d,
       shouldRetry: (e) => e instanceof LLMTruncatedError || e instanceof LLMInvalidOutputError || isTransient(e),
     });
     const cost = pricing.inPerMTok != null && pricing.outPerMTok != null && result.tokens.input != null
@@ -118,4 +137,4 @@ function createLLM(options = {}) {
   return { model, generateJson, available: () => !!(options.apiKey || process.env.GEMINI_API_KEY) };
 }
 
-module.exports = { createLLM, toGeminiSchema, LLMUnavailableError, LLMTruncatedError, LLMInvalidOutputError, sha };
+module.exports = { parseRetryDelayMs, createLLM, toGeminiSchema, LLMUnavailableError, LLMTruncatedError, LLMInvalidOutputError, sha };

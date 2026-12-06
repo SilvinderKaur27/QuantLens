@@ -8,6 +8,8 @@ const { createReportStore } = require("./lib/reportStore");
 const { runAnalysis } = require("./orchestrator/runAnalysis");
 const { runSynthesisAgent } = require("./agents/synthesisAgent");
 const { buildReport, toExplanation } = require("./orchestrator/report");
+const { createWatchlist } = require("./lib/watchlist");
+const results = require("./lib/results");
 
 const TICKER_RE = /^[A-Z0-9.^=-]{1,30}$/;
 
@@ -43,6 +45,8 @@ function createApp(overrides = {}) {
   const analytics = overrides.analytics || createAnalyticsClient();
   const llm = overrides.llm || createLLM();
   const store = overrides.store || createReportStore();
+  const watchlist = overrides.watchlist || createWatchlist();
+  const resultsDir = overrides.resultsDir || config.resultsDir;
   const services = { analytics, llm };
   const cache = new Map();           // short TTL report cache: agents/run -> explain reuse
   const app = express();
@@ -102,7 +106,9 @@ function createApp(overrides = {}) {
   // ---- proxied quant routes (response shapes unchanged) --------------------
   app.get("/api/stock/:ticker", guarded((t, req) => analytics.prices(t, { range: req.query.range, asOf: req.query.as_of })));
   app.get("/api/trend/:ticker", guarded((t, req) => analytics.trend(t, { asOf: req.query.as_of })));
-  app.get("/api/outlook/:ticker", guarded((t, req) => analytics.outlook(t, { asOf: req.query.as_of })));
+  app.get("/api/outlook/:ticker", guarded(async (t, req) => results.applyCalibration(await analytics.outlook(t, { asOf: req.query.as_of }), resultsDir)));
+  app.get("/api/prices/:ticker", guarded((t, req) => analytics.prices(t, { range: req.query.range, asOf: req.query.as_of })));
+  app.get("/api/options-chain/:ticker", guarded((t) => analytics.get("/optionschain", { ticker: t })));
   app.get("/api/fundamentals/:ticker", guarded((t) => analytics.fundamentals(t)));
   app.get("/api/news/:ticker", guarded((t, req) => analytics.news(t, { asOf: req.query.as_of, days: req.query.days, limit: req.query.limit })));
   app.get("/api/market-risk/:ticker", guarded((t, req) => analytics.marketRisk(t, { benchmark: req.query.benchmark, asOf: req.query.as_of })));
@@ -177,6 +183,15 @@ function createApp(overrides = {}) {
       return res.status(500).json({ error: "Unable to complete financial analysis." });
     }
   });
+
+  // ---- watchlist (JSON file) and research results ------------------------
+  app.get("/api/watchlist", (req, res) => res.json({ tickers: watchlist.list() }));
+  app.post("/api/watchlist", (req, res) => {
+    try { return res.json({ tickers: watchlist.add(req.body?.ticker) }); } catch (e) { return res.status(400).json({ error: e.message }); }
+  });
+  app.delete("/api/watchlist/:ticker", (req, res) => res.json({ tickers: watchlist.remove(req.params.ticker) }));
+  app.get("/api/backtest/summary", (req, res) => res.json(results.backtestSummary(resultsDir)));
+  app.get("/api/calibration", (req, res) => res.json(results.calibration(resultsDir)));
 
   // ---- stored reports -----------------------------------------------------
   app.get("/api/reports", (req, res) => res.json({ reports: store.list() }));

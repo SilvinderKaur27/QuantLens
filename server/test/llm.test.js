@@ -55,3 +55,15 @@ test("disk cache: second identical call is served from cache; salt separates rep
   const r2 = await llm.generateJson({ ...req, cacheSalt: "rep2" });
   assert.equal(r2.json.a, "2"); assert.equal(fs.readdirSync(dir).length, 2);
 });
+
+test("429 retry honours the server's retry delay and the gate spaces calls", async () => {
+  const { parseRetryDelayMs } = require("../lib/llm");
+  assert.equal(parseRetryDelayMs(new Error("Please retry in 11.9s.")), 12900);
+  assert.equal(parseRetryDelayMs(new Error('"retryDelay":"11s"')), 12000);
+  assert.equal(parseRetryDelayMs(new Error("other")), null);
+  const c = client([ok({ a: "1" }), ok({ a: "2" })]);
+  const llm = createLLM({ apiKey: "k", clientFactory: () => c, minIntervalMs: 60 });
+  const t0 = Date.now();
+  await llm.generateJson(req); await llm.generateJson({ ...req, cacheSalt: "x" });
+  assert.ok(Date.now() - t0 >= 55);
+});

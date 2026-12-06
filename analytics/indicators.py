@@ -5,12 +5,15 @@ Existing keys (price, sma50, rsi, macd*, ...) are unchanged. Additions:
   volume           latest volume vs the mean of the last 20 sessions (incl. latest)
   supportResistance support = min(Low), resistance = max(High) over the last
                    20 sessions; classic pivot points from the latest bar
+  hv20             annualised 20-session historical volatility (research feature)
   momentum         rate of change over 5 and 10 sessions (fractions, 0.01 = 1%)
 """
 import math
 
 import pandas as pd
 import pandas_ta as ta
+
+from historical_volatility import calculate_historical_volatility
 
 MIN_BARS = 50
 BB_PERIOD, BB_STD = 20, 2.0
@@ -102,6 +105,10 @@ def compute_indicators(df: pd.DataFrame) -> dict:
         "distanceToResistancePct": _num((resistance - px) / px * 100, 2),
         "pivot": {"P": _num(pivot, 2), "S1": _num(2 * pivot - h, 2), "R1": _num(2 * pivot - l, 2)},
     }
+
+    # 20-session annualised historical volatility (19 log returns, sqrt(252)); the research
+    # feature used by S0/S1 and the high-risk rule. Historical, NOT implied, volatility.
+    out["hv20"] = _num(calculate_historical_volatility(close.tail(20)), 6) if len(close) >= 20 else None
 
     # Momentum
     def roc(n):

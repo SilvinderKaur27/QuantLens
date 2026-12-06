@@ -33,3 +33,8 @@ test("nested arrays/objects and array lengths count as inputs", () => {
 test("finer precision than the source is not accepted", () => {
   assert.equal(checkFidelity("RSI 71.3456", { rsi: 71.34 }).ok, false);
 });
+
+test("long float copies match relatively (e.g. 0.24141125000000002)", () => {
+  assert.ok(checkFidelity("threshold of 0.24141125000000002", { thr: 0.24141125000000002 }).ok);
+  assert.equal(checkFidelity("threshold of 0.24141125000000009", { thr: 0.3 }).ok, false);
+});

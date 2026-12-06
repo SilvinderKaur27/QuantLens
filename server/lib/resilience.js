@@ -26,7 +26,7 @@ function withTimeout(promiseOrFn, ms, label) {
  */
 async function retry(fn, opts = {}) {
   const { retries = 2, baseMs = 400, factor = 2, maxMs = 4000,
-    shouldRetry = () => true, sleepFn = sleep, onRetry } = opts;
+    shouldRetry = () => true, sleepFn = sleep, onRetry, delayFn } = opts;
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -34,7 +34,8 @@ async function retry(fn, opts = {}) {
     } catch (error) {
       lastError = error;
       if (attempt === retries || !shouldRetry(error, attempt)) break;
-      const delay = Math.min(maxMs, baseMs * factor ** attempt);
+      let delay = Math.min(maxMs, baseMs * factor ** attempt);
+      if (delayFn) delay = delayFn(error, attempt, delay);
       if (onRetry) onRetry(error, attempt + 1, delay);
       await sleepFn(delay);
     }
@@ -48,6 +49,7 @@ function isTransient(error) {
   if (!error) return false;
   if (error.name === "TimeoutError" || error.name === "AbortError") return true;
   if (typeof error.status === "number") return error.status >= 500 || error.status === 429;
+  if (/RESOURCE_EXHAUSTED|\b429\b|rate.?limit|UNAVAILABLE|overloaded/i.test(String(error.message))) return true; // SDK errors
   if (error.name === "TypeError" || error.code === "ECONNREFUSED" || error.cause) return true; // fetch failure
   return false;
 }

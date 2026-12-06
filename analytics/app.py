@@ -13,6 +13,7 @@ from historical_volatility import calculate_historical_volatility
 from marketrisk import compute_market_risk
 from montecarlo import mc_european
 import news_retrieval
+import optionschain
 
 app = Flask(__name__)
 
@@ -290,6 +291,20 @@ def news():
     except Exception:
         app.logger.exception("News retrieval failed.")
         return _error("Unable to retrieve news.", 502)
+
+
+@app.get("/optionschain")
+def optionschain_route():
+    ticker = _ticker()
+    if not ticker:
+        return _error("Ticker is required.", 400)
+    try:
+        return jsonify(optionschain.summarize_chain(ticker, rate=_num_arg("rate", required=False, default=0.065)))
+    except ValueError as error:
+        return _error(str(error), 400)
+    except Exception:
+        app.logger.exception("Options chain failed.")
+        return jsonify(ticker=ticker, available=False, reason="Options data source error.", source="yfinance")
 
 
 @app.get("/impliedvol")

@@ -1,0 +1,66 @@
+{
+  "protocolVersion": "1.0",
+  "description": "QuantLens backtest protocol. Everything in this file is frozen by evaluation/freeze.py before any test-period run.",
+  "universe": {
+    "tickers": ["RELIANCE.NS", "TCS.NS", "INFY.NS", "HDFCBANK.NS", "ICICIBANK.NS", "SBIN.NS", "ITC.NS", "LT.NS", "BHARTIARTL.NS"],
+    "benchmark": "^NSEI",
+    "selectionRule": "Large-cap NIFTY 50 constituents across sectors, fixed by the project before this protocol was written (PROGRESS.md, Nov 2026). No liquidity ranking was run to produce it; mean traded value per ticker is reported descriptively in results/universe_liquidity.csv. Not a random or exhaustive sample.",
+    "dataDir": "analytics/data/historical",
+    "filePattern": "{ticker_}20200101_20260101.csv"
+  },
+  "calendar": {
+    "source": "benchmark (^NSEI) trading sessions",
+    "decisionEverySessions": 5,
+    "horizonSessions": 5,
+    "decisionTime": "NSE close (15:30 IST = 10:00 UTC) on the decision date"
+  },
+  "splits": {
+    "dev":  {"start": "2022-01-01", "end": "2023-12-31"},
+    "val":  {"start": "2024-01-01", "end": "2024-12-31"},
+    "test": {"start": "2025-01-01", "end": "2025-12-31"},
+    "purgeGapSessions": 5,
+    "rule": "A case is kept only if its 5-session label window ends inside its own split; the first purgeGapSessions sessions of val and test are skipped."
+  },
+  "labels": {
+    "bullishAbove": 0.01,
+    "bearishBelow": -0.01,
+    "highRiskPercentile": 75,
+    "highRiskFitOn": "dev",
+    "featureThresholdPercentile": 75,
+    "featureThresholdFitOn": "dev",
+    "tradingDays": 252
+  },
+  "options": {"strikeRule": "nearest rupee to spot (at-the-money)", "days": 30, "rate": 0.065, "dividendYield": 0},
+  "systems": {
+    "S0": "rule-based: Confidence Outlook label -> direction; hv20 > dev 75th-percentile threshold -> high risk. No LLM.",
+    "S0m": "legacy momentum rule: 5-session momentum > +1% bullish, < -1% bearish. No LLM.",
+    "S1": "one LLM call on the full quantitative bundle (same numbers the agents get).",
+    "S2": "S1 plus dated news (forward test only: no point-in-time historical news).",
+    "S3q": "multi-agent (technical, options, riskScenario, marketRisk) + conflicts, quantitative inputs only (historical track).",
+    "S3": "full multi-agent (adds fundamental, news) (forward test only).",
+    "S4-A": "S3 without the news agent / event features (forward test only).",
+    "S4-B": "S3q without the marketRisk agent.",
+    "S4-C": "S3q without conflict reporting."
+  },
+  "ablation": {"dropAgent": "marketRisk"},
+  "llm": {"temperature": 0, "repeats": 3, "concurrency": 2, "minIntervalMs": 4200, "anonymize": true},
+  "llmTestSubsample": {"size": 120, "seed": 20260101, "stratifyBy": "ticker"},
+  "bootstrap": {"resamples": 2000, "seed": 7, "preliminaryBelowN": 200},
+  "frozenFiles": [
+    "evaluation/config.json",
+    "evaluation/s0.py",
+    "evaluation/labels.py",
+    "evaluation/make_cases.py",
+    "analytics/confidence.py",
+    "analytics/indicators.py",
+    "analytics/marketrisk.py",
+    "analytics/blackscholes.py",
+    "server/prompts/classify.js",
+    "server/prompts/synthesis.js",
+    "server/prompts/events.js",
+    "server/orchestrator/conflicts.js",
+    "server/orchestrator/synthesizer.js",
+    "server/lib/fidelity.js",
+    "evaluation/systems.js"
+  ]
+}

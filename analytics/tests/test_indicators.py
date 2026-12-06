@@ -74,3 +74,10 @@ def test_rising_series_is_bullish_by_construction():
                        "Volume": 1000})
     out = compute_indicators(df)
     assert out["priceVsSma50"] == "above" and out["rsi"] > 90
+
+
+def test_hv20_matches_standalone_function(reliance):
+    from historical_volatility import calculate_historical_volatility
+    got = compute_indicators(reliance)["hv20"]
+    assert got == pytest.approx(calculate_historical_volatility(reliance["Close"].tail(20)), abs=1e-6)
+    assert 0 < got < 2
