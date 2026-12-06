@@ -243,6 +243,7 @@ The sentence-level list is `docs/REPORT_UPDATES.md` (rewritten from `docs/Report
 - `score.py` change: scoring is restricted to the frozen subsample (see section 7).
 - Option-chain endpoint, MiniLM default embedding download and `forward_logger.js` have not been run live. Fundamentals were smoke-tested live once (RELIANCE.NS).
 - **Not run / incomplete:** S4-C on test; S4-B remainder (75/120); repeats (`--repeats`); evidence judge and human annotation; S2/S3/S4-A forward test (no entries logged); any LLM cost estimate. All blocked by the exhausted Gemini quota with `RUN_REMAINING=no`. To finish: set quota/billing, then `node evaluation/run_systems.js --split test --systems S4-B,S4-C --sample 120` and `... --systems S1,S3q --sample 120 --limit 30 --repeats 3`, then `score.py`, `calibration.py`, `make_tables.py`.
+- **FROZEN.json no longer verifies:** `analytics/confidence.py` (T9 warnings added; scoring logic unchanged) and `server/orchestrator/synthesizer.js` (fallback reason text and deadline break; validation logic unchanged) are hashed in the freeze. Until the owner decides whether to record an amendment and re-run `evaluation/freeze.py create`, `run_systems.js --split test`, `s0.py --split test` and test calibration refuse to run. The already-saved test results are unaffected. I did not re-freeze.
 - Git line-ending warnings (CRLF) appear on Windows; hashes normalise CRLF to LF.
 - The Report and SCOPE call for "no probability unless validated": respected (withheld).
 
