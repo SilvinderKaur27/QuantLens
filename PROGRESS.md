@@ -231,3 +231,38 @@ Check git status before committing.
 - Inspect existing code before suggesting modifications.
 - Never commit .env.
 - Keep both context files updated after major milestones.
+
+### S0 — Quantitative-Only Baseline
+
+Implemented and evaluated on the 2025 held-out test dataset.
+
+Features:
+- Five-session trailing price momentum.
+- Rolling 20-session historical volatility.
+
+Direction rules:
+- Bullish: momentum > +1%.
+- Bearish: momentum < -1%.
+- Neutral: otherwise.
+
+High-risk rule:
+- Historical volatility above the instrument-specific
+  75th-percentile training threshold.
+
+Results:
+
+Direction:
+- Accuracy: 31.30%.
+- Macro F1: 30.98%.
+
+High-risk detection:
+- Precision: 25.53%.
+- Recall: 25.94%.
+- F1: 25.73%.
+
+Predictions:
+analytics/data/historical/s0_predictions.csv
+
+S0 is the quantitative-only reference baseline.
+These results do not establish the superiority of any
+other benchmark system.

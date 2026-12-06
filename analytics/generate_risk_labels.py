@@ -21,6 +21,7 @@ RISK_PERCENTILE = 75
 
 def main():
 
+    # Load daily returns
     returns = pd.read_csv(
         INPUT_FILE,
         index_col="Date",
@@ -29,7 +30,11 @@ def main():
 
     realized_volatility = pd.DataFrame(index=returns.index)
 
-    # Calculate future volatility independently for each instrument
+    # ----------------------------------------
+    # 1. Calculate five-session future
+    #    realised volatility
+    # ----------------------------------------
+
     for ticker in returns.columns:
 
         future_returns = pd.concat(
@@ -52,29 +57,60 @@ def main():
 
         realized_volatility[ticker] = volatility
 
-    # Calculate training-period thresholds separately per instrument
+    # ----------------------------------------
+    # 2. Calculate training-only thresholds
+    # ----------------------------------------
+
+    training_dates = returns.index[
+        (returns.index >= TRAIN_START)
+        & (returns.index <= TRAIN_END)
+    ]
+
+    if len(training_dates) <= FORWARD_DAYS:
+        raise ValueError("Insufficient training dates.")
+
+    # Exclude final five decision dates because their
+    # five future returns may extend beyond training.
+    threshold_end = training_dates[-(FORWARD_DAYS + 1)]
+
     training_mask = (
         (realized_volatility.index >= TRAIN_START)
-        & (realized_volatility.index <= TRAIN_END)
+        & (realized_volatility.index <= threshold_end)
     )
 
     thresholds = realized_volatility.loc[training_mask].quantile(
         RISK_PERCENTILE / 100
     )
 
-    # Generate binary high-risk labels
+    print("\nTraining threshold calculation ends:", threshold_end)
+
+    # ----------------------------------------
+    # 3. Generate binary high-risk labels
+    # ----------------------------------------
+
     labels = realized_volatility.gt(thresholds).astype(float)
 
+    # Preserve missing outcomes at the end of the dataset
     labels = labels.where(realized_volatility.notna())
 
-    # Save datasets
+    # ----------------------------------------
+    # 4. Save datasets
+    # ----------------------------------------
+
     realized_volatility.to_csv(VOLATILITY_FILE)
+
     labels.to_csv(LABEL_FILE)
+
     thresholds.to_frame(name="threshold").to_csv(THRESHOLD_FILE)
+
+    # ----------------------------------------
+    # 5. Display results
+    # ----------------------------------------
 
     print("\nHigh-risk datasets generated successfully.")
 
     print("\nTotal dates:", len(realized_volatility))
+
     print("Total instruments:", len(realized_volatility.columns))
 
     print("\nTraining-derived thresholds:")
