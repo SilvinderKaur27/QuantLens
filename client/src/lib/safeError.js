@@ -38,3 +38,24 @@ export function describeError(error) {
 export function sectionUnavailable(what) {
   return `${what} is temporarily unavailable. The rest of the page is unaffected.`;
 }
+
+// Server-authored warnings and findings are already sanitised on the server. This is a second,
+// independent guard: anything that still looks like provider or transport output is replaced
+// before it can reach the page.
+const RAW_PATTERNS = [
+  /RESOURCE_EXHAUSTED/i, /googleapis/i, /generativelanguage/i, /^\s*[{[]\s*"/, /"error"\s*:/,
+  /\bTraceback\b/, /\bat\s+\S+\s+\(.*:\d+:\d+\)/, /\b(ECONNREFUSED|ECONNRESET|ETIMEDOUT|ENOTFOUND)\b/,
+  /\bTypeError\b|\bReferenceError\b|\bSyntaxError\b/, /https?:\/\/(127\.0\.0\.1|localhost)/i,
+  /\bstatus\s*(code)?\s*[:=]?\s*[45]\d\d\b/i, /\bapi[_ -]?key\b/i,
+];
+export const SCRUBBED = "Details are not available for this item.";
+
+export function looksRaw(text) {
+  return RAW_PATTERNS.some((re) => re.test(String(text ?? "")));
+}
+
+/** Text safe to render: the input, or a fixed placeholder if it looks like raw error output. */
+export function scrub(text) {
+  const s = String(text ?? "").trim();
+  return looksRaw(s) ? SCRUBBED : s;
+}

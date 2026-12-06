@@ -9,6 +9,9 @@ import InputBar from "./components/InputBar.jsx";
 import ConfidenceOutlook from "./components/ConfidenceOutlook.jsx";
 import { Note } from "./components/ui.jsx";
 import { Warn } from "./components/icons.jsx";
+import NewsSection from "./components/NewsSection.jsx";
+import AgentStatus from "./components/AgentStatus.jsx";
+import AnalysisSummary from "./components/AnalysisSummary.jsx";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
 const DEFAULT_MARKET_TICKER = "^NSEI";
@@ -615,154 +618,16 @@ function App() {
           </section>
 
 
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">MULTI-AGENT ANALYSIS</p>
-                <h2>Agent findings</h2>
-                <p className="muted">
-                  Technical indicators and option calculations are handled by separate
-                  agents. The results are generated from your selected inputs.
-                </p>
-              </div>
-              {agentResults && (
-                <span className="live-tag">
-                  Status: {agentResults.overallStatus}
-                </span>
-              )}
-            </div>
+          <NewsSection agent={agentResults?.agents?.find((a) => a.agentName === "news")} loading={agentsLoading} />
 
-            {agentsLoading && (
-              <div className="loading-panel" role="status">
-                <span className="spinner" />
-                Running Technical and Options agents…
-              </div>
-            )}
+          <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
 
-            {agentsFailed && (
-              <div className="error-message" role="alert">
-                The agent analysis could not be completed. The sections above are unaffected.
-              </div>
-            )}
-
-            {agentResults?.agents && (
-              <div className="agent-grid">
-                {agentResults.agents.map((agent) => (
-                  <article className="panel agent-card" key={agent.agentName}>
-                    <div className="agent-card-heading">
-                      <div>
-                        <p className="eyebrow">AGENT</p>
-                        <h3>
-                          {agent.agentName === "technical"
-                            ? "Technical Agent"
-                            : agent.agentName === "options"
-                              ? "Options Agent"
-                              : agent.agentName}
-                        </h3>
-                      </div>
-                      <span className={`agent-status status-${agent.status}`}>
-                        {agent.status}
-                      </span>
-                    </div>
-
-                    <h4>Findings</h4>
-                    {agent.findings?.length ? (
-                      <ul className="agent-list">
-                        {agent.findings.map((finding, index) => (
-                          <li key={`${agent.agentName}-finding-${index}`}>
-                            {finding}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="muted">No findings returned.</p>
-                    )}
-
-                    <h4>Metrics</h4>
-                    {Object.keys(agent.metrics || {}).length ? (
-                      <dl className="agent-metrics">
-                        {Object.entries(agent.metrics).map(([key, value]) => (
-                          <div key={key}>
-                            <dt>{key.replace(/([A-Z])/g, " $1")}</dt>
-                            <dd>
-                              {typeof value === "number"
-                                ? formatNumber(value, 4)
-                                : String(value)}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    ) : (
-                      <p className="muted">No metrics returned.</p>
-                    )}
-
-                    {agent.warnings?.length > 0 && (
-                      <>
-                        <h4>Notes and warnings</h4>
-                        <ul className="agent-list agent-warnings">
-                          {agent.warnings.map((warning, index) => (
-                            <li key={`${agent.agentName}-warning-${index}`}>
-                              {warning}
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
-
-        
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">AI INTERPRETATION</p>
-                <h2>Analysis summary</h2>
-              </div>
-            </div>
-
-            <div className="panel ai-panel">
-              {aiLoading && (
-                <p className="muted">Generating an explanation from the latest results…</p>
-              )}
-
-              {aiFailed && (
-                <div className="error-message" role="alert">
-                  The written summary could not be generated. The calculated sections above are unaffected.
-                </div>
-              )}
-
-              {aiExplanation && (
-                <>
-                  {aiExplanation.summary && (
-                    <div className="ai-section">
-                      <h3>Summary</h3>
-                      <p>{aiExplanation.summary}</p>
-                    </div>
-                  )}
-                  {aiExplanation.outlook && (
-                    <div className="ai-section">
-                      <h3>Outlook interpretation</h3>
-                      <p>{aiExplanation.outlook}</p>
-                    </div>
-                  )}
-                  {!aiExplanation.summary && !aiExplanation.outlook && (
-                    <pre className="raw-response">
-                      {JSON.stringify(aiExplanation, null, 2)}
-                    </pre>
-                  )}
-                </>
-              )}
-
-              {!aiLoading && !aiFailed && !aiExplanation && (
-                <p className="muted">
-                  No AI explanation is available yet.
-                </p>
-              )}
-            </div>
-          </section>
+          <AnalysisSummary
+            agentResults={agentResults}
+            explanation={aiExplanation}
+            aiLoading={aiLoading}
+            aiFailed={aiFailed}
+          />
 
           <footer className="disclaimer">
             <strong>Important:</strong> This dashboard provides indicator-based
