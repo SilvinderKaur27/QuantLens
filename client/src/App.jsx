@@ -1,30 +1,9 @@
 import { useState } from "react";
 import "./App.css";
-
-const API_BASE =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+import { API_BASE, fetchJSON, percentToDecimal } from "./api";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
 const DEFAULT_MARKET_TICKER = "^NSEI";
-
-async function fetchJSON(url, options = {}) {
-  const response = await fetch(url, options);
-
-  let body;
-  try {
-    body = await response.json();
-  } catch {
-    body = {};
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      body.error || body.message || `Request failed (${response.status})`
-    );
-  }
-
-  return body;
-}
 
 function numberOrNull(value) {
   if (value === null || value === undefined || value === "") return null;
@@ -106,172 +85,6 @@ function getPriceRows(stock) {
 
 function getIndicator(trend, keys) {
   return numberOrNull(pick(trend, keys));
-}
-
-function getMacdDirection(trend) {
-  const label = String(
-    pick(trend, [
-      "macdSignal",
-      "macd_signal_label",
-      "macdTrend",
-      "macd_trend",
-    ]) ?? ""
-  ).toLowerCase();
-
-  if (label.includes("bull")) return "bullish";
-  if (label.includes("bear")) return "bearish";
-
-  const histogram = getIndicator(trend, [
-    "macdHistogram",
-    "macd_histogram",
-    "histogram",
-    "macd_hist",
-  ]);
-
-  if (histogram !== null) {
-    if (histogram > 0) return "bullish";
-    if (histogram < 0) return "bearish";
-  }
-
-  const macd = getIndicator(trend, ["macd", "macdLine", "macd_line"]);
-  const signal = getIndicator(trend, [
-    "macdSignalLine",
-    "macd_signal_line",
-    "signalLine",
-    "signal_line",
-  ]);
-
-  if (macd !== null && signal !== null) {
-    if (macd > signal) return "bullish";
-    if (macd < signal) return "bearish";
-  }
-
-  return null;
-}
-
-/*
- * Initial Confidence Outlook rules:
- * - Price above/below SMA50 provides one signal.
- * - RSI >= 55 / <= 45 provides one signal.
- * - MACD above/below its signal line, or histogram sign, provides one signal.
- * - At least two available signals must agree on a direction.
- * - Otherwise show Neutral.
- *
- * This is a directional classification, not a probability or confidence score.
- */
-function classifyOutlook(rawTrend) {
-  const trend = unwrapTrend(rawTrend);
-  // Each indicator contributes at most one vote.
-  const signals = [];
-
-  const price = getIndicator(trend, [
-    "price",
-    "currentPrice",
-    "current_price",
-    "close",
-    "latestPrice",
-  ]);
-
-  const sma50 = getIndicator(trend, [
-    "sma50",
-    "sma_50",
-    "SMA50",
-    "sma",
-  ]);
-
-  const rsi = getIndicator(trend, [
-    "rsi",
-    "rsi14",
-    "rsi_14",
-    "RSI",
-  ]);
-
-  const macdDirection = getMacdDirection(trend);
-
-  // Signal 1: price compared with SMA (50).
-  if (price !== null && sma50 !== null) {
-    if (price > sma50) signals.push("bullish");
-    else if (price < sma50) signals.push("bearish");
-    else signals.push("neutral");
-  }
-
-  // Signal 2: RSI (14). The 45–55 band is treated as neutral.
-  if (rsi !== null && rsi >= 0 && rsi <= 100) {
-    if (rsi >= 55) signals.push("bullish");
-    else if (rsi <= 45) signals.push("bearish");
-    else signals.push("neutral");
-  }
-
-  // Signal 3: MACD direction.
-  if (macdDirection) {
-    signals.push(macdDirection);
-  }
-
-  const total = signals.length;
-  const bullish = signals.filter((s) => s === "bullish").length;
-  const bearish = signals.filter((s) => s === "bearish").length;
-  const neutral = signals.filter((s) => s === "neutral").length;
-
-  // Do not manufacture a score when fewer than two signals are available.
-  if (total < 2) {
-    return {
-      label: "Neutral",
-      score: null,
-      signalsAvailable: total,
-      signalsExpected: 3,
-      detail: "Insufficient indicator data to classify the outlook reliably.",
-    };
-  }
-
-  let label;
-  let supportingSignals;
-
-  if (bullish >= 2 && bullish > bearish) {
-    label = "Bullish";
-    supportingSignals = bullish;
-  } else if (bearish >= 2 && bearish > bullish) {
-    label = "Bearish";
-    supportingSignals = bearish;
-  } else {
-    label = "Neutral";
-  }
-
-  /*
-   * Heuristic alignment score, not a probability:
-   *
-   * Bullish/Bearish:
-   *   supporting directional signals / 3 total possible signals.
-   *
-   * Neutral:
-   *   neutral signals + balanced opposing bullish/bearish pairs,
-   *   divided by 3 total possible signals.
-   *
-   * Dividing by 3 also accounts for missing indicators. Scores are
-   * rounded to an integer from 0 to 100.
-   */
-  let rawScore;
-
-  if (label === "Bullish" || label === "Bearish") {
-    rawScore = (supportingSignals / 3) * 100;
-  } else {
-    const balancedOpposition = 2 * Math.min(bullish, bearish);
-    rawScore = ((neutral + balancedOpposition) / 3) * 100;
-  }
-
-  const score = Math.max(0, Math.min(100, Math.round(rawScore)));
-
-  return {
-    label,
-    score,
-    signalsAvailable: total,
-    signalsExpected: 3,
-    detail:
-      label === "Bullish"
-        ? "Bullish indicator alignment."
-        : label === "Bearish"
-          ? "Bearish indicator alignment."
-          : "The available indicators are mixed or neutral.",
-  };
 }
 
 function MetricCard({ label, value, note }) {
@@ -411,10 +224,11 @@ function App() {
         strike: String(strikeValue),
         days: String(daysValue),
         // Convert user-entered percentage to decimal: 5 -> 0.05
-        rate: String(ratePercent / 100),
+        rate: String(percentToDecimal(ratePercent)),
       });
 
-      const [stockResponse, trendResponse, optionsResponse, marketResponse] =
+      const [stockResponse, trendResponse, optionsResponse, marketResponse,
+        stockOutlookResponse, marketOutlookResponse] =
         await Promise.all([
           fetchJSON(
             `${API_BASE}/api/stock/${encodedTicker}`
@@ -428,6 +242,9 @@ function App() {
           fetchJSON(
             `${API_BASE}/api/trend/${encodedMarket}`
           ),
+          // The outlook label/score is computed by the analytics service.
+          fetchJSON(`${API_BASE}/api/outlook/${encodedTicker}`),
+          fetchJSON(`${API_BASE}/api/outlook/${encodedMarket}`),
         ]);
 
       const stock = unwrapStock(stockResponse);
@@ -442,6 +259,9 @@ function App() {
         trend,
         options,
         marketTrend,
+        stockOutlook: stockOutlookResponse?.outlook ?? null,
+        marketOutlook: marketOutlookResponse?.outlook ?? null,
+        stockUncertainty: stockOutlookResponse?.uncertainty ?? null,
         ratePercent,
         strike: strikeValue,
         days: daysValue,
@@ -464,7 +284,7 @@ function App() {
             strike: strikeValue,
             days: daysValue,
             // The API expects a decimal: 5% becomes 0.05.
-            rate: ratePercent / 100,
+            rate: percentToDecimal(ratePercent),
           }),
         });
 
@@ -488,15 +308,12 @@ function App() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              // The server recomputes every number; only inputs are sent.
               ticker: cleanTicker,
-              trend,
-              options,
+              strike: strikeValue,
+              days: daysValue,
+              rate: percentToDecimal(ratePercent),
               marketTicker: cleanMarketTicker,
-              marketTrend,
-              confidenceOutlook: {
-                stock: classifyOutlook(trend),
-                market: classifyOutlook(marketTrend),
-              },
             }),
           }
         );
@@ -530,8 +347,8 @@ function App() {
     ? options.scenarios
     : [];
 
-  const stockOutlook = data ? classifyOutlook(trend) : null;
-  const marketOutlook = data ? classifyOutlook(data.marketTrend) : null;
+  const stockOutlook = data?.stockOutlook ?? null;
+  const marketOutlook = data?.marketOutlook ?? null;
 
   const stockPrice =
     getLatestPrice(data?.stock ?? {}) ??
@@ -689,8 +506,9 @@ function App() {
                 <p className="eyebrow">PRIORITY FEATURE</p>
                 <h2>Confidence Outlook</h2>
                 <p className="muted">
-                  Directional classifications only. No confidence score or
-                  evidence breakdown is included in this version.
+                  Indicator-alignment label and 0-100 score, calculated by the
+                  analytics service from SMA50, RSI and MACD. The score is a
+                  heuristic, not a probability of any price move.
                 </p>
               </div>
             </div>

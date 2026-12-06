@@ -1,0 +1,82 @@
+{
+ "indicators": {
+  "asOf": null,
+  "barsUsed": 187,
+  "bollinger": {
+   "bandwidth": 0.0452,
+   "lower": 1347.84,
+   "middle": 1379.02,
+   "numStd": 2.0,
+   "percentB": 0.1585,
+   "period": 20,
+   "position": "inside bands",
+   "upper": 1410.2
+  },
+  "lastBarDate": "2025-09-30",
+  "macd": -5.0032,
+  "macdHistogram": -2.3314,
+  "macdMomentum": "Bearish",
+  "macdSignal": -2.6717,
+  "momentum": {
+   "roc10": -0.029389,
+   "roc5": -0.018564
+  },
+  "price": 1357.72,
+  "priceVsSma50": "below",
+  "rsi": 39.04,
+  "rsiSignal": "Neutral",
+  "sma50": 1382.67,
+  "stale": false,
+  "supportResistance": {
+   "distanceToResistancePct": 4.25,
+   "distanceToSupportPct": 0.51,
+   "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+   "pivot": {
+    "P": 1361.67,
+    "R1": 1366.81,
+    "S1": 1352.58
+   },
+   "resistance": 1415.46,
+   "support": 1350.85
+  },
+  "ticker": "RELIANCE.NS",
+  "volume": {
+   "avg20": 9538460.0,
+   "latest": 14604684,
+   "ratio": 1.531,
+   "trend": "above average"
+  }
+ },
+ "lastBarDate": "2025-09-30",
+ "note": "Indicator-alignment heuristic. Not a probability of any price move.",
+ "outlook": {
+  "detail": "Bearish indicator alignment.",
+  "label": "Bearish",
+  "score": 100,
+  "signals": [
+   {
+    "name": "price_vs_sma50",
+    "vote": "bearish"
+   },
+   {
+    "name": "rsi14",
+    "vote": "bearish"
+   },
+   {
+    "name": "macd",
+    "vote": "bearish"
+   }
+  ],
+  "signalsAvailable": 3,
+  "signalsExpected": 3
+ },
+ "stale": false,
+ "ticker": "RELIANCE.NS",
+ "uncertainty": {
+  "conflictCount": null,
+  "dataCompleteness": 1.0,
+  "dataRecencyDays": 432,
+  "indicatorAgreement": 1.0,
+  "notes": "Components are reported separately. conflictCount is filled by the report pipeline (null when only the indicator outlook was computed)."
+ }
+}

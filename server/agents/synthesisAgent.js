@@ -1,133 +1,32 @@
+// Legacy "synthesis" agent kept for /api/agents/run UI compatibility. It no longer
+// keyword-matches finding text: it summarises claim stances and detected conflicts.
+const { result, failed } = require("../lib/agentResult");
+
 async function runSynthesisAgent(input = {}) {
-  const agents = input.agents || [];
+  const agents = Array.isArray(input.agents) ? input.agents : [];
+  const conflicts = Array.isArray(input.conflicts) ? input.conflicts : [];
+  const completed = agents.filter((a) => a.status === "completed" || a.status === "partial");
+  if (completed.length === 0) return failed("synthesis", "No agents completed successfully.");
 
-  if (!Array.isArray(agents) || agents.length === 0) {
-    return {
-      agentName: "synthesis",
-      status: "failed",
-      findings: [],
-      metrics: {},
-      warnings: ["No agent results were supplied for synthesis."],
-    };
-  }
-
-  const completedAgents = agents.filter(
-    agent => agent.status === "completed"
-  );
-
-  if (completedAgents.length === 0) {
-    return {
-      agentName: "synthesis",
-      status: "failed",
-      findings: [],
-      metrics: {},
-      warnings: ["No agents completed successfully."],
-    };
-  }
-
-  const allFindings = completedAgents.flatMap(
-    agent => agent.findings || []
-  );
-
-  const bullishSignals = [];
-  const bearishSignals = [];
-  const riskSignals = [];
-
-  for (const finding of allFindings) {
-    const text = finding.toLowerCase();
-
-    if (
-      text.includes("positive momentum") ||
-      text.includes("above its 50-period") ||
-      text.includes("above the 50-period") ||
-      text.includes("bullish")
-    ) {
-      bullishSignals.push(finding);
-    }
-
-    if (
-      text.includes("negative momentum") ||
-      text.includes("below its 50-period") ||
-      text.includes("below the 50-period") ||
-      text.includes("bearish")
-    ) {
-      bearishSignals.push(finding);
-    }
-
-    if (
-      text.includes("overbought") ||
-      text.includes("oversold") ||
-      text.includes("downside") ||
-      text.includes("risk")
-    ) {
-      riskSignals.push(finding);
-    }
-  }
-
-  const findings = [];
-
-  findings.push(
-    `Analysis completed by ${completedAgents.length} agents.`
-  );
-
-  if (bullishSignals.length > 0) {
-    findings.push(
-      `${bullishSignals.length} positive signals were identified.`
-    );
-  }
-
-  if (bearishSignals.length > 0) {
-    findings.push(
-      `${bearishSignals.length} negative signals were identified.`
-    );
-  }
-
-  if (bullishSignals.length > bearishSignals.length) {
-    findings.push(
-      "Overall interpretation: positive signals currently dominate."
-    );
-  } else if (bearishSignals.length > bullishSignals.length) {
-    findings.push(
-      "Overall interpretation: negative signals currently dominate."
-    );
-  } else {
-    findings.push(
-      "Overall interpretation: signals are mixed or neutral."
-    );
-  }
-
-  if (riskSignals.length > 0) {
-    findings.push(
-      `${riskSignals.length} risk-related observations require attention.`
-    );
-  }
-
-  if (bullishSignals.length > 0 && bearishSignals.length > 0) {
-    findings.push(
-      "Conflicting market signals are present. Further investigation is recommended."
-    );
-  }
-
-  return {
-    agentName: "synthesis",
-    status: "completed",
-    findings,
-    metrics: {
-      agentsAnalyzed: completedAgents.length,
-      bullishSignals: bullishSignals.length,
-      bearishSignals: bearishSignals.length,
-      riskSignals: riskSignals.length,
+  const stance = (s) => completed.flatMap((a) => (a.claims || []).filter((c) => c.stance === s));
+  const bullish = stance("bullish"), bearish = stance("bearish"), risk = stance("risk");
+  const findings = [`Analysis completed by ${completed.length} agents.`];
+  if (bullish.length) findings.push(`${bullish.length} positive signals were identified.`);
+  if (bearish.length) findings.push(`${bearish.length} negative signals were identified.`);
+  findings.push(bullish.length > bearish.length ? "Overall interpretation: positive signals currently outnumber negative ones."
+    : bearish.length > bullish.length ? "Overall interpretation: negative signals currently outnumber positive ones."
+      : "Overall interpretation: signals are mixed or neutral.");
+  if (risk.length) findings.push(`${risk.length} risk-related observations require attention.`);
+  for (const c of conflicts) findings.push(`Conflict (${c.severity}): ${c.description}`);
+  return result("synthesis", {
+    status: "completed", findings, metrics: {
+      agentsAnalyzed: completed.length, bullishSignals: bullish.length, bearishSignals: bearish.length,
+      riskSignals: risk.length, conflicts: conflicts.length,
     },
-    supportingEvidence: {
-      bullish: bullishSignals,
-      bearish: bearishSignals,
-      risks: riskSignals,
-    },
-    warnings: [
-      "This is a rule-based interpretation, not a prediction.",
-      "Signal counts do not represent probabilities of market movement.",
-    ],
-  };
+    claims: [],
+    supportingEvidence: { bullish: bullish.map((c) => c.text), bearish: bearish.map((c) => c.text), risks: risk.map((c) => c.text) },
+    warnings: ["Rule-based tally of agent claim stances, not a prediction.", "Signal counts do not represent probabilities of market movement."],
+  });
 }
 
 module.exports = { runSynthesisAgent };

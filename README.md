@@ -18,7 +18,9 @@ European option prices, then uses an AI model to explain the computed results.
 - Historical-volatility calculation and optional volatility override.
 - Five stock-price scenarios: -10%, -5%, 0%, +5%, +10%.
 - Configurable annual risk-free rate.
-- AI-generated plain-English interpretation of calculated results.
+- Six specialist agents (technical, options, risk scenario, market risk, fundamentals, news) with claim-level evidence.
+- Rule-based conflict checker that preserves disagreements between agents.
+- Evidence-grounded AI synthesis with automatic numerical-fidelity and claim-id checks.
 
 ## Technology
 
@@ -40,42 +42,55 @@ results; it is not the source of the numerical calculations or outlook scores.
 
 ## Requirements
 
-- Node.js and npm
-- Python 3
-- A Google Gemini API key
+- Node.js 20+ and npm
+- Python 3.10+ (tested on 3.12)
+- A Google Gemini API key (optional: without it everything runs, and the
+  synthesis falls back to a deterministic template with `mode: "fallback"`)
+
+## Quick start (clean clone)
+
+```bash
+npm run setup          # creates .venv, installs Python + npm deps, creates server/.env
+# edit server/.env and set GEMINI_API_KEY (optional)
+npm run dev:all        # Flask :5001, Express :5000, Vite :5173
+```
+
+`npm run dev:all` (or `make dev`) starts all three services. Open
+http://localhost:5173. Check `http://localhost:5000/api/health`; it reports
+Express, the analytics service and whether an LLM key is configured.
+
+Manual start, if you prefer three terminals:
+
+```bash
+cd analytics && python app.py          # Flask on 127.0.0.1:5001 (debug is off by default)
+cd server && npm start                 # Express on :5000   (npm run dev = auto-reload)
+cd client && npm install && npm run dev
+```
+
+## Tests (all offline: yfinance and Gemini are mocked or use fixtures)
+
+```bash
+npm test               # or: make test   (pytest + node --test, analytics/server/evaluation)
+```
 
 ## Configuration
 
-Create a server-side `.env` file using the project's existing server setup:
+`server/.env` (see `.env.example`): `GEMINI_API_KEY`, `GEMINI_MODEL`, `PORT`,
+`PYTHON_URL`, optional token prices for cost estimates. Service URLs, timeouts
+and retry settings live in one file: `server/config.js`. Never commit `.env`.
 
-GEMINI_API_KEY=your_api_key
-GEMINI_MODEL=gemini-3.1-flash-lite
-PORT=5000
-PYTHON_URL=http://127.0.0.1:5001
+## Documentation
 
-Never commit `.env` or expose the API key in frontend code.
-
-## Run locally
-
-### 1. Python analytics service
-
-Open a terminal in the analytics directory, activate your Python virtual
-environment, install the dependencies from the project's requirements file,
-and start the Flask application using the existing entry point.
-
-### 2. Express server
-
-Open another terminal in the server directory, install the Node dependencies
-if needed, and start the Express application using the existing start script.
-
-### 3. React frontend
-
-Open a third terminal in the client directory:
-
-npm install
-npm run dev
-
-Open the local URL printed by Vite.
+| File | Content |
+|---|---|
+| `docs/API.md` | Every HTTP route with example JSON (for UI design) |
+| `docs/CONFIDENCE_RULE.md` | The 0-100 alignment-score rule |
+| `docs/NEWS_SOURCES.md` | Which free news sources work and their limits |
+| `docs/STATUS.md` | Built / Partial / Planned / Not evaluated, with evidence |
+| `docs/LIMITATIONS.md` | Known limitations and threats to validity |
+| `docs/TEST_RESULTS.md` | Test matrix with observed results |
+| `docs/REPORT_UPDATES.md` | Report/synopsis sentences that are now out of date |
+| `results/README.md` | How to reproduce every file in `results/` |
 
 ## Risk-free rate
 

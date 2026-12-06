@@ -1,0 +1,165 @@
+{
+ "assumptions": {
+  "days_to_expiry": 30.0,
+  "dividend_yield": 0.0,
+  "risk_free_rate": 0.05,
+  "theta_convention": "per calendar day (annual theta / 365)",
+  "time_convention": "Time to expiry T = days/365 (calendar), volatility annualised with sqrt(252) (trading days). The mixed convention is intentional and documented, not an error.",
+  "time_to_expiry_years": 0.0821917808219178,
+  "volatility": 0.20630074,
+  "volatility_source": "annualized historical volatility",
+  "volatility_window_sessions": 126
+ },
+ "call": {
+  "delta": 0.337463,
+  "gamma": 0.00454977,
+  "price": 17.410848,
+  "rho": 36.227722,
+  "rho_per_rate_point": 0.362277,
+  "theta_per_day": -0.549358,
+  "vega": 142.2134,
+  "vega_per_vol_point": 1.422134
+ },
+ "exercise_style": "European",
+ "inputs": {
+  "lastBarDate": "2025-09-30",
+  "spot": 1357.7224,
+  "strike": 1400.0
+ },
+ "model": "Black-Scholes",
+ "price_source": "Latest available closing price; not necessarily a live quote.",
+ "put": {
+  "delta": -0.662537,
+  "gamma": 0.00454977,
+  "price": 53.94683,
+  "rho": -78.368858,
+  "rho_per_rate_point": -0.783689,
+  "theta_per_day": -0.358364,
+  "vega": 142.2134,
+  "vega_per_vol_point": 1.422134
+ },
+ "scenarios": [
+  {
+   "call": {
+    "delta": 0.013875,
+    "gamma": 0.00048998,
+    "price": 0.345785,
+    "rho": 1.365106,
+    "rho_per_rate_point": 0.013651,
+    "theta_per_day": -0.04493,
+    "vega": 12.405621,
+    "vega_per_vol_point": 0.124056
+   },
+   "put": {
+    "delta": -0.986125,
+    "gamma": 0.00048998,
+    "price": 172.654006,
+    "rho": -113.231473,
+    "rho_per_rate_point": -1.132315,
+    "theta_per_day": 0.146064,
+    "vega": 12.405621,
+    "vega_per_vol_point": 0.124056
+   },
+   "scenario_spot": 1221.9502,
+   "stock_change_percent": -10.0
+  },
+  {
+   "call": {
+    "delta": 0.099108,
+    "gamma": 0.0022855,
+    "price": 3.487215,
+    "rho": 10.220247,
+    "rho_per_rate_point": 0.102202,
+    "theta_per_day": -0.238715,
+    "vega": 64.473188,
+    "vega_per_vol_point": 0.644732
+   },
+   "put": {
+    "delta": -0.900892,
+    "gamma": 0.0022855,
+    "price": 107.909316,
+    "rho": -104.376332,
+    "rho_per_rate_point": -1.043763,
+    "theta_per_day": -0.047721,
+    "vega": 64.473188,
+    "vega_per_vol_point": 0.644732
+   },
+   "scenario_spot": 1289.8363,
+   "stock_change_percent": -5.0
+  },
+  {
+   "call": {
+    "delta": 0.337463,
+    "gamma": 0.00454977,
+    "price": 17.410848,
+    "rho": 36.227722,
+    "rho_per_rate_point": 0.362277,
+    "theta_per_day": -0.549358,
+    "vega": 142.2134,
+    "vega_per_vol_point": 1.422134
+   },
+   "put": {
+    "delta": -0.662537,
+    "gamma": 0.00454977,
+    "price": 53.94683,
+    "rho": -78.368858,
+    "rho_per_rate_point": -0.783689,
+    "theta_per_day": -0.358364,
+    "vega": 142.2134,
+    "vega_per_vol_point": 1.422134
+   },
+   "scenario_spot": 1357.7224,
+   "stock_change_percent": 0.0
+  },
+  {
+   "call": {
+    "delta": 0.657458,
+    "gamma": 0.00435796,
+    "price": 51.260701,
+    "rho": 72.823262,
+    "rho_per_rate_point": 0.728233,
+    "theta_per_day": -0.637744,
+    "vega": 150.180297,
+    "vega_per_vol_point": 1.501803
+   },
+   "put": {
+    "delta": -0.342542,
+    "gamma": 0.00435796,
+    "price": 19.910562,
+    "rho": -41.773317,
+    "rho_per_rate_point": -0.417733,
+    "theta_per_day": -0.44675,
+    "vega": 150.180297,
+    "vega_per_vol_point": 1.501803
+   },
+   "scenario_spot": 1425.6085,
+   "stock_change_percent": 5.0
+  },
+  {
+   "call": {
+    "delta": 0.883385,
+    "gamma": 0.00221928,
+    "price": 104.402945,
+    "rho": 99.857124,
+    "rho_per_rate_point": 0.998571,
+    "theta_per_day": -0.45503,
+    "vega": 83.936153,
+    "vega_per_vol_point": 0.839362
+   },
+   "put": {
+    "delta": -0.116615,
+    "gamma": 0.00221928,
+    "price": 5.166686,
+    "rho": -14.739456,
+    "rho_per_rate_point": -0.147395,
+    "theta_per_day": -0.264036,
+    "vega": 83.936153,
+    "vega_per_vol_point": 0.839362
+   },
+   "scenario_spot": 1493.4946,
+   "stock_change_percent": 10.0
+  }
+ ],
+ "stale": false,
+ "ticker": "RELIANCE.NS"
+}

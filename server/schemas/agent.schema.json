@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "QuantLens agent output contract",
+  "type": "object",
+  "required": ["agentName", "status", "findings", "metrics", "warnings", "claims"],
+  "properties": {
+    "agentName": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["completed", "partial", "failed", "skipped"] },
+    "findings": { "type": "array", "items": { "type": "string" } },
+    "metrics": { "type": "object" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "stance": { "enum": ["bullish", "bearish", "neutral", "risk"] },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "ref"],
+              "properties": {
+                "type": { "enum": ["metric", "article", "scenario"] },
+                "ref": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

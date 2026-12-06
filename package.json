@@ -1,0 +1,11 @@
+{
+  "name": "quantlens",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QuantLens: evidence-grounded, uncertainty-aware risk analysis for stocks and options",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev:all": "node scripts/dev-all.js",
+    "test": "node scripts/test-all.js"
+  }
+}

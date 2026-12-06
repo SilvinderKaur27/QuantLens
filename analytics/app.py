@@ -121,7 +121,7 @@ def outlook():
         t = calculate_trend(ticker, as_of=_as_of())
         o = classify_outlook(t)
         return jsonify(ticker=ticker, outlook=o, uncertainty=build_uncertainty(t, o),
-                       lastBarDate=t["lastBarDate"], stale=t["stale"],
+                       indicators=t, lastBarDate=t["lastBarDate"], stale=t["stale"],
                        note="Indicator-alignment heuristic. Not a probability of any price move.")
     except ValueError as error:
         return _error(str(error), 400)
@@ -141,8 +141,9 @@ def marketrisk():
         stock = get_stock_data_cached(ticker, as_of=as_of)
         bench = get_stock_data_cached(benchmark, as_of=as_of)
         result = compute_market_risk(stock, bench)
+        bench_trend = calculate_trend(benchmark, as_of=as_of)
         return jsonify(ticker=ticker, benchmark=benchmark, asOf=as_of, metrics=result,
-                       benchmarkTrend=calculate_trend(benchmark, as_of=as_of),
+                       benchmarkTrend=bench_trend, benchmarkOutlook=classify_outlook(bench_trend),
                        stale=bool(stock.attrs.get("stale") or bench.attrs.get("stale")))
     except ValueError as error:
         return _error(str(error), 400)

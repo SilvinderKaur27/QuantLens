@@ -1,0 +1,82 @@
+{
+ "metrics": {
+  "debtToEquity": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: Total Debt / Stockholders Equity (annual)",
+   "value": 0.6
+  },
+  "earningsGrowth": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: latest vs prior annual Net Income (prior must be > 0)",
+   "value": 0.5
+  },
+  "freeCashFlowTrend": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "yfinance cashflow 'Free Cash Flow' (annual)",
+   "value": {
+    "latestFirst": [
+     120.0,
+     90.0,
+     60.0
+    ],
+    "trend": "rising"
+   }
+  },
+  "grossMargin": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: grossMargin numerator / Total Revenue (annual)",
+   "value": 0.4
+  },
+  "netMargin": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: netMargin numerator / Total Revenue (annual)",
+   "value": 0.125
+  },
+  "operatingMargin": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: operatingMargin numerator / Total Revenue (annual)",
+   "value": 0.2
+  },
+  "pb": {
+   "asOf": "2026-12-06",
+   "available": true,
+   "source": "yfinance.info.priceToBook",
+   "value": 2.1
+  },
+  "pe": {
+   "asOf": "2026-12-06",
+   "available": true,
+   "source": "yfinance.info.trailingPE",
+   "value": 22.5
+  },
+  "revenueGrowth": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: latest vs prior annual Total Revenue",
+   "value": 0.2
+  },
+  "roce": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: EBIT / (Total Assets - Current Liabilities) (annual)",
+   "value": 0.1
+  },
+  "roe": {
+   "asOf": "2025-03-31",
+   "available": true,
+   "source": "derived: Net Income / Stockholders Equity (annual)",
+   "value": 0.15
+  }
+ },
+ "note": "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting.",
+ "pointInTime": false,
+ "retrievedAt": "2026-12-06",
+ "ticker": "RELIANCE.NS",
+ "warnings": []
+}

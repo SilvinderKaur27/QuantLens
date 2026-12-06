@@ -1,0 +1,92 @@
+{
+ "asOf": null,
+ "benchmark": "^NSEI",
+ "benchmarkOutlook": {
+  "detail": "Bearish indicator alignment.",
+  "label": "Bearish",
+  "score": 100,
+  "signals": [
+   {
+    "name": "price_vs_sma50",
+    "vote": "bearish"
+   },
+   {
+    "name": "rsi14",
+    "vote": "bearish"
+   },
+   {
+    "name": "macd",
+    "vote": "bearish"
+   }
+  ],
+  "signalsAvailable": 3,
+  "signalsExpected": 3
+ },
+ "benchmarkTrend": {
+  "asOf": null,
+  "barsUsed": 187,
+  "bollinger": {
+   "bandwidth": 0.0398,
+   "lower": 24479.41,
+   "middle": 24976.71,
+   "numStd": 2.0,
+   "percentB": 0.1324,
+   "period": 20,
+   "position": "inside bands",
+   "upper": 25474.01
+  },
+  "lastBarDate": "2025-09-30",
+  "macd": -16.8544,
+  "macdHistogram": -68.5583,
+  "macdMomentum": "Bearish",
+  "macdSignal": 51.7039,
+  "momentum": {
+   "roc10": -0.024882,
+   "roc5": -0.022186
+  },
+  "price": 24611.1,
+  "priceVsSma50": "below",
+  "rsi": 38.13,
+  "rsiSignal": "Neutral",
+  "sma50": 24847.98,
+  "stale": false,
+  "supportResistance": {
+   "distanceToResistancePct": 3.4,
+   "distanceToSupportPct": 0.32,
+   "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+   "pivot": {
+    "P": 24643.53,
+    "R1": 24699.37,
+    "S1": 24555.27
+   },
+   "resistance": 25448.95,
+   "support": 24533.2
+  },
+  "ticker": "^NSEI",
+  "volume": {
+   "avg20": 273775.0,
+   "latest": 303000,
+   "ratio": 1.107,
+   "trend": "in line with average"
+  }
+ },
+ "metrics": {
+  "bench_ret_20d": 0.001282,
+  "bench_ret_60d": -0.03338,
+  "benchmarkVolatility": 0.08265,
+  "beta": 0.945269,
+  "correlation": 0.485775,
+  "direction20d": "disagree",
+  "lastBarDate": "2025-09-30",
+  "overlapSessions": 187,
+  "relative_20d": -0.003111,
+  "relative_60d": -0.069973,
+  "stockVolatility": 0.160829,
+  "stock_ret_20d": -0.001829,
+  "stock_ret_60d": -0.103354,
+  "volatilityRatio": 1.945899,
+  "windowSessions": 60
+ },
+ "stale": false,
+ "ticker": "RELIANCE.NS"
+}

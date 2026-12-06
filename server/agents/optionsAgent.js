@@ -1,202 +1,57 @@
-const OPTIONS_API_BASE =
-  process.env.OPTIONS_API_BASE || "http://localhost:5000";
+const { ClaimBuilder, metricRef, result, failed, cleanMetrics, num } = require("../lib/agentResult");
 
-async function runOptionsAgent(input = {}) {
-  const ticker = input.ticker;
+const NAME = "options";
 
-  if (typeof ticker !== "string" || !ticker.trim()) {
-    return {
-      agentName: "options",
-      status: "failed",
-      findings: [],
-      metrics: {},
-      warnings: ["A valid ticker symbol is required."],
-    };
-  }
-
+async function runOptionsAgent(input = {}, services = {}) {
+  const ticker = typeof input.ticker === "string" ? input.ticker.trim().toUpperCase() : "";
+  if (!ticker) return failed(NAME, "A valid ticker symbol is required.");
   try {
-    // Forward optional parameters to the existing Express endpoint.
-    const params = new URLSearchParams();
-
-    if (input.strike != null) {
-      params.set("strike", String(input.strike));
-    }
-
-    if (input.days != null) {
-      params.set("days", String(input.days));
-    }
-
-    if (input.rate != null) {
-      params.set("rate", String(input.rate));
-    }
-
-    const query = params.toString();
-    const url =
-      `${OPTIONS_API_BASE}/api/options/${encodeURIComponent(ticker.trim())}` +
-      (query ? `?${query}` : "");
-
-    const response = await fetch(url, {
-      signal: AbortSignal.timeout(20000),
+    const d = await services.analytics.options({
+      ticker, strike: input.strike, days: input.days, rate: input.rate,
+      volatility: input.volatility, dividendYield: input.dividendYield, asOf: input.asOf,
     });
-
-    if (!response.ok) {
-      throw new Error(`Options API returned HTTP ${response.status}`);
+    const { call, put, assumptions = {}, inputs = {}, scenarios = [] } = d;
+    if (!call || !put || !Number.isFinite(Number(call.price)) || !Number.isFinite(Number(put.price))) {
+      throw new Error("Options service response is missing valid call or put prices.");
     }
-
-    const data = await response.json();
-
-    // Match the response structure confirmed from your existing API.
-    const call = data.call;
-    const put = data.put;
-    const assumptions = data.assumptions;
-    const scenarios = data.scenarios;
-
-    if (
-      !call ||
-      !put ||
-      !Number.isFinite(Number(call.price)) ||
-      !Number.isFinite(Number(put.price))
-    ) {
-      throw new Error(
-        "Options API response is missing valid call or put prices."
-      );
+    const metrics = cleanMetrics({
+      spot: num(inputs.spot), strike: num(inputs.strike),
+      callPrice: num(call.price), putPrice: num(put.price),
+      callDelta: num(call.delta), putDelta: num(put.delta),
+      gamma: num(call.gamma), vega: num(call.vega), vegaPerVolPoint: num(call.vega_per_vol_point),
+      callThetaPerDay: num(call.theta_per_day), putThetaPerDay: num(put.theta_per_day),
+      callRho: num(call.rho), putRho: num(put.rho),
+      daysToExpiry: num(assumptions.days_to_expiry), volatility: num(assumptions.volatility),
+      riskFreeRate: num(assumptions.risk_free_rate), dividendYield: num(assumptions.dividend_yield),
+      volatilitySource: assumptions.volatility_source, scenarioCount: scenarios.length,
+    });
+    const c = new ClaimBuilder(NAME);
+    const R = (k) => metricRef(NAME, k);
+    const { spot, strike } = metrics;
+    if (spot !== undefined && strike !== undefined) {
+      c.add(spot > strike ? `Spot (${spot}) is above the strike (${strike}): the call is in the money and the put is out of the money.`
+        : spot < strike ? `Spot (${spot}) is below the strike (${strike}): the call is out of the money and the put is in the money.`
+          : "The call and put are at the money.", [R("spot"), R("strike")], "neutral");
     }
-
-    const metrics = {
-      spot: Number(data.inputs?.spot),
-      strike: Number(data.inputs?.strike),
-      callPrice: Number(call.price),
-      putPrice: Number(put.price),
-      callDelta: Number(call.delta),
-      putDelta: Number(put.delta),
-      callThetaPerDay: Number(call.theta_per_day),
-      putThetaPerDay: Number(put.theta_per_day),
-      daysToExpiry: Number(assumptions?.days_to_expiry),
-      volatility: Number(assumptions?.volatility),
-      riskFreeRate: Number(assumptions?.risk_free_rate),
-    };
-
-    // Remove unavailable values instead of reporting NaN.
-    for (const [key, value] of Object.entries(metrics)) {
-      if (!Number.isFinite(value)) {
-        delete metrics[key];
-      }
+    c.add(`Modelled call price is ${metrics.callPrice} and put price is ${metrics.putPrice} (Black-Scholes, European; theoretical, not a market quote).`, [R("callPrice"), R("putPrice")], "neutral");
+    if (metrics.callDelta !== undefined) c.add(`Call delta is ${metrics.callDelta} and put delta is ${metrics.putDelta}: sensitivity of option price to a small move in the underlying.`, [R("callDelta"), R("putDelta")], "neutral");
+    if (metrics.gamma !== undefined) c.add(`Gamma is ${metrics.gamma} per unit of spot and vega is ${metrics.vegaPerVolPoint} per volatility point.`, [R("gamma"), R("vegaPerVolPoint")], "neutral");
+    if (metrics.callThetaPerDay !== undefined) c.add(`Theta is ${metrics.callThetaPerDay} per calendar day for the call and ${metrics.putThetaPerDay} for the put.`, [R("callThetaPerDay"), R("putThetaPerDay")], "risk");
+    if (scenarios.length) {
+      const lo = scenarios[0], hi = scenarios[scenarios.length - 1];
+      c.add(`Across the ${scenarios.length} price scenarios the call price moves from ${lo.call.price} to ${hi.call.price} and the put price from ${lo.put.price} to ${hi.put.price}.`, [R("scenarioCount")].concat([{ type: "scenario", ref: `${lo.stock_change_percent}` }, { type: "scenario", ref: `${hi.stock_change_percent}` }]), "neutral");
     }
+    c.add(`Volatility used: ${metrics.volatility} (${metrics.volatilitySource}); this is historical, not implied, volatility.`, [R("volatility")], "neutral");
 
-    const findings = [];
-    const warnings = [];
-
-    const spot = metrics.spot;
-    const strike = metrics.strike;
-
-    if (Number.isFinite(spot) && Number.isFinite(strike)) {
-      if (spot > strike) {
-        findings.push("The call is in the money and the put is out of the money.");
-      } else if (spot < strike) {
-        findings.push("The call is out of the money and the put is in the money.");
-      } else {
-        findings.push("The call and put are at the money.");
-      }
-    }
-
-    findings.push(
-      `Modelled call price: ${metrics.callPrice}.`,
-      `Modelled put price: ${metrics.putPrice}.`
-    );
-
-    if (Number.isFinite(metrics.callDelta)) {
-      findings.push(
-        `Call delta is ${metrics.callDelta}; it estimates the call price's sensitivity to a small change in the underlying price.`
-      );
-    }
-
-    if (Number.isFinite(metrics.putDelta)) {
-      findings.push(
-        `Put delta is ${metrics.putDelta}; it estimates the put price's sensitivity to a small change in the underlying price.`
-      );
-    }
-
-    if (
-      Number.isFinite(metrics.callThetaPerDay) &&
-      Number.isFinite(metrics.putThetaPerDay)
-    ) {
-      findings.push(
-        "Daily theta values are reported using the existing API's convention."
-      );
-
-      if (metrics.putThetaPerDay > 0) {
-        warnings.push(
-          "Put daily theta is positive. Verify the API's theta sign convention before interpreting it as time decay."
-        );
-      }
-    }
-
-    if (Array.isArray(scenarios)) {
-      metrics.scenarioCount = scenarios.length;
-
-      const validScenarios = scenarios.filter(
-        (scenario) =>
-          Number.isFinite(Number(scenario.scenario_spot)) &&
-          scenario.call &&
-          scenario.put &&
-          Number.isFinite(Number(scenario.call.price)) &&
-          Number.isFinite(Number(scenario.put.price))
-      );
-
-      if (validScenarios.length > 0) {
-        const lowestSpot = validScenarios[0];
-        const highestSpot = validScenarios[validScenarios.length - 1];
-
-        findings.push(
-          `The supplied scenario table contains ${validScenarios.length} valid stock-price scenarios.`
-        );
-
-        if (
-          Number(highestSpot.scenario_spot) >
-          Number(lowestSpot.scenario_spot)
-        ) {
-          findings.push(
-            `Across the supplied scenarios, call price changes from ${lowestSpot.call.price} to ${highestSpot.call.price}, while put price changes from ${lowestSpot.put.price} to ${highestSpot.put.price}.`
-          );
-        }
-      } else {
-        warnings.push("No valid option scenarios were found in the response.");
-      }
-    } else {
-      warnings.push("The API did not return a scenarios array.");
-    }
-
-    if (assumptions?.volatility_source) {
-      findings.push(
-        `Volatility source: ${assumptions.volatility_source}.`
-      );
-    }
-
-    if (data.price_source) {
-      warnings.push(String(data.price_source));
-    }
-
-    return {
-      agentName: "options",
-      status: "completed",
-      ticker: data.ticker || ticker.trim().toUpperCase(),
-      model: data.model || "Black-Scholes",
-      exerciseStyle: data.exercise_style || "unspecified",
-      findings,
-      metrics,
-      scenarios: Array.isArray(scenarios) ? scenarios : [],
-      assumptions: assumptions || {},
-      warnings,
-    };
+    const warnings = [d.price_source].filter(Boolean);
+    if (d.stale) warnings.push("Price data is stale (served from cache after a fetch failure).");
+    return result(NAME, {
+      status: "completed", ticker, model: d.model, exerciseStyle: d.exercise_style,
+      findings: c.findings, claims: c.claims, metrics, warnings, scenarios, assumptions,
+      inputs, call, put, stale: !!d.stale, source: "analytics /options",
+    });
   } catch (error) {
-    return {
-      agentName: "options",
-      status: "failed",
-      ticker: ticker.trim().toUpperCase(),
-      findings: [],
-      metrics: {},
-      warnings: [error.message || "Options analysis failed."],
-    };
+    return failed(NAME, error, { ticker });
   }
 }
 
