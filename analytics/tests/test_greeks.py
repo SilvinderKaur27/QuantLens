@@ -71,3 +71,19 @@ def test_invalid_inputs_rejected_for_new_greeks():
             fn(**{**BASE, "sigma": 0})
     with pytest.raises(ValueError):
         bs.rho(**BASE, option_type="future")
+
+
+def test_t3_report_reference_greeks():
+    """Report T3: S=K=100, T=1, r=0.05, sigma=0.2."""
+    a = dict(S=100.0, K=100.0, T=1.0, r=0.05, sigma=0.20)
+    assert bs.delta(**a, option_type="call") == pytest.approx(0.6368, abs=5e-5)
+    assert bs.delta(**a, option_type="put") == pytest.approx(-0.3632, abs=5e-5)
+    theta_year = bs.theta(**a, option_type="call") * 365.0
+    assert theta_year == pytest.approx(-6.414, abs=5e-4)
+    assert bs.theta(**a, option_type="call") == pytest.approx(-0.0176, abs=5e-5)
+    # finite-difference agreement (central differences)
+    h = 1e-4
+    p = lambda **kw: bs.price(**{**a, **kw}, option_type="call")
+    assert bs.delta(**a, option_type="call") == pytest.approx((p(S=100 + h) - p(S=100 - h)) / (2 * h), abs=1e-6)
+    fd_theta_year = -(p(T=1 + h) - p(T=1 - h)) / (2 * h)
+    assert theta_year == pytest.approx(fd_theta_year, abs=1e-5)

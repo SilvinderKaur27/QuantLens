@@ -131,3 +131,18 @@ test("proxied routes preserve upstream 4xx and map outages to 503", async () => 
     assert.equal((await http("/api/options/A.NS?strike=a&days=2&rate=0.05")).status, 400);
   });
 });
+
+test("T4: /api/report and /api/agents/run return a clean 400 for an unknown ticker, before any agent or LLM call", async () => {
+  const err = Object.assign(new Error("No price data found for 'NOSUCH.NS'."), { status: 400 });
+  const analytics = fakeAnalytics({ trend: async () => { throw err; } });
+  const llm = fakeLLM([{}], { available: true });
+  await withServer({ analytics, llm }, async (http) => {
+    for (const route of ["/api/report", "/api/agents/run"]) {
+      const r = await http(route, { ticker: "NOSUCH.NS", strike: 100, days: 30, rate: 0.05 });
+      assert.equal(r.status, 400);
+      assert.match(r.body.error, /No price data/);
+    }
+    assert.equal(analytics.calls.filter((c) => c.name === "options").length, 0);
+    assert.equal(llm.requests.length, 0);
+  });
+});

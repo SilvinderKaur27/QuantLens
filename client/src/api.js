@@ -38,8 +38,7 @@ const post = (path, body) =>
   });
 const get = (path, params) => fetchJSON(`${API_BASE}${path}${qs(params)}`);
 
-/** UI percent -> API decimal (5 -> 0.05). The only conversion the client does. */
-export const percentToDecimal = (percent) => Number(percent) / 100;
+export { percentToDecimal } from "./rate.js";
 
 export const api = {
   health: () => get("/api/health"),

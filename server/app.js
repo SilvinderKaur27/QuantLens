@@ -66,6 +66,17 @@ function createApp(overrides = {}) {
     return report;
   }
 
+  /** Fail fast with a clean 4xx for an unknown ticker or too little price history (before any agent or LLM call). */
+  async function precheckTicker(input) {
+    try {
+      await analytics.trend(input.ticker, { asOf: input.asOf });
+      return null;
+    } catch (e) {
+      if (e && e.status >= 400 && e.status < 500) return { status: e.status === 404 ? 404 : 400, error: e.message };
+      return null; // service trouble: let the report degrade per agent instead
+    }
+  }
+
   // Proxy a Flask GET, preserving its status/body shape.
   const proxy = (fn) => async (req, res) => {
     try {
@@ -132,6 +143,8 @@ function createApp(overrides = {}) {
   app.post("/api/agents/run", async (req, res) => {
     const { input, error } = parseAnalysisInput(req.body || {});
     if (error) return res.status(400).json({ error });
+    const bad = await precheckTicker(input);
+    if (bad) return res.status(bad.status).json({ error: bad.error });
     try {
       const report = await getReport(input);
       const synthesis = await runSynthesisAgent({ agents: report.agents, conflicts: report.conflicts });
@@ -146,6 +159,8 @@ function createApp(overrides = {}) {
   app.post("/api/report", async (req, res) => {
     const { input, error } = parseAnalysisInput(req.body || {});
     if (error) return res.status(400).json({ error });
+    const bad = await precheckTicker(input);
+    if (bad) return res.status(bad.status).json({ error: bad.error });
     try {
       return res.json(await getReport(input, { fresh: req.body?.fresh === true }));
     } catch (e) {
