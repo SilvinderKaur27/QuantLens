@@ -7,10 +7,12 @@ from flask import Flask, jsonify, request
 import blackscholes as bs
 from confidence import build_uncertainty, classify_outlook
 from data import get_stock_data_cached
+from fundamentals import get_fundamentals
 from get_trend import calculate_trend
 from historical_volatility import calculate_historical_volatility
 from marketrisk import compute_market_risk
 from montecarlo import mc_european
+import news_retrieval
 
 app = Flask(__name__)
 
@@ -240,6 +242,53 @@ def options():
     except Exception:
         app.logger.exception("Option pricing failed.")
         return _error("Unable to calculate option prices.", 502)
+
+
+@app.get("/fundamentals")
+def fundamentals_route():
+    ticker = _ticker()
+    if not ticker:
+        return _error("Ticker is required.", 400)
+    if request.args.get("as_of"):
+        return _error("Fundamentals have no point-in-time source; as_of is not supported.", 400)
+    try:
+        return jsonify(get_fundamentals(ticker))
+    except ValueError as error:
+        return _error(str(error), 400)
+    except Exception:
+        app.logger.exception("Fundamentals failed.")
+        return _error("Unable to fetch fundamentals.", 502)
+
+
+def _news_store():
+    if os.environ.get("QUANTLENS_EMBEDDING") == "hash":      # offline / CI
+        return news_retrieval.get_store(embedding_function=news_retrieval.HashEmbedding())
+    return news_retrieval.get_store()
+
+
+@app.get("/news")
+def news():
+    ticker = _ticker()
+    if not ticker:
+        return _error("Ticker is required.", 400)
+    try:
+        as_of = _as_of()
+        days = int(_num_arg("days", required=False, default=14))
+        k = int(_num_arg("limit", required=False, default=10))
+        store = _news_store()
+        refresh = None
+        if request.args.get("refresh", "1") not in ("0", "false"):
+            refresh = news_retrieval.refresh_news(store, ticker, as_of, window_days=days)
+        rows = store.retrieve(ticker, as_of=as_of, query=request.args.get("q"), k=k, since_days=days)
+        cutoff = news_retrieval.decision_timestamp(as_of)
+        return jsonify(ticker=ticker, asOf=as_of, decisionTimestamp=cutoff.isoformat(),
+                       count=len(rows), articles=rows, refresh=refresh,
+                       note="Headline + snippet only; full article text is not retrieved.")
+    except ValueError as error:
+        return _error(str(error), 400)
+    except Exception:
+        app.logger.exception("News retrieval failed.")
+        return _error("Unable to retrieve news.", 502)
 
 
 @app.get("/impliedvol")
