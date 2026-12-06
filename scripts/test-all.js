@@ -8,6 +8,7 @@ const steps = [
   ["pytest: evaluation", findPython(), ["-m", "pytest", "-q"], path.join(root, "evaluation")],
   ["node: server", process.execPath, ["--test", "test/"], path.join(root, "server")],
   ["node: evaluation", process.execPath, ["--test", "test/"], path.join(root, "evaluation")],
+  ["node: client", process.execPath, ["--test", "test/"], path.join(root, "client")],
 ];
 let failed = false;
 for (const [name, cmd, args, cwd] of steps) {

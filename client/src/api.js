@@ -14,9 +14,11 @@ export async function fetchJSON(url, options = {}) {
     body = {};
   }
   if (!response.ok) {
-    throw new Error(
+    const error = new Error(
       body.error || body.message || `Request failed (${response.status})`
     );
+    error.status = response.status; // lets the UI pick a safe message; it never shows `message`
+    throw error;
   }
   return body;
 }

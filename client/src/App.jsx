@@ -1,6 +1,14 @@
 import { useState } from "react";
-import "./App.css";
+import "./legacy.css";
+import "./ql.css";
 import { API_BASE, fetchJSON, percentToDecimal } from "./api";
+import { parseInput } from "./lib/format.js";
+import { describeError, SAFE } from "./lib/safeError.js";
+import Header from "./components/Header.jsx";
+import InputBar from "./components/InputBar.jsx";
+import ConfidenceOutlook from "./components/ConfidenceOutlook.jsx";
+import { Note } from "./components/ui.jsx";
+import { Warn } from "./components/icons.jsx";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
 const DEFAULT_MARKET_TICKER = "^NSEI";
@@ -97,121 +105,49 @@ function MetricCard({ label, value, note }) {
   );
 }
 
-function OutlookCard({ title, ticker, outlook, loading }) {
-  const label = outlook?.label || "Neutral";
-  const className = label.toLowerCase();
-  const score = Number.isFinite(outlook?.score) ? outlook.score : null;
-
-  return (
-    <section className={`outlook-card outlook-${className}`}>
-      <div className="outlook-heading">
-        <div>
-          <p className="eyebrow">{title}</p>
-          <h3>{ticker}</h3>
-        </div>
-        <span className="outlook-indicator" aria-hidden="true" />
-      </div>
-
-      <div className="outlook-result">
-        {loading ? "Analyzing…" : label}
-      </div>
-
-      <div className="confidence-row">
-        <span>Confidence score</span>
-        <strong>
-          {loading ? "—" : score === null ? "N/A" : `${score}/100`}
-        </strong>
-      </div>
-
-      {score !== null && !loading && (
-        <div
-          className="confidence-track"
-          role="progressbar"
-          aria-label={`${title} alignment score`}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={score}
-        >
-          <div
-            className="confidence-fill"
-            style={{ width: `${score}%` }}
-          />
-        </div>
-      )}
-
-      <p className="muted">
-        {loading
-          ? "Fetching and evaluating indicator data."
-          : outlook?.detail || "Run an analysis to view the outlook."}
-      </p>
-
-      <p className="confidence-disclaimer">
-        Indicator-alignment score, not a probability of future price movement.
-      </p>
-    </section>
-  );
-}
-
 function App() {
-  const [ticker, setTicker] = useState(DEFAULT_TICKER);
-  const [marketTicker, setMarketTicker] = useState(DEFAULT_MARKET_TICKER);
-  const [strike, setStrike] = useState("1400");
-  const [days, setDays] = useState("30");
-  const [riskFreeRate, setRiskFreeRate] = useState("5");
+  const [values, setValues] = useState({
+    ticker: DEFAULT_TICKER, marketTicker: DEFAULT_MARKET_TICKER, strike: "1400", days: "30", rate: "5",
+  });
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [failure, setFailure] = useState(null);
+  const [page, setPage] = useState("analyze");
+  const setValue = (key, value) => {
+    setValues((v) => ({ ...v, [key]: value }));
+    setFieldErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
+  };
 
   const [loading, setLoading] = useState(false);
   const [hasResults, setHasResults] = useState(false);
-  const [error, setError] = useState("");
   const [data, setData] = useState(null);
   const [aiExplanation, setAiExplanation] = useState(null);
-  const [aiError, setAiError] = useState("");
+  const [aiFailed, setAiFailed] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
 
   const [agentResults, setAgentResults] = useState(null);
   const [agentsLoading, setAgentsLoading] = useState(false);
-  const [agentsError, setAgentsError] = useState("");
+  const [agentsFailed, setAgentsFailed] = useState(false);
 
   async function handleAnalyze(event) {
     event.preventDefault();
-    setError("");
-    setAiError("");
+    setFailure(null);
+    setAiFailed(false);
     setAiExplanation(null);
 
-    const cleanTicker = ticker.trim().toUpperCase();
-    const cleanMarketTicker = marketTicker.trim().toUpperCase();
-    const strikeValue = Number(strike);
-    const daysValue = Number(days);
-    const ratePercent = Number(riskFreeRate);
+    const cleanTicker = values.ticker.trim().toUpperCase();
+    const cleanMarketTicker = values.marketTicker.trim().toUpperCase();
+    const strikeValue = parseInput(values.strike);
+    const daysValue = parseInput(values.days);
+    const ratePercent = parseInput(values.rate);
 
-    if (!cleanTicker) {
-      setError("Enter a stock ticker.");
-      return;
-    }
-
-    if (!cleanMarketTicker) {
-      setError("Enter a market benchmark ticker.");
-      return;
-    }
-
-    if (!Number.isFinite(strikeValue) || strikeValue <= 0) {
-      setError("Strike price must be a positive number.");
-      return;
-    }
-
-    if (!Number.isFinite(daysValue) || daysValue <= 0) {
-      setError("Days to expiry must be a positive number.");
-      return;
-    }
-
-    if (
-      riskFreeRate.trim() === "" ||
-      !Number.isFinite(ratePercent) ||
-      ratePercent < -100 ||
-      ratePercent > 100
-    ) {
-      setError("Risk-free rate must be between -100% and 100%.");
-      return;
-    }
+    const errs = {};
+    if (!cleanTicker) errs.ticker = "Enter a stock ticker.";
+    if (!cleanMarketTicker) errs.marketTicker = "Enter a benchmark ticker.";
+    if (strikeValue === null || strikeValue <= 0) errs.strike = "Enter a strike above zero.";
+    if (daysValue === null || daysValue <= 0) errs.days = "Enter days above zero.";
+    if (ratePercent === null || ratePercent < -100 || ratePercent > 100) errs.rate = "Enter a rate from -100 to 100.";
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) return;
 
     setLoading(true);
     setHasResults(false);
@@ -272,7 +208,7 @@ function App() {
 
       // Run the two implemented agents using the same analysis inputs.
       setAgentsLoading(true);
-      setAgentsError("");
+      setAgentsFailed(false);
       setAgentResults(null);
 
       try {
@@ -290,9 +226,8 @@ function App() {
 
         setAgentResults(agentResponse);
       } catch (agentRequestError) {
-        setAgentsError(
-          agentRequestError.message || "Could not run the analysis agents."
-        );
+        console.error("agents/run failed:", agentRequestError);
+        setAgentsFailed(true);
       } finally {
         setAgentsLoading(false);
       }
@@ -322,18 +257,16 @@ function App() {
           explanationResponse?.explanation ?? explanationResponse
         );
       } catch (aiRequestError) {
-        setAiError(
-          aiRequestError.message ||
-            "The analysis loaded, but the AI explanation could not be generated."
-        );
+        console.error("explain failed:", aiRequestError);
+        setAiFailed(true);
       } finally {
         setAiLoading(false);
       }
     } catch (requestError) {
-      setError(
-        requestError.message ||
-          "Could not load the analysis. Check that Express and Flask are running."
-      );
+      console.error("analysis failed:", requestError);
+      const safe = describeError(requestError);
+      setFailure(safe);
+      if (safe.kind === "ticker") setFieldErrors({ ticker: SAFE.ticker.field });
     } finally {
       setLoading(false);
     }
@@ -346,9 +279,6 @@ function App() {
   const scenarios = Array.isArray(options?.scenarios)
     ? options.scenarios
     : [];
-
-  const stockOutlook = data?.stockOutlook ?? null;
-  const marketOutlook = data?.marketOutlook ?? null;
 
   const stockPrice =
     getLatestPrice(data?.stock ?? {}) ??
@@ -382,155 +312,32 @@ function App() {
   const priceRows = getPriceRows(data?.stock ?? {}).slice(-5).reverse();
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="StockLens home">
-          <span className="brand-mark">S</span>
-          <span>StockLens</span>
-        </a>
-        <span className="topbar-label">Stock & Options Analysis</span>
-      </header>
+    <div className="ql">
+      <div className="ql-page">
+        <Header page={page} onNavigate={setPage} />
 
-      <section className="hero">
-        <p className="eyebrow">MARKET INTELLIGENCE WORKSPACE</p>
-        <h1>Understand the numbers behind the market.</h1>
-        <p className="hero-copy">
-          Analyze technical indicators, theoretical option values, price
-          scenarios, and the directional outlook for a stock and its broader
-          market benchmark.
-        </p>
-      </section>
+        <Note>Theoretical Black-Scholes values · Latest close, not a live quote · Fundamentals are a latest snapshot · News is headline and snippet only</Note>
 
-      <section className="panel input-panel">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">ANALYSIS CONFIGURATION</p>
-            <h2>Set your inputs</h2>
-          </div>
-          <span className="live-tag">Backend connected on request</span>
-        </div>
+        <InputBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} />
 
-        <form onSubmit={handleAnalyze}>
-          <div className="input-grid">
-            <label className="field">
-              <span>Stock ticker</span>
-              <input
-                value={ticker}
-                onChange={(event) => setTicker(event.target.value)}
-                placeholder="RELIANCE.NS"
-                autoComplete="off"
-                required
-              />
-            </label>
-
-            <label className="field">
-              <span>Market benchmark ticker</span>
-              <input
-                value={marketTicker}
-                onChange={(event) => setMarketTicker(event.target.value)}
-                placeholder="^NSEI"
-                autoComplete="off"
-                required
-              />
-            </label>
-
-            <label className="field">
-              <span>Option strike price</span>
-              <input
-                type="number"
-                min="0.01"
-                step="any"
-                value={strike}
-                onChange={(event) => setStrike(event.target.value)}
-                required
-              />
-            </label>
-
-            <label className="field">
-              <span>Days to expiry</span>
-              <input
-                type="number"
-                min="1"
-                step="1"
-                value={days}
-                onChange={(event) => setDays(event.target.value)}
-                required
-              />
-            </label>
-
-            <label className="field">
-              <span>Risk-free rate (%)</span>
-              <input
-                type="number"
-                min="-100"
-                max="100"
-                step="0.1"
-                value={riskFreeRate}
-                onChange={(event) => setRiskFreeRate(event.target.value)}
-                required
-              />
-              <small>
-                Assumption, not a live market rate. Sent to the API as a
-                decimal.
-              </small>
-            </label>
-          </div>
-
-          <div className="form-footer">
-            <p className="muted">
-              Example: 5% is sent as <code>0.05</code>.
-            </p>
-            <button className="primary-button" type="submit" disabled={loading}>
-              {loading ? "Analyzing…" : "Analyze"}
-              {!loading && <span aria-hidden="true"> →</span>}
-            </button>
-          </div>
-        </form>
-
-        {error && (
-          <div className="error-message" role="alert">
-            {error}
+        {failure && (
+          <div className="fail" role="alert">
+            <div className="fail-title"><Warn size={18} />{failure.title}</div>
+            <p>{failure.body}</p>
+            <button type="button" className="btn" onClick={handleAnalyze} disabled={loading}>Retry</button>
           </div>
         )}
-      </section>
 
-      {loading && (
-        <div className="loading-panel" role="status">
-          <span className="spinner" />
-          Fetching stock data, indicators, options, and market benchmark…
-        </div>
-      )}
+        {loading && (
+          <div className="loading-panel" role="status">
+            <span className="spinner" />
+            Fetching stock data, indicators, options, and market benchmark…
+          </div>
+        )}
 
       {hasResults && data && (
         <>
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">PRIORITY FEATURE</p>
-                <h2>Confidence Outlook</h2>
-                <p className="muted">
-                  Indicator-alignment label and 0-100 score, calculated by the
-                  analytics service from SMA50, RSI and MACD. The score is a
-                  heuristic, not a probability of any price move.
-                </p>
-              </div>
-            </div>
-
-            <div className="outlook-grid">
-              <OutlookCard
-                title="Individual stock outlook"
-                ticker={data.ticker}
-                outlook={stockOutlook}
-                loading={loading}
-              />
-              <OutlookCard
-                title="Broader market outlook"
-                ticker={data.marketTicker}
-                outlook={marketOutlook}
-                loading={loading}
-              />
-            </div>
-          </section>
+          <ConfidenceOutlook data={{ ...data, stockPrice }} />
 
           <section className="section-block">
             <div className="section-heading">
@@ -832,9 +639,9 @@ function App() {
               </div>
             )}
 
-            {agentsError && (
+            {agentsFailed && (
               <div className="error-message" role="alert">
-                {agentsError}
+                The agent analysis could not be completed. The sections above are unaffected.
               </div>
             )}
 
@@ -921,9 +728,9 @@ function App() {
                 <p className="muted">Generating an explanation from the latest results…</p>
               )}
 
-              {aiError && (
+              {aiFailed && (
                 <div className="error-message" role="alert">
-                  {aiError}
+                  The written summary could not be generated. The calculated sections above are unaffected.
                 </div>
               )}
 
@@ -949,7 +756,7 @@ function App() {
                 </>
               )}
 
-              {!aiLoading && !aiError && !aiExplanation && (
+              {!aiLoading && !aiFailed && !aiExplanation && (
                 <p className="muted">
                   No AI explanation is available yet.
                 </p>
@@ -977,7 +784,8 @@ function App() {
           </p>
         </section>
       )}
-    </main>
+      </div>
+    </div>
   );
 }
 
