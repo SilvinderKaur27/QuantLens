@@ -15,6 +15,7 @@ import AnalysisSummary from "./components/AnalysisSummary.jsx";
 import {
   Underlying, TechnicalDetail, OptionsSection, ScenariosSection, MarketRiskSection, FundamentalsSection, ConflictsSection,
 } from "./components/Sections.jsx";
+import EvidencePage from "./components/EvidencePage.jsx";
 import { SectionNav, Footer, EmptyState, ProgressCard, Skeleton, FailureCard } from "./components/PageParts.jsx";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
@@ -209,31 +210,35 @@ function App() {
       <div className="ql-page">
         <Header page={page} onNavigate={setPage} />
 
-        <Note>Theoretical Black-Scholes values · Latest close, not a live quote · Fundamentals are a latest snapshot · News is headline and snippet only</Note>
-
-        <InputBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} />
-
-        {failure && <FailureCard failure={failure} onRetry={handleAnalyze} disabled={loading} />}
-
-        {busy && <ProgressCard ticker={values.ticker.trim().toUpperCase()} since={startedAt} {...stage} />}
-        {loading && !hasResults && <Skeleton />}
-
-        {!view && !busy && !failure && <EmptyState />}
-
-        {hasResults && view && (
+        {page === "evidence" ? <EvidencePage /> : (
           <>
-            <SectionNav ticker={view.ticker} marketTicker={view.marketTicker} lastDate={view.trend?.lastBarDate} />
-            <ConfidenceOutlook data={view} />
-            <Underlying data={view} />
-            <TechnicalDetail data={view} />
-            <OptionsSection data={view} />
-            <ScenariosSection data={view} riskAgent={agents.get("riskScenario")} />
-            <MarketRiskSection data={view} agent={agents.get("marketRisk")} stockLabel={view.stockOutlook?.label} />
-            <FundamentalsSection agent={agents.get("fundamental")} />
-            <NewsSection agent={agents.get("news")} loading={agentsLoading} />
-            <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
-            <ConflictsSection agentResults={agentResults} loading={agentsLoading} />
-            <AnalysisSummary agentResults={agentResults} explanation={aiExplanation} aiLoading={aiLoading} aiFailed={aiFailed} />
+          <Note>Theoretical Black-Scholes values · Latest close, not a live quote · Fundamentals are a latest snapshot · News is headline and snippet only</Note>
+
+          <InputBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} />
+
+          {failure && <FailureCard failure={failure} onRetry={handleAnalyze} disabled={loading} />}
+
+          {busy && <ProgressCard ticker={values.ticker.trim().toUpperCase()} since={startedAt} {...stage} />}
+          {loading && !hasResults && <Skeleton />}
+
+          {!view && !busy && !failure && <EmptyState />}
+
+          {hasResults && view && (
+            <>
+              <SectionNav ticker={view.ticker} marketTicker={view.marketTicker} lastDate={view.trend?.lastBarDate} />
+              <ConfidenceOutlook data={view} />
+              <Underlying data={view} />
+              <TechnicalDetail data={view} />
+              <OptionsSection data={view} />
+              <ScenariosSection data={view} riskAgent={agents.get("riskScenario")} />
+              <MarketRiskSection data={view} agent={agents.get("marketRisk")} stockLabel={view.stockOutlook?.label} />
+              <FundamentalsSection agent={agents.get("fundamental")} />
+              <NewsSection agent={agents.get("news")} loading={agentsLoading} />
+              <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
+              <ConflictsSection agentResults={agentResults} loading={agentsLoading} />
+              <AnalysisSummary agentResults={agentResults} explanation={aiExplanation} aiLoading={aiLoading} aiFailed={aiFailed} />
+            </>
+          )}
           </>
         )}
 

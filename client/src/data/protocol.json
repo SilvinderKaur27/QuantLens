@@ -1,0 +1,53 @@
+{
+  "source": "results/FROZEN.json, evaluation/config.json, docs/RESULTS_TABLES.md",
+  "protocolVersion": "1.0",
+  "frozenAt": "2026-12-06T04:18:16.483801+00:00",
+  "gitCommitAtFreeze": "b5b84ebde0190f1828727a3a28c23793525e25c0",
+  "statement": "Thresholds, prompts, rules and test inputs were fixed before any test-period run.",
+  "splits": {
+    "dev": {
+      "start": "2022-01-01",
+      "end": "2023-12-31"
+    },
+    "val": {
+      "start": "2024-01-01",
+      "end": "2024-12-31"
+    },
+    "test": {
+      "start": "2025-01-01",
+      "end": "2025-12-31"
+    }
+  },
+  "purgeGapSessions": 5,
+  "tickers": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "BHARTIARTL.NS"
+  ],
+  "benchmark": "^NSEI",
+  "selectionRule": "Large-cap NIFTY 50 constituents across sectors, fixed by the project before this protocol was written (PROGRESS.md, Nov 2026). No liquidity ranking was run to produce it; mean traded value per ticker is reported descriptively in results/universe_liquidity.csv. Not a random or exhaustive sample.",
+  "llmSubsample": {
+    "size": 120,
+    "seed": 20260101,
+    "stratifyBy": "ticker"
+  },
+  "horizonSessions": 5,
+  "systems": {
+    "S0": "rule-based: Confidence Outlook label -> direction; hv20 > dev 75th-percentile threshold -> high risk. No LLM.",
+    "S0m": "legacy momentum rule: 5-session momentum > +1% bullish, < -1% bearish. No LLM.",
+    "S1": "one LLM call on the full quantitative bundle (same numbers the agents get).",
+    "S2": "S1 plus dated news (forward test only: no point-in-time historical news).",
+    "S3q": "multi-agent (technical, options, riskScenario, marketRisk) + conflicts, quantitative inputs only (historical track).",
+    "S3": "full multi-agent (adds fundamental, news) (forward test only).",
+    "S4-A": "S3 without the news agent / event features (forward test only).",
+    "S4-B": "S3q without the marketRisk agent.",
+    "S4-C": "S3q without conflict reporting."
+  },
+  "contaminationNote": "the older S0 momentum rule (PROGRESS.md, accuracy 31.30 %) was run on the whole 2025 test split once before this protocol was frozen. It has no parameters fitted on test, but the test year was not untouched. LLMs may also have seen 2022-2025 market data in pretraining."
+}

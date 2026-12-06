@@ -8,7 +8,7 @@ export const DASH = "\u2014";
 /** Decimal places per kind of figure. Change here and every screen follows. */
 export const DP = {
   price: 2, ratio: 2, index: 1, percent: 1, points: 1,
-  delta: 3, gamma: 4, greek: 2, macd: 2, rsi: 1, int: 0,
+  delta: 3, gamma: 4, greek: 2, macd: 2, rsi: 1, int: 0, score: 3, brier: 4,
 };
 
 export function toNumber(value) {
