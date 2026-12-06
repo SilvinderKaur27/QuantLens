@@ -56,10 +56,30 @@
      "predicted": 0.36382536382536385
     }
    }
+  },
+  "test": {
+   "n": 332,
+   "brier_calibrated": 0.21412359586172022,
+   "brier_base_rate": 0.21270904362626034,
+   "beats_base_rate": false,
+   "ece": 0.09392243014230965,
+   "observed_hit_rate": 0.286144578313253,
+   "by_score": {
+    "67": {
+     "n": 115,
+     "observed": 0.26956521739130435,
+     "predicted": 0.4107142857142857
+    },
+    "100": {
+     "n": 217,
+     "observed": 0.29493087557603687,
+     "predicted": 0.36382536382536385
+    }
+   }
   }
  },
  "exposeCalibratedProbability": false,
- "reason": "Withheld: test split not evaluated yet.",
+ "reason": "Withheld: calibrated Brier did not beat the dev base-rate predictor on every held-out split.",
  "target": "P(Bullish/Bearish label equals realised 5-session direction | alignment score)",
  "preliminary": true
 }

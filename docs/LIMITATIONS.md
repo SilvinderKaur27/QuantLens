@@ -47,3 +47,8 @@ demonstrates predictive power, profitability, or a validated probability.
 ## Engineering
 * Free-tier Gemini quotas and yfinance rate limits can make runs slow or partial; failures are recorded, never imputed.
 * The Chroma default embedding model downloads on first use; tests use a hash embedding instead.
+
+## Run completeness (2026-12-06)
+The Gemini free tier allows 15 requests/minute and 500 requests/day for the model used. The daily limit was exhausted during
+the test run: S1 and S3q finished (120 cases each), S4-B reached 75/120, S4-C, the 3-repeat non-determinism run and the LLM
+evidence judge did not run. Nothing was imputed for them.
