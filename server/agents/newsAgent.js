@@ -1,6 +1,6 @@
 // Findings come ONLY from validated event records (verbatim excerpt verified).
 const { ClaimBuilder, result, failed, skipped, cleanMetrics } = require("../lib/agentResult");
-const { userMessage, debugRecord } = require("../lib/llmErrors");
+const { userMessage, debugRecord, NEWS_UNAVAILABLE } = require("../lib/llmErrors");
 const { extractEvents } = require("../lib/events");
 
 const NAME = "news";
@@ -12,13 +12,18 @@ async function runNewsAgent(input = {}, services = {}) {
   try {
     const d = await services.analytics.news(ticker, { asOf: input.asOf, days: input.newsDays || 14, limit: input.newsLimit || 10 });
     const articles = d.articles || [];
-    const warnings = [...(d.refresh?.warnings || []), d.note].filter(Boolean);
+    // Fetcher warnings from the analytics service ("google_news_rss failed: ...") are raw provider text:
+    // show one short message, keep the originals in meta.debug and the server log.
+    const rawWarnings = d.refresh?.warnings || [];
+    const debug = rawWarnings.map((w) => debugRecord("analytics /news refresh", w));
+    const res = (o) => result(NAME, { ...o, ...(debug.length || o._debug ? { _debug: [...debug, ...(o._debug || [])] } : {}) });
+    const warnings = [...(rawWarnings.length ? [NEWS_UNAVAILABLE] : []), d.note].filter(Boolean);
     if (articles.length === 0) {
-      return result(NAME, { status: "completed", ticker, findings: [], claims: [], warnings: [...warnings, "No dated articles were retrieved for this window."],
+      return res({ status: "completed", ticker, findings: [], claims: [], warnings: [...warnings, "No dated articles were retrieved for this window."],
         metrics: { articlesRetrieved: 0, eventsValidated: 0, eventsUnsupported: 0 }, articles: [], events: [] });
     }
     if (!services.llm || (services.llm.available && !services.llm.available())) {
-      return result(NAME, { status: "partial", ticker, findings: [], claims: [], articles,
+      return res({ status: "partial", ticker, findings: [], claims: [], articles,
         warnings: [...warnings, "Event extraction unavailable (no LLM configured); articles retrieved but no events were validated."],
         metrics: { articlesRetrieved: articles.length, eventsValidated: 0, eventsUnsupported: 0 }, events: [] });
     }
@@ -27,7 +32,7 @@ async function runNewsAgent(input = {}, services = {}) {
       ex = await extractEvents({ ticker, articles, llm: services.llm });
     } catch (llmError) {
       // Only the LLM step failed: keep the retrieved articles and report a partial result with a safe message.
-      return result(NAME, { status: "partial", ticker, findings: [], claims: [], articles, events: [],
+      return res({ status: "partial", ticker, findings: [], claims: [], articles, events: [],
         warnings: [...warnings, userMessage(llmError)],
         metrics: { articlesRetrieved: articles.length, eventsValidated: 0, eventsUnsupported: 0 },
         _debug: [debugRecord("newsAgent.extractEvents", llmError)] });
@@ -45,12 +50,12 @@ async function runNewsAgent(input = {}, services = {}) {
     });
     if (ex.unsupported.length) warnings.push(`${ex.unsupported.length} extracted event(s) excluded: excerpt not verbatim in the article text.`);
     if (!ex.validated.length) warnings.push("No validated company events were found in the retrieved articles.");
-    return result(NAME, {
+    return res({
       status: "completed", ticker, findings: c.findings, claims: c.claims, metrics, warnings,
       articles, events: ex.records, llmMeta: ex.meta, source: "analytics /news + event extraction",
     });
   } catch (error) {
-    return failed(NAME, error, { ticker });
+    return failed(NAME, NEWS_UNAVAILABLE, { ticker, _debug: [debugRecord("newsAgent", error)] });
   }
 }
 

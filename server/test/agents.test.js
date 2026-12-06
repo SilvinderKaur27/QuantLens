@@ -147,3 +147,16 @@ test("news agent: LLM exception with articles retrieved -> partial with a safe m
   assert.ok(a.warnings.includes("AI service unavailable; rule-based summary shown."));
   assert.ok(!JSON.stringify(a.warnings).includes("secret"));
 });
+
+test("news agent: analytics errors and raw fetcher warnings are replaced by a short message (raw kept in _debug)", async () => {
+  const boom = await runNewsAgent(baseInput, { analytics: fakeAnalytics({ news: async () => { throw new Error("Analytics returned HTTP 502: Embedding function quantlens_hash not found"); } }), llm: fakeLLM([], { available: false }) });
+  assert.equal(boom.status, "failed");
+  assert.deepEqual(boom.warnings, ["News data temporarily unavailable."]);
+  assert.match(JSON.stringify(boom._debug), /quantlens_hash/);
+  const warn = await runNewsAgent(baseInput, { analytics: fakeAnalytics({ news: async () => ({ ...JSON.parse(JSON.stringify(require("./helpers").NEWS)), refresh: { warnings: ["google_news_rss failed: ConnectTimeout: https://news.google.com/rss"] } }) }), llm: fakeLLM([], { available: false }) });
+  assert.equal(warn.status, "partial");
+  assert.ok(warn.articles.length > 0);
+  assert.ok(warn.warnings.includes("News data temporarily unavailable."));
+  assert.ok(!JSON.stringify(warn.warnings).includes("google_news_rss"));
+  assert.match(JSON.stringify(warn._debug), /google_news_rss/);
+});

@@ -263,9 +263,7 @@ def fundamentals_route():
 
 
 def _news_store():
-    if os.environ.get("QUANTLENS_EMBEDDING") == "hash":      # offline / CI
-        return news_retrieval.get_store(embedding_function=news_retrieval.HashEmbedding())
-    return news_retrieval.get_store()
+    return news_retrieval.get_store()      # embedding chosen by news_retrieval.resolve_embedding()
 
 
 @app.get("/news")

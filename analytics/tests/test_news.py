@@ -120,3 +120,33 @@ def test_day_precision_items_unavailable_on_their_own_date(store):
     assert store.retrieve("T.NS", as_of="2025-03-14") == []          # same day: not provably before close
     assert len(store.retrieve("T.NS", as_of="2025-03-15")) == 1       # next day: available
     assert store.retrieve("T.NS", as_of="2025-03-15")[0]["published_at"].startswith("2025-03-14T08:00")
+
+
+# ---- non-mocked Chroma (regression: "Embedding function quantlens_hash not found ... in add") -----------------
+
+def test_real_persistent_chroma_ingest_reopen_and_date_filter(tmp_path):
+    path = tmp_path / "real_chroma"
+    st = nr.NewsStore(path)                       # no embedding passed: the production default path
+    r = st.ingest([art("Reliance profit rises on retail", days_ago=1), art("Reliance old story", days_ago=20)],
+                  "RELIANCE.NS")
+    assert r["added"] == 2
+    del st
+    st2 = nr.NewsStore(path)                      # reopen the persisted collection and add again
+    st2.ingest([art("Reliance new telecom tariff", days_ago=0, hours=-1)], "RELIANCE.NS")
+    rows = st2.retrieve("RELIANCE.NS", as_of="2025-03-14", k=10, since_days=7)
+    titles = " | ".join(x["text"] for x in rows)
+    assert "profit rises" in titles and "telecom tariff" in titles and "old story" not in titles
+    assert all(x["published_ts"] <= nr.decision_timestamp("2025-03-14").timestamp() for x in rows)
+
+
+def test_incompatible_persisted_collection_is_rebuilt(tmp_path):
+    import chromadb
+    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+    path = tmp_path / "old_chroma"
+    path.mkdir()
+    c = chromadb.PersistentClient(path=str(path))
+    c.get_or_create_collection(nr.COLLECTION, metadata={"hnsw:space": "cosine"}, embedding_function=DefaultEmbeddingFunction())
+    del c
+    st = nr.NewsStore(path)                       # different persisted embedding config -> rebuilt, no exception
+    st.ingest([art("Reliance rebuilt store works", days_ago=1)], "RELIANCE.NS")
+    assert len(st.retrieve("RELIANCE.NS", as_of="2025-03-14", k=5, since_days=7)) == 1

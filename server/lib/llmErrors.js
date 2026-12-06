@@ -25,4 +25,6 @@ function debugRecord(where, error) {
   return { where, kind: classify(error), raw: raw.slice(0, 1000) };
 }
 
-module.exports = { userMessage, debugRecord, classify, MESSAGES };
+const NEWS_UNAVAILABLE = "News data temporarily unavailable.";
+
+module.exports = { NEWS_UNAVAILABLE, userMessage, debugRecord, classify, MESSAGES };

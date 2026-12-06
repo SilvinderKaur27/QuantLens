@@ -10,6 +10,7 @@ decision timestamp. A bare date as_of means the NSE close of that day
 (15:30 IST = 10:00 UTC).
 """
 import hashlib
+import os
 import html
 import re
 import threading
@@ -93,6 +94,14 @@ def _hash_embedding(texts, dim=64):
     return out
 
 
+try:  # lets Chroma rebuild this function from a persisted collection config
+    from chromadb.utils.embedding_functions import register_embedding_function as _register_ef
+except Exception:  # pragma: no cover - older chromadb
+    def _register_ef(cls):
+        return cls
+
+
+@_register_ef
 class HashEmbedding:
     """Chroma-compatible embedding function with no model download."""
     def __init__(self, input=None, **_):
@@ -125,15 +134,36 @@ class HashEmbedding:
         return ["cosine", "l2", "ip"]
 
 
+def resolve_embedding():
+    """The one embedding function used everywhere. Default: the deterministic hashed bag-of-tokens function
+    (no download, stable across runs). QUANTLENS_EMBEDDING=minilm opts in to Chroma's all-MiniLM-L6-v2 (ONNX,
+    downloads ~80 MB on first use; not verified live in this project)."""
+    if os.environ.get("QUANTLENS_EMBEDDING", "hash").lower() == "minilm":
+        from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
+        return DefaultEmbeddingFunction()
+    return HashEmbedding()
+
+
 class NewsStore:
-    """embedding_function=None -> Chroma default (all-MiniLM-L6-v2 via ONNX)."""
+    """Always opens the collection with an explicit embedding function (default: resolve_embedding()).
+    A persisted collection created with a different embedding configuration is deleted and recreated; the
+    store is regenerable from the news sources and nothing else is touched."""
 
     def __init__(self, path=DB_PATH, embedding_function=None):
         import chromadb
         Path(path).mkdir(parents=True, exist_ok=True)
         self.client = chromadb.PersistentClient(path=str(path))
-        kw = {"embedding_function": embedding_function} if embedding_function is not None else {}
-        self.col = self.client.get_or_create_collection(COLLECTION, metadata={"hnsw:space": "cosine"}, **kw)
+        ef = embedding_function if embedding_function is not None else resolve_embedding()
+        meta = {"hnsw:space": "cosine"}
+        try:
+            self.col = self.client.get_or_create_collection(COLLECTION, metadata=meta, embedding_function=ef)
+            self.col.configuration  # resolves the persisted embedding config; raises if it cannot be rebuilt
+        except Exception:
+            try:
+                self.client.delete_collection(COLLECTION)
+            except Exception:
+                pass
+            self.col = self.client.get_or_create_collection(COLLECTION, metadata=meta, embedding_function=ef)
 
     def ingest(self, articles, ticker, retrieved_at=None):
         retrieved_at = retrieved_at or datetime.now(timezone.utc)
