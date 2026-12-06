@@ -1,112 +1,28 @@
 import { useState } from "react";
-import "./legacy.css";
 import "./ql.css";
 import { API_BASE, fetchJSON, percentToDecimal } from "./api";
 import { parseInput } from "./lib/format.js";
 import { describeError, SAFE } from "./lib/safeError.js";
+import { latestPrice } from "./lib/sectionsModel.js";
+import { byId } from "./lib/agentsModel.js";
 import Header from "./components/Header.jsx";
 import InputBar from "./components/InputBar.jsx";
 import ConfidenceOutlook from "./components/ConfidenceOutlook.jsx";
 import { Note } from "./components/ui.jsx";
-import { Warn } from "./components/icons.jsx";
 import NewsSection from "./components/NewsSection.jsx";
 import AgentStatus from "./components/AgentStatus.jsx";
 import AnalysisSummary from "./components/AnalysisSummary.jsx";
+import {
+  Underlying, TechnicalDetail, OptionsSection, ScenariosSection, MarketRiskSection, FundamentalsSection, ConflictsSection,
+} from "./components/Sections.jsx";
+import { SectionNav, Footer, EmptyState, ProgressCard, Skeleton, FailureCard } from "./components/PageParts.jsx";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
 const DEFAULT_MARKET_TICKER = "^NSEI";
 
-function numberOrNull(value) {
-  if (value === null || value === undefined || value === "") return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
-}
-
-function formatNumber(value, digits = 2) {
-  const number = numberOrNull(value);
-  return number === null
-    ? "—"
-    : number.toLocaleString("en-IN", {
-        minimumFractionDigits: digits,
-        maximumFractionDigits: digits,
-      });
-}
-
-function formatPrice(value) {
-  const number = numberOrNull(value);
-  return number === null
-    ? "—"
-    : number.toLocaleString("en-IN", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-}
-
-function pick(object, keys) {
-  for (const key of keys) {
-    if (object?.[key] !== undefined && object[key] !== null) {
-      return object[key];
-    }
-  }
-  return null;
-}
-
-function unwrapTrend(raw) {
-  return raw?.trend ?? raw?.data ?? raw ?? {};
-}
-
-function unwrapStock(raw) {
-  return raw?.stock ?? raw?.data ?? raw ?? {};
-}
-
-function getLatestPrice(stock) {
-  const direct = pick(stock, [
-    "currentPrice",
-    "current_price",
-    "price",
-    "latestPrice",
-    "latest_price",
-    "lastClose",
-  ]);
-
-  if (numberOrNull(direct) !== null) return numberOrNull(direct);
-
-  const rows = getPriceRows(stock);
-  const last = rows[rows.length - 1];
-
-  return numberOrNull(
-    pick(last, ["Close", "close", "price", "adjClose", "adj_close"])
-  );
-}
-
-function getPriceRows(stock) {
-  const candidate =
-    stock?.history ??
-    stock?.prices ??
-    stock?.data ??
-    stock?.results ??
-    [];
-
-  if (Array.isArray(candidate)) return candidate;
-  if (Array.isArray(candidate?.history)) return candidate.history;
-  if (Array.isArray(candidate?.prices)) return candidate.prices;
-
-  return [];
-}
-
-function getIndicator(trend, keys) {
-  return numberOrNull(pick(trend, keys));
-}
-
-function MetricCard({ label, value, note }) {
-  return (
-    <div className="metric-card">
-      <span className="metric-label">{label}</span>
-      <strong className="metric-value">{value}</strong>
-      {note && <span className="metric-note">{note}</span>}
-    </div>
-  );
-}
+// Same unwrapping as before: the endpoints return either the object or a wrapper around it.
+const unwrapTrend = (raw) => raw?.trend ?? raw?.data ?? raw ?? {};
+const unwrapStock = (raw) => raw?.stock ?? raw?.data ?? raw ?? {};
 
 function App() {
   const [values, setValues] = useState({
@@ -115,6 +31,7 @@ function App() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [failure, setFailure] = useState(null);
   const [page, setPage] = useState("analyze");
+  const [startedAt, setStartedAt] = useState(0);
   const setValue = (key, value) => {
     setValues((v) => ({ ...v, [key]: value }));
     setFieldErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
@@ -154,6 +71,8 @@ function App() {
 
     setLoading(true);
     setHasResults(false);
+    setStartedAt(Date.now());
+    setAgentResults(null);
 
     try {
       const encodedTicker = encodeURIComponent(cleanTicker);
@@ -275,44 +194,15 @@ function App() {
     }
   }
 
-  const trend = data?.trend ?? {};
-  const options = data?.options ?? {};
-  const call = options?.call ?? {};
-  const put = options?.put ?? {};
-  const scenarios = Array.isArray(options?.scenarios)
-    ? options.scenarios
-    : [];
-
-  const stockPrice =
-    getLatestPrice(data?.stock ?? {}) ??
-    getIndicator(trend, ["price", "currentPrice", "current_price", "close"]);
-
-  const sma50 = getIndicator(trend, ["sma50", "sma_50", "SMA50", "sma"]);
-  const rsi = getIndicator(trend, ["rsi", "rsi14", "rsi_14", "RSI"]);
-  const macd = getIndicator(trend, ["macd", "macdLine", "macd_line"]);
-  const macdSignalLine = getIndicator(trend, [
-    "macdSignal",
-    "macdSignalLine",
-    "macd_signal_line",
-    "signalLine",
-    "signal_line",
-  ]);
-  const macdHistogram = getIndicator(trend, [
-    "macdHistogram",
-    "macd_histogram",
-    "histogram",
-    "macd_hist",
-  ]);
-
-  // API: assumptions.volatility is an annualised decimal (0.2503); the card shows percent.
-  const volatilityDecimal = numberOrNull(options?.assumptions?.volatility);
-  const volatility =
-    volatilityDecimal !== null
-      ? volatilityDecimal * 100
-      : pick(options, ["volatility_percent", "volatility", "sigma"]);
-  const volatilitySource = options?.assumptions?.volatility_source ?? null;
-
-  const priceRows = getPriceRows(data?.stock ?? {}).slice(-5).reverse();
+  const agents = byId(agentResults);
+  const stockPrice = data ? latestPrice(data.stock, data.trend) : null;
+  const view = data ? { ...data, stockPrice } : null;
+  const busy = loading || agentsLoading || aiLoading;
+  const stage = {
+    calc: loading ? "run" : "done",
+    agents: agentsLoading ? "run" : agentResults ? "done" : agentsFailed ? "fail" : "wait",
+    ai: aiLoading ? "run" : aiExplanation ? "done" : aiFailed ? "fail" : "wait",
+  };
 
   return (
     <div className="ql">
@@ -323,332 +213,31 @@ function App() {
 
         <InputBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} />
 
-        {failure && (
-          <div className="fail" role="alert">
-            <div className="fail-title"><Warn size={18} />{failure.title}</div>
-            <p>{failure.body}</p>
-            <button type="button" className="btn" onClick={handleAnalyze} disabled={loading}>Retry</button>
-          </div>
+        {failure && <FailureCard failure={failure} onRetry={handleAnalyze} disabled={loading} />}
+
+        {busy && <ProgressCard ticker={values.ticker.trim().toUpperCase()} since={startedAt} {...stage} />}
+        {loading && !hasResults && <Skeleton />}
+
+        {!view && !busy && !failure && <EmptyState />}
+
+        {hasResults && view && (
+          <>
+            <SectionNav ticker={view.ticker} marketTicker={view.marketTicker} lastDate={view.trend?.lastBarDate} />
+            <ConfidenceOutlook data={view} />
+            <Underlying data={view} />
+            <TechnicalDetail data={view} />
+            <OptionsSection data={view} />
+            <ScenariosSection data={view} riskAgent={agents.get("riskScenario")} />
+            <MarketRiskSection data={view} agent={agents.get("marketRisk")} stockLabel={view.stockOutlook?.label} />
+            <FundamentalsSection agent={agents.get("fundamental")} />
+            <NewsSection agent={agents.get("news")} loading={agentsLoading} />
+            <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
+            <ConflictsSection agentResults={agentResults} loading={agentsLoading} />
+            <AnalysisSummary agentResults={agentResults} explanation={aiExplanation} aiLoading={aiLoading} aiFailed={aiFailed} />
+          </>
         )}
 
-        {loading && (
-          <div className="loading-panel" role="status">
-            <span className="spinner" />
-            Fetching stock data, indicators, options, and market benchmark…
-          </div>
-        )}
-
-      {hasResults && data && (
-        <>
-          <ConfidenceOutlook data={{ ...data, stockPrice }} />
-
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">UNDERLYING ASSET</p>
-                <h2>{data.ticker} overview</h2>
-              </div>
-              <span className="muted">Latest price from available data</span>
-            </div>
-
-            <div className="metric-grid">
-              <MetricCard
-                label="Latest stock price"
-                value={formatPrice(stockPrice)}
-              />
-              <MetricCard
-                label="SMA (50)"
-                value={formatPrice(sma50)}
-                note={
-                  stockPrice !== null && sma50 !== null
-                    ? stockPrice > sma50
-                      ? "Price above SMA"
-                      : stockPrice < sma50
-                        ? "Price below SMA"
-                        : "Price equals SMA"
-                    : "Not returned by API"
-                }
-              />
-              <MetricCard
-                label="RSI (14)"
-                value={formatNumber(rsi)}
-                note={
-                  rsi === null
-                    ? "Not returned by API"
-                    : rsi >= 70
-                      ? "Traditional overbought zone"
-                      : rsi <= 30
-                        ? "Traditional oversold zone"
-                        : "Between 30 and 70"
-                }
-              />
-              <MetricCard
-                label="MACD"
-                value={formatNumber(macd, 4)}
-              />
-              <MetricCard
-                label="MACD signal line"
-                value={formatNumber(macdSignalLine, 4)}
-              />
-              <MetricCard
-                label="MACD histogram"
-                value={formatNumber(macdHistogram, 4)}
-              />
-            </div>
-
-            <div className="panel data-panel">
-              <div className="section-heading compact-heading">
-                <h3>Recent price history</h3>
-                <span className="muted">Latest five rows returned by API</span>
-              </div>
-
-              {priceRows.length > 0 ? (
-                <div className="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Date</th>
-                        <th>Open</th>
-                        <th>High</th>
-                        <th>Low</th>
-                        <th>Close</th>
-                        <th>Volume</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {priceRows.map((row, index) => (
-                        <tr key={`${row.Date ?? row.date ?? index}`}>
-                          <td>
-                            {String(
-                              row.Date ??
-                                row.date ??
-                                row.timestamp ??
-                                "—"
-                            ).slice(0, 10)}
-                          </td>
-                          <td>
-                            {formatPrice(pick(row, ["Open", "open"]))}
-                          </td>
-                          <td>
-                            {formatPrice(pick(row, ["High", "high"]))}
-                          </td>
-                          <td>
-                            {formatPrice(pick(row, ["Low", "low"]))}
-                          </td>
-                          <td>
-                            {formatPrice(
-                              pick(row, ["Close", "close", "price"])
-                            )}
-                          </td>
-                          <td>
-                            {formatNumber(
-                              pick(row, ["Volume", "volume"]),
-                              0
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className="muted">
-                  The stock endpoint did not return a recognizable price-history
-                  array. Other returned analysis is still displayed where
-                  available.
-                </p>
-              )}
-            </div>
-          </section>
-
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">BLACK–SCHOLES MODEL</p>
-                <h2>Option prices & Greeks</h2>
-              </div>
-              <span className="muted">
-                Strike {formatPrice(data.strike)} · {data.days} days · Rate{" "}
-                {formatNumber(data.ratePercent, 2)}%
-              </span>
-            </div>
-
-            <div className="options-grid">
-              <article className="option-card">
-                <p className="eyebrow">CALL OPTION</p>
-                <h3>{formatPrice(pick(call, ["price", "optionPrice"]))}</h3>
-                <div className="option-detail">
-                  <span>Delta</span>
-                  <strong>{formatNumber(call.delta, 4)}</strong>
-                </div>
-                <div className="option-detail">
-                  <span>Theta per day</span>
-                  <strong>
-                    {formatNumber(
-                      pick(call, ["theta_per_day", "thetaPerDay", "theta"]),
-                      5
-                    )}
-                  </strong>
-                </div>
-              </article>
-
-              <article className="option-card">
-                <p className="eyebrow">PUT OPTION</p>
-                <h3>{formatPrice(pick(put, ["price", "optionPrice"]))}</h3>
-                <div className="option-detail">
-                  <span>Delta</span>
-                  <strong>{formatNumber(put.delta, 4)}</strong>
-                </div>
-                <div className="option-detail">
-                  <span>Theta per day</span>
-                  <strong>
-                    {formatNumber(
-                      pick(put, ["theta_per_day", "thetaPerDay", "theta"]),
-                      5
-                    )}
-                  </strong>
-                </div>
-              </article>
-            </div>
-
-            <div className="metric-grid">
-              <MetricCard
-                label="Volatility used"
-                value={
-                  numberOrNull(volatility) === null
-                    ? "—"
-                    : `${formatNumber(volatility, 2)}%`
-                }
-                note={
-                  volatilitySource === "user-supplied volatility"
-                    ? "User-supplied override"
-                    : volatilitySource
-                      ? `${volatilitySource[0].toUpperCase()}${volatilitySource.slice(1)}`
-                      : "Source not reported"
-                }
-              />
-              <MetricCard
-                label="Risk-free rate"
-                value={`${formatNumber(data.ratePercent)}%`}
-                note="User-configured assumption"
-              />
-              <MetricCard
-                label="Strike price"
-                value={formatPrice(data.strike)}
-              />
-              <MetricCard
-                label="Expiry"
-                value={`${data.days} days`}
-              />
-            </div>
-          </section>
-
-          <section className="section-block">
-            <div className="section-heading">
-              <div>
-                <p className="eyebrow">WHAT-IF ANALYSIS</p>
-                <h2>Option price scenarios</h2>
-                <p className="muted">
-                  The underlying stock price changes while the other model
-                  inputs are held constant.
-                </p>
-              </div>
-            </div>
-
-            <div className="panel table-panel">
-              {scenarios.length > 0 ? (
-                <div className="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Stock move</th>
-                        <th>Scenario stock price</th>
-                        <th>Call price</th>
-                        <th>Put price</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {scenarios.map((scenario, index) => (
-                        <tr
-                          key={`${scenario.stock_change_percent ?? scenario.change_percent ?? index}`}
-                        >
-                          <td>
-                            {formatNumber(
-                              pick(scenario, [
-                                "stock_change_percent",
-                                "change_percent",
-                                "changePercent",
-                              ]),
-                              0
-                            )}
-                            %
-                          </td>
-                          <td>
-                            {formatPrice(
-                              pick(scenario, [
-                                "scenario_spot",
-                                "scenarioSpot",
-                                "stock_price",
-                                "spot",
-                              ])
-                            )}
-                          </td>
-                          <td>
-                            {formatPrice(
-                              pick(scenario.call, ["price", "optionPrice"])
-                            )}
-                          </td>
-                          <td>
-                            {formatPrice(
-                              pick(scenario.put, ["price", "optionPrice"])
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className="muted">
-                  No scenario array was returned. Check the options API
-                  response.
-                </p>
-              )}
-            </div>
-          </section>
-
-
-          <NewsSection agent={agentResults?.agents?.find((a) => a.agentName === "news")} loading={agentsLoading} />
-
-          <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
-
-          <AnalysisSummary
-            agentResults={agentResults}
-            explanation={aiExplanation}
-            aiLoading={aiLoading}
-            aiFailed={aiFailed}
-          />
-
-          <footer className="disclaimer">
-            <strong>Important:</strong> This dashboard provides indicator-based
-            analysis and theoretical option values, not guaranteed forecasts or
-            investment advice. Black–Scholes assumptions may differ from actual
-            market conditions. The broader market outlook uses the selected
-            benchmark ticker.
-          </footer>
-        </>
-      )}
-
-      {!hasResults && !loading && (
-        <section className="empty-state">
-          <div className="empty-icon">↗</div>
-          <h2>Your analysis will appear here</h2>
-          <p>
-            Enter a stock ticker, benchmark, strike, expiry, and risk-free rate,
-            then select Analyze.
-          </p>
-        </section>
-      )}
+        <Footer />
       </div>
     </div>
   );
