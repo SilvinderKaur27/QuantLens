@@ -1,0 +1,122 @@
+{
+ "split": "dev",
+ "preliminary": true,
+ "systems": {
+  "S0": {
+   "n_cases": 882,
+   "n_valid": 882,
+   "n": 882,
+   "failure_rate": 0.0,
+   "invalid_rate": 0.0,
+   "accuracy": 0.35600907029478457,
+   "macro_f1": 0.33162227276540956,
+   "accuracy_strict": 0.35600907029478457,
+   "per_class": {
+    "Bearish": {
+     "precision": 0.3076923076923077,
+     "recall": 0.3,
+     "f1": 0.3037974683544304,
+     "support": 280
+    },
+    "Neutral": {
+     "precision": 0.27071823204419887,
+     "recall": 0.2024793388429752,
+     "f1": 0.23167848699763594,
+     "support": 242
+    },
+    "Bullish": {
+     "precision": 0.42289719626168226,
+     "recall": 0.5027777777777778,
+     "f1": 0.4593908629441624,
+     "support": 360
+    }
+   },
+   "confusion_matrix": [
+    [
+     84,
+     63,
+     133
+    ],
+    [
+     79,
+     49,
+     114
+    ],
+    [
+     110,
+     69,
+     181
+    ]
+   ],
+   "risk": {
+    "precision": 0.38666666666666666,
+    "recall": 0.38666666666666666,
+    "f1": 0.38666666666666666,
+    "support": 225
+   },
+   "volatility_mae": 0.07865606105871939,
+   "latency_ms_median": 0.0,
+   "latency_ms_p95": 0.0,
+   "cost_per_assessment": 0.0
+  },
+  "S0m": {
+   "n_cases": 882,
+   "n_valid": 882,
+   "n": 882,
+   "failure_rate": 0.0,
+   "invalid_rate": 0.0,
+   "accuracy": 0.3287981859410431,
+   "macro_f1": 0.3173046823955568,
+   "accuracy_strict": 0.3287981859410431,
+   "per_class": {
+    "Bearish": {
+     "precision": 0.32014388489208634,
+     "recall": 0.31785714285714284,
+     "f1": 0.31899641577060933,
+     "support": 280
+    },
+    "Neutral": {
+     "precision": 0.23333333333333334,
+     "recall": 0.23140495867768596,
+     "f1": 0.23236514522821577,
+     "support": 242
+    },
+    "Bullish": {
+     "precision": 0.3983516483516483,
+     "recall": 0.4027777777777778,
+     "f1": 0.4005524861878452,
+     "support": 360
+    }
+   },
+   "confusion_matrix": [
+    [
+     89,
+     80,
+     111
+    ],
+    [
+     78,
+     56,
+     108
+    ],
+    [
+     111,
+     104,
+     145
+    ]
+   ],
+   "risk": {
+    "precision": 0.38666666666666666,
+    "recall": 0.38666666666666666,
+    "f1": 0.38666666666666666,
+    "support": 225
+   },
+   "volatility_mae": 0.07865606105871939,
+   "latency_ms_median": 0.0,
+   "latency_ms_p95": 0.0,
+   "cost_per_assessment": 0.0
+  }
+ },
+ "paired": {},
+ "notes": []
+}

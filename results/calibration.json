@@ -1,0 +1,65 @@
+{
+ "model": {
+  "method": "per-score binning, Laplace smoothing (hits+1)/(n+2)",
+  "bins": {
+   "67": {
+    "n": 222,
+    "hits": 91,
+    "p": 0.4107142857142857
+   },
+   "100": {
+    "n": 479,
+    "hits": 174,
+    "p": 0.36382536382536385
+   }
+  },
+  "base_rate": 0.3780313837375178,
+  "n": 701
+ },
+ "results": {
+  "dev": {
+   "n": 701,
+   "brier_calibrated": 0.23465309002028734,
+   "brier_base_rate": 0.23512365664701537,
+   "beats_base_rate": true,
+   "ece": 0.0006432534963205538,
+   "observed_hit_rate": 0.3780313837375178,
+   "by_score": {
+    "67": {
+     "n": 222,
+     "observed": 0.4099099099099099,
+     "predicted": 0.4107142857142857
+    },
+    "100": {
+     "n": 479,
+     "observed": 0.36325678496868474,
+     "predicted": 0.36382536382536385
+    }
+   }
+  },
+  "val": {
+   "n": 332,
+   "brier_calibrated": 0.22468804730439626,
+   "brier_base_rate": 0.2237303041319063,
+   "beats_base_rate": false,
+   "ece": 0.0483180121734338,
+   "observed_hit_rate": 0.3313253012048193,
+   "by_score": {
+    "67": {
+     "n": 112,
+     "observed": 0.32142857142857145,
+     "predicted": 0.4107142857142857
+    },
+    "100": {
+     "n": 220,
+     "observed": 0.33636363636363636,
+     "predicted": 0.36382536382536385
+    }
+   }
+  }
+ },
+ "exposeCalibratedProbability": false,
+ "reason": "Withheld: test split not evaluated yet.",
+ "target": "P(Bullish/Bearish label equals realised 5-session direction | alignment score)",
+ "preliminary": true
+}

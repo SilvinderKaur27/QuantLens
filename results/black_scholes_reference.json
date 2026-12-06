@@ -1,0 +1,50 @@
+[
+ {
+  "case": "Hull: S=42,K=40,T=0.5,r=10%,s=20%",
+  "call": 4.7594,
+  "call_ref": 4.7594,
+  "call_abs_err": 0.0,
+  "put": 0.8086,
+  "put_ref": 0.8086,
+  "put_abs_err": 0.0,
+  "parity_residual": 5.329070518200751e-15,
+  "mc_call": 4.7656,
+  "mc_se": 0.0039,
+  "mc_within_3se": true,
+  "iv_round_trip": 0.2,
+  "pass": true,
+  "source": "Hull, Options, Futures and Other Derivatives (worked example)"
+ },
+ {
+  "case": "ATM 1y: S=K=100,T=1,r=5%,s=20%",
+  "call": 10.4506,
+  "call_ref": 10.4506,
+  "call_abs_err": 0.0,
+  "put": 5.5735,
+  "put_ref": 5.5735,
+  "put_abs_err": 0.0,
+  "parity_residual": 0.0,
+  "mc_call": 10.472,
+  "mc_se": 0.0165,
+  "mc_within_3se": true,
+  "iv_round_trip": 0.2,
+  "pass": true,
+  "source": "standard textbook values"
+ },
+ {
+  "case": "ATM 3m: S=K=100,T=0.25,r=5%,s=20%",
+  "call": 4.615,
+  "call_ref": 4.615,
+  "call_abs_err": 0.0,
+  "put": 3.3728,
+  "put_ref": 3.3728,
+  "put_abs_err": 0.0,
+  "parity_residual": 7.105427357601002e-15,
+  "mc_call": 4.6239,
+  "mc_se": 0.0075,
+  "mc_within_3se": true,
+  "iv_round_trip": 0.2,
+  "pass": true,
+  "source": "hand calculation, 4-dp"
+ }
+]

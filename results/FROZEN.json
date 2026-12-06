@@ -1,0 +1,44 @@
+{
+ "protocolVersion": "1.0",
+ "frozenAt": "2026-12-06T04:18:16.483801+00:00",
+ "gitCommitAtFreeze": "b5b84ebde0190f1828727a3a28c23793525e25c0",
+ "splits": {
+  "dev": {
+   "start": "2022-01-01",
+   "end": "2023-12-31"
+  },
+  "val": {
+   "start": "2024-01-01",
+   "end": "2024-12-31"
+  },
+  "test": {
+   "start": "2025-01-01",
+   "end": "2025-12-31"
+  },
+  "purgeGapSessions": 5,
+  "rule": "A case is kept only if its 5-session label window ends inside its own split; the first purgeGapSessions sessions of val and test are skipped."
+ },
+ "files": {
+  "evaluation/config.json": "dd636ecc528e0e897d3701464103ae59a19cf62d41a54629b17b4e1511ac9afe",
+  "evaluation/s0.py": "a272384fb789a500fbf8d15aa5afc356dfb0efc14eb183d1e08e6f16135ca57e",
+  "evaluation/labels.py": "bdfc994ee454121e2a8a33b63a4b93e157fc6cdc6acedbb8d0d10d559f94110d",
+  "evaluation/make_cases.py": "4c273e16724187fa9bcd7dd6b9dd2a2399056dd398fbef1a92dda9807f863d56",
+  "analytics/confidence.py": "a0df7eb3c720ff0cf76ba1fd69f4fbb4fe39713aae9dc172614c90507217312c",
+  "analytics/indicators.py": "3382e36b39b9e8e7a948882bcd05f20b0828bf3216c0f03e3374c4fb4d836819",
+  "analytics/marketrisk.py": "f80b402e4222647f7163c695bb483aafe18e156ad4bb3bd738b681b65afbf546",
+  "analytics/blackscholes.py": "2d6543cffb3f64217eb8330f1652078d49936670ddb4786d8a70ad9ed4e18e49",
+  "server/prompts/classify.js": "050521e906f4525944aaa328f5034ad872a798b7b970021cacc742d03175a2eb",
+  "server/prompts/synthesis.js": "2c0c01518020ee68b4182227dd6269339132532fb1e0cc24753066196364d89d",
+  "server/prompts/events.js": "2b2c2bc760126543d70c39d3b8379f599e8b7b9f0d80215030c4eb64616593c4",
+  "server/orchestrator/conflicts.js": "1a1fc641a87586a1f2b25c1b164b615b92fa7259ac13c16e91c071634928f7cf",
+  "server/orchestrator/synthesizer.js": "68dad02472d31b6d9e2a38d66bb0cd99d9efbfa63a01312bf3f8f4495b4aeede",
+  "server/lib/fidelity.js": "5478320ef7ccd2bd0ae763ee9d329b6cb84705ab927a0597ec6466024bfd9051",
+  "evaluation/systems.js": "e0ae77e346ed1892ef0f55d28c70c28bd01b5cd32549ed468fdbece90c00eb8c",
+  "results/thresholds.json": "0544b9adecfa0ebe425850242def19c1bb0199b2cab6b699d5eb0f0434cdacda",
+  "results/label_thresholds.json": "14175cbcee884a9735c38a0116c2b700b38271418fd0cb76663ee83891e4b554",
+  "results/cases/dev.jsonl": "c725ed8b02ec8d8c18ced68e6be0c6ab14f08998211f469f81f68eff81b3d6c7",
+  "results/cases/val.jsonl": "8451c7ee533389271875a72360f68774225111edeec18c96bfea3babf8abca63",
+  "results/cases/test.jsonl": "c57d83b2742e932f296c4246d16a0c2ff24a960c227f55d231b20c451f4876dd"
+ },
+ "statement": "Thresholds, prompts, rules and test inputs were fixed before any test-period run."
+}
