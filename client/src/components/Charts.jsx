@@ -1,6 +1,6 @@
 import { CHART, PAYOFF } from "../lib/sectionsModel.js";
 
-const INK = "#17211C", MUTED = "#55625B", GRID = "#E4E3DA", GREEN = "#1E6B4B";
+const INK = "var(--tx)", MUTED = "var(--tx2)", GRID = "var(--bd)", GREEN = "var(--acc)";
 
 /** Closing prices (last sessions) with the latest SMA50 as a dashed reference line. */
 export function PriceChart({ chart, ticker, closeText, smaText }) {
@@ -49,8 +49,8 @@ export function PayoffChart({ chart, ticker }) {
       <text x={chart.spotX + 6} y={top - 6} fontSize="12" fill={MUTED}>Spot {chart.spotLabel}</text>
       <polyline points={chart.put} fill="none" stroke={INK} strokeWidth="2" strokeDasharray="6 4" />
       <polyline points={chart.call} fill="none" stroke={GREEN} strokeWidth="2.5" />
-      <circle cx={chart.callBE.x} cy={chart.callBE.y} r="4.5" fill="#fff" stroke={GREEN} strokeWidth="2" />
-      <circle cx={chart.putBE.x} cy={chart.putBE.y} r="4.5" fill="#fff" stroke={INK} strokeWidth="2" />
+      <circle cx={chart.callBE.x} cy={chart.callBE.y} r="4.5" fill="var(--card)" stroke={GREEN} strokeWidth="2" />
+      <circle cx={chart.putBE.x} cy={chart.putBE.y} r="4.5" fill="var(--card)" stroke={INK} strokeWidth="2" />
       <text x={left} y="14" fontSize="12" fill={MUTED}>Profit / loss per share (₹)</text>
       <text x={(left + right) / 2} y={h - 6} textAnchor="middle" fontSize="12" fill={MUTED}>Underlying price at expiry (₹)</text>
     </svg>

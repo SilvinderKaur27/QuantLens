@@ -26,7 +26,7 @@ test("Underlying: formatted stats, last five sessions, chart", async () => {
   assert.match(t, /Histogram \u22127\.59/);
   assert.equal((html.match(/<tr><td class="l">/g) || []).length, 5);
   assert.match(t, /1,66,41,669/);                       // volume, Indian grouping
-  assert.match(html, /<polyline points="[^"]+" fill="none" stroke="#17211C"/);
+  assert.match(html, /<polyline points="[^"]+" fill="none" stroke="var\(--tx\)"/);
   assert.match(html, /stroke-dasharray="6 4"/);         // SMA50 reference line
   assert.match(html, /Line chart of the last 120 closing prices/);
 });

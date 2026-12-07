@@ -12,18 +12,18 @@ function DiffChart({ chart }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" style={{ display: "block" }}
       aria-label={`Difference in accuracy between S1 and the matched S0 on the test split: ${chart.value} points, with its 95% interval. n = ${chart.n}.`}>
-      <line x1={chart.zeroX} x2={chart.zeroX} y1="10" y2={axisY} stroke="#55625B" />
+      <line x1={chart.zeroX} x2={chart.zeroX} y1="10" y2={axisY} stroke="var(--tx2)" />
       {chart.ticks.map((t) => (
-        <g key={t.label}><line x1={t.x} x2={t.x} y1="14" y2={axisY} stroke="#E4E3DA" />
-          <text x={t.x} y={axisY + 16} textAnchor="middle" fontSize="12" fill="#55625B">{t.label}</text></g>
+        <g key={t.label}><line x1={t.x} x2={t.x} y1="14" y2={axisY} stroke="var(--bd)" />
+          <text x={t.x} y={axisY + 16} textAnchor="middle" fontSize="12" fill="var(--tx2)">{t.label}</text></g>
       ))}
-      <text x="8" y="49" fontSize="12" fontWeight="600" fill="#17211C">{chart.label}</text>
-      <line x1={chart.xLo} x2={chart.xHi} y1="44" y2="44" stroke="#1E6B4B" strokeWidth="2" />
-      <line x1={chart.xLo} x2={chart.xLo} y1="38" y2="50" stroke="#1E6B4B" strokeWidth="2" />
-      <line x1={chart.xHi} x2={chart.xHi} y1="38" y2="50" stroke="#1E6B4B" strokeWidth="2" />
-      <circle cx={chart.x} cy="44" r="5.5" fill="#1E6B4B" />
-      <text x={chart.x} y="30" textAnchor="middle" fontSize="12" fontWeight="600" fill="#17211C">{chart.value}</text>
-      <text x={(60 + 500) / 2} y={H - 4} textAnchor="middle" fontSize="12" fill="#55625B">Difference in accuracy, points (test split)</text>
+      <text x="8" y="49" fontSize="12" fontWeight="600" fill="var(--tx)">{chart.label}</text>
+      <line x1={chart.xLo} x2={chart.xHi} y1="44" y2="44" stroke="var(--acc)" strokeWidth="2" />
+      <line x1={chart.xLo} x2={chart.xLo} y1="38" y2="50" stroke="var(--acc)" strokeWidth="2" />
+      <line x1={chart.xHi} x2={chart.xHi} y1="38" y2="50" stroke="var(--acc)" strokeWidth="2" />
+      <circle cx={chart.x} cy="44" r="5.5" fill="var(--acc)" />
+      <text x={chart.x} y="30" textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--tx)">{chart.value}</text>
+      <text x={(60 + 500) / 2} y={H - 4} textAnchor="middle" fontSize="12" fill="var(--tx2)">Difference in accuracy, points (test split)</text>
     </svg>
   );
 }

@@ -90,3 +90,12 @@ export function sentAs(ratePercent) {
   const n = toNumber(ratePercent);
   return n === null ? null : String(Number((n / 100).toFixed(6)));
 }
+
+/** "Strike 1,400 · 30 days · Rate 5.00%" from what is typed now. Display only. */
+export function assumptionSummary(values) {
+  const strike = parseInput(values.strike), days = parseInput(values.days), rate = parseInput(values.rate);
+  const s = strike === null ? DASH : fmt(strike, Number.isInteger(strike) ? 0 : 2);
+  const d = days === null ? DASH : `${fmtInt(days)} ${days === 1 ? "day" : "days"}`;
+  const r = rate === null ? DASH : `${fmt(rate, 2)}%`;
+  return `Strike ${s} · ${d} · Rate ${r}`;
+}

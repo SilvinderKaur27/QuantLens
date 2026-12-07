@@ -5,18 +5,16 @@ import { parseInput } from "./lib/format.js";
 import { describeError, SAFE } from "./lib/safeError.js";
 import { latestPrice } from "./lib/sectionsModel.js";
 import { byId } from "./lib/agentsModel.js";
-import Header from "./components/Header.jsx";
-import InputBar from "./components/InputBar.jsx";
-import ConfidenceOutlook from "./components/ConfidenceOutlook.jsx";
-import { Note } from "./components/ui.jsx";
-import NewsSection from "./components/NewsSection.jsx";
-import AgentStatus from "./components/AgentStatus.jsx";
-import AnalysisSummary from "./components/AnalysisSummary.jsx";
-import {
-  Underlying, TechnicalDetail, OptionsSection, ScenariosSection, MarketRiskSection, FundamentalsSection, ConflictsSection,
-} from "./components/Sections.jsx";
-import EvidencePage from "./components/EvidencePage.jsx";
-import { SectionNav, Footer, EmptyState, ProgressCard, Skeleton, FailureCard } from "./components/PageParts.jsx";
+import "./qv.css";
+import { summaryMode } from "./lib/agentsModel.js";
+import { readTheme, saveTheme } from "./lib/theme.js";
+import { agentCheck } from "./lib/overviewModel.js";
+import Sidebar from "./components/Sidebar.jsx";
+import TopBar from "./components/TopBar.jsx";
+import AppHeader from "./components/AppHeader.jsx";
+import Overview from "./components/views/Overview.jsx";
+import Legacy, { LegacyMethod } from "./components/views/Legacy.jsx";
+import { EmptyState, ProgressCard, Skeleton, FailureCard } from "./components/PageParts.jsx";
 
 const DEFAULT_TICKER = "RELIANCE.NS";
 const DEFAULT_MARKET_TICKER = "^NSEI";
@@ -31,7 +29,9 @@ function App() {
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const [failure, setFailure] = useState(null);
-  const [page, setPage] = useState("analyze");
+  const [view, setView] = useState("overview");
+  const [theme, setTheme] = useState(readTheme);
+  const chooseTheme = (t) => { setTheme(t); saveTheme(t); };
   const [startedAt, setStartedAt] = useState(0);
   const setValue = (key, value) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -197,53 +197,45 @@ function App() {
 
   const agents = byId(agentResults);
   const stockPrice = data ? latestPrice(data.stock, data.trend) : null;
-  const view = data ? { ...data, stockPrice } : null;
+  const dataView = data ? { ...data, stockPrice } : null;
   const busy = loading || agentsLoading || aiLoading;
   const stage = {
     calc: loading ? "run" : "done",
     agents: agentsLoading ? "run" : agentResults ? "done" : agentsFailed ? "fail" : "wait",
     ai: aiLoading ? "run" : aiExplanation ? "done" : aiFailed ? "fail" : "wait",
   };
+  const check = agentCheck(agentResults);
+  const status = dataView && hasResults ? {
+    pair: `${dataView.ticker} vs ${dataView.marketTicker}`, date: dataView.trend?.lastBarDate,
+    agents: check ? { ran: check.ran, total: check.total } : null, conflicts: check ? check.conflicts : null,
+  } : null;
+  const aiMode = summaryMode({ loading: aiLoading, failed: aiFailed, explanation: aiExplanation });
 
   return (
-    <div className="ql">
-      <div className="ql-page">
-        <Header page={page} onNavigate={setPage} />
+    <div className="qv" data-theme={theme}>
+      <Sidebar view={view} onSelect={setView} />
+      <main className="qv-main">
+        <AppHeader view={view} theme={theme} onTheme={chooseTheme} />
+        <TopBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} status={status} />
 
-        {page === "evidence" ? <EvidencePage /> : (
+        {view === "method" ? <LegacyMethod /> : (
           <>
-          <Note>Theoretical Black-Scholes values · Latest close, not a live quote · Fundamentals are a latest snapshot · News is headline and snippet only</Note>
-
-          <InputBar values={values} onChange={setValue} onSubmit={handleAnalyze} loading={loading} errors={fieldErrors} />
-
-          {failure && <FailureCard failure={failure} onRetry={handleAnalyze} disabled={loading} />}
-
-          {busy && <ProgressCard ticker={values.ticker.trim().toUpperCase()} since={startedAt} {...stage} />}
-          {loading && !hasResults && <Skeleton />}
-
-          {!view && !busy && !failure && <EmptyState />}
-
-          {hasResults && view && (
-            <>
-              <SectionNav ticker={view.ticker} marketTicker={view.marketTicker} lastDate={view.trend?.lastBarDate} />
-              <ConfidenceOutlook data={view} />
-              <Underlying data={view} />
-              <TechnicalDetail data={view} />
-              <OptionsSection data={view} />
-              <ScenariosSection data={view} riskAgent={agents.get("riskScenario")} />
-              <MarketRiskSection data={view} agent={agents.get("marketRisk")} stockLabel={view.stockOutlook?.label} />
-              <FundamentalsSection agent={agents.get("fundamental")} />
-              <NewsSection agent={agents.get("news")} loading={agentsLoading} />
-              <AgentStatus agentResults={agentResults} loading={agentsLoading} failed={agentsFailed} />
-              <ConflictsSection agentResults={agentResults} loading={agentsLoading} />
-              <AnalysisSummary agentResults={agentResults} explanation={aiExplanation} aiLoading={aiLoading} aiFailed={aiFailed} />
-            </>
-          )}
+            {failure && <div className="qv-legacy ql"><FailureCard failure={failure} onRetry={handleAnalyze} disabled={loading} /></div>}
+            {busy && <div className="qv-legacy ql"><ProgressCard ticker={values.ticker.trim().toUpperCase()} since={startedAt} {...stage} /></div>}
+            {loading && !hasResults && <div className="qv-legacy ql"><Skeleton /></div>}
+            {!dataView && !busy && !failure && <div className="qv-legacy ql"><EmptyState /></div>}
+            {hasResults && dataView && (view === "overview"
+              ? <Overview data={dataView} agentResults={agentResults} agentsLoading={agentsLoading} agentsFailed={agentsFailed} aiMode={aiMode} onOpen={setView} />
+              : <Legacy view={view} data={dataView} agents={agents} agentResults={agentResults} agentsLoading={agentsLoading}
+                  agentsFailed={agentsFailed} aiExplanation={aiExplanation} aiLoading={aiLoading} aiFailed={aiFailed} />)}
           </>
         )}
 
-        <Footer />
-      </div>
+        <div className="qv-foot-edu">
+          <b>For education only.</b> Theoretical Black-Scholes values {"·"} Latest close, not a live quote {"·"} Fundamentals are a latest snapshot {"·"} News is headline and snippet only.
+          Nothing here is investment advice, a recommendation or a prediction. QuantLens {"·"} Silvinder Kaur {"·"} PEC Chandigarh {"·"} MCP511
+        </div>
+      </main>
     </div>
   );
 }
