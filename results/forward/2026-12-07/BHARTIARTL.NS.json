@@ -1,0 +1,2823 @@
+{
+ "case_id": "BHARTIARTL.NS|2026-12-07",
+ "ticker": "BHARTIARTL.NS",
+ "decision_date": "2026-12-07",
+ "decision_timestamp": "2026-12-07T12:49:42.137Z",
+ "input_data_hash": "c0862b724419bdbce85757d214319a70",
+ "newsArticleIds": [
+  "BHARTIARTL.NS:1e91f38ee3bc9e471a57",
+  "BHARTIARTL.NS:e1f84e9159224b180ae2",
+  "BHARTIARTL.NS:cc023112c2eb8fbeaa65",
+  "BHARTIARTL.NS:5f3c1c9fdd64ac578e0c",
+  "BHARTIARTL.NS:0a8d48ec42178f48bbfa",
+  "BHARTIARTL.NS:5d416f005e30ea57045d",
+  "BHARTIARTL.NS:79191be0e8310e8915f2",
+  "BHARTIARTL.NS:4fc84c6c6e545a43a5d5",
+  "BHARTIARTL.NS:791b2b95ffbbee238c93",
+  "BHARTIARTL.NS:e61f6681c888cba94e12"
+ ],
+ "outcomes": null,
+ "report": {
+  "reportId": "BHARTIARTL.NS-20261207124942-d6c91b",
+  "inputs": {
+   "ticker": "BHARTIARTL.NS",
+   "strike": 2055,
+   "days": 30,
+   "rate": 0.065,
+   "marketTicker": "^NSEI",
+   "asOf": null,
+   "dividendYield": 0,
+   "quantity": 1
+  },
+  "assumptions": {
+   "model": "Black-Scholes",
+   "exerciseStyle": "European",
+   "timeConvention": "T = days/365 (calendar); volatility annualised with sqrt(252). Mixed convention, kept deliberately.",
+   "thetaConvention": "per calendar day (annual / 365)",
+   "volatility": 0.23037891,
+   "volatilitySource": "annualized historical volatility",
+   "riskFreeRate": 0.065,
+   "dividendYield": 0,
+   "scenarioShocks": "instantaneous price shocks of -10/-5/0/+5/+10%; time and volatility held fixed",
+   "entryPremium": "modelled base-case premium, not a market quote",
+   "outlookRule": "docs/CONFIDENCE_RULE.md (indicator alignment; not a probability)",
+   "conflictThresholds": {
+    "highVolatility": 0.35,
+    "highVolRatio": 1.5,
+    "largeCallDownsidePct": 50
+   },
+   "fundamentalRules": {
+    "pe": {
+     "low": 15,
+     "high": 30
+    },
+    "pb": {
+     "low": 1.5,
+     "high": 4
+    },
+    "roe": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "roce": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "debtToEquity": {
+     "low": 0.5,
+     "high": 1.5
+    },
+    "netMargin": {
+     "weak": 0.05,
+     "strong": 0.15
+    },
+    "growth": {
+     "weak": 0,
+     "strong": 0.1
+    }
+   }
+  },
+  "quant": {
+   "indicators": {
+    "asOf": null,
+    "barsUsed": 494,
+    "bollinger": {
+     "bandwidth": 0.0675,
+     "lower": 2033.35,
+     "middle": 2104.39,
+     "numStd": 2,
+     "percentB": 0.1524,
+     "period": 20,
+     "position": "inside bands",
+     "upper": 2175.43
+    },
+    "hv20": 0.246083,
+    "lastBarDate": "2026-12-07",
+    "macd": 21.5243,
+    "macdHistogram": -18.0626,
+    "macdMomentum": "Bearish",
+    "macdSignal": 39.5869,
+    "momentum": {
+     "roc10": -0.049359,
+     "roc5": -0.042538
+    },
+    "price": 2055,
+    "priceVsSma50": "above",
+    "rsi": 49.79,
+    "rsiSignal": "Neutral",
+    "sma50": 1964.79,
+    "stale": false,
+    "supportResistance": {
+     "distanceToResistancePct": 5.74,
+     "distanceToSupportPct": 2,
+     "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+     "pivot": {
+      "P": 2043.83,
+      "R1": 2066.17,
+      "S1": 2032.67
+     },
+     "resistance": 2172.9,
+     "support": 2013.8
+    },
+    "ticker": "BHARTIARTL.NS",
+    "volume": {
+     "avg20": 6973486,
+     "latest": 4168333,
+     "ratio": 0.598,
+     "trend": "below average"
+    }
+   },
+   "options": {
+    "call": {
+     "delta": 0.545346,
+     "gamma": 0.00292027,
+     "price": 59.644702,
+     "rho": 87.208909,
+     "rho_per_rate_point": 0.872089,
+     "theta_per_day": -1.085576,
+     "vega": 233.516945,
+     "vega_per_vol_point": 2.335169
+    },
+    "put": {
+     "delta": -0.454654,
+     "gamma": 0.00292027,
+     "price": 48.69521,
+     "rho": -80.795242,
+     "rho_per_rate_point": -0.807952,
+     "theta_per_day": -0.721567,
+     "vega": 233.516945,
+     "vega_per_vol_point": 2.335169
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 2055,
+     "strike": 2055
+    },
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.069262,
+       "gamma": 0.00109023,
+       "price": 3.640841,
+       "rho": 10.229535,
+       "rho_per_rate_point": 0.102295,
+       "theta_per_day": -0.293301,
+       "vega": 70.615043,
+       "vega_per_vol_point": 0.70615
+      },
+      "put": {
+       "delta": -0.930738,
+       "gamma": 0.00109023,
+       "price": 198.191348,
+       "rho": -157.774617,
+       "rho_per_rate_point": -1.577746,
+       "theta_per_day": 0.070708,
+       "vega": 70.615043,
+       "vega_per_vol_point": 0.70615
+      },
+      "scenario_spot": 1849.5,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.253762,
+       "gamma": 0.00248401,
+       "price": 18.982317,
+       "rho": 39.158113,
+       "rho_per_rate_point": 0.391581,
+       "theta_per_day": -0.773156,
+       "vega": 179.264813,
+       "vega_per_vol_point": 1.792648
+      },
+      "put": {
+       "delta": -0.746238,
+       "gamma": 0.00248401,
+       "price": 110.782825,
+       "rho": -128.846038,
+       "rho_per_rate_point": -1.28846,
+       "theta_per_day": -0.409147,
+       "vega": 179.264813,
+       "vega_per_vol_point": 1.792648
+      },
+      "scenario_spot": 1952.25,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.545346,
+       "gamma": 0.00292027,
+       "price": 59.644702,
+       "rho": 87.208909,
+       "rho_per_rate_point": 0.872089,
+       "theta_per_day": -1.085576,
+       "vega": 233.516945,
+       "vega_per_vol_point": 2.335169
+      },
+      "put": {
+       "delta": -0.454654,
+       "gamma": 0.00292027,
+       "price": 48.69521,
+       "rho": -80.795242,
+       "rho_per_rate_point": -0.807952,
+       "theta_per_day": -0.721567,
+       "vega": 233.516945,
+       "vega_per_vol_point": 2.335169
+      },
+      "scenario_spot": 2055,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.803066,
+       "gamma": 0.00194622,
+       "price": 129.79974,
+       "rho": 131.754761,
+       "rho_per_rate_point": 1.317548,
+       "theta_per_day": -0.944275,
+       "vega": 171.579838,
+       "vega_per_vol_point": 1.715798
+      },
+      "put": {
+       "delta": -0.196934,
+       "gamma": 0.00194622,
+       "price": 16.100247,
+       "rho": -36.249391,
+       "rho_per_rate_point": -0.362494,
+       "theta_per_day": -0.580266,
+       "vega": 171.579838,
+       "vega_per_vol_point": 1.715798
+      },
+      "scenario_spot": 2157.75,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.940261,
+       "gamma": 0.00079516,
+       "price": 220.386825,
+       "rho": 156.581287,
+       "rho_per_rate_point": 1.565813,
+       "theta_per_day": -0.634669,
+       "vega": 76.936655,
+       "vega_per_vol_point": 0.769367
+      },
+      "put": {
+       "delta": -0.059739,
+       "gamma": 0.00079516,
+       "price": 3.937333,
+       "rho": -11.422864,
+       "rho_per_rate_point": -0.114229,
+       "theta_per_day": -0.27066,
+       "vega": 76.936655,
+       "vega_per_vol_point": 0.769367
+      },
+      "scenario_spot": 2260.5,
+      "stock_change_percent": 10
+     }
+    ]
+   },
+   "riskScenario": [
+    {
+     "changePct": -10,
+     "spot": 1849.5,
+     "callPnl": -56.0039,
+     "putPnl": 149.4961,
+     "callPnlPct": -93.8958,
+     "putPnlPct": 307.0038
+    },
+    {
+     "changePct": -5,
+     "spot": 1952.25,
+     "callPnl": -40.6624,
+     "putPnl": 62.0876,
+     "callPnlPct": -68.1743,
+     "putPnlPct": 127.5025
+    },
+    {
+     "changePct": 0,
+     "spot": 2055,
+     "callPnl": 0,
+     "putPnl": 0,
+     "callPnlPct": 0,
+     "putPnlPct": 0
+    },
+    {
+     "changePct": 5,
+     "spot": 2157.75,
+     "callPnl": 70.155,
+     "putPnl": -32.595,
+     "callPnlPct": 117.6216,
+     "putPnlPct": -66.9367
+    },
+    {
+     "changePct": 10,
+     "spot": 2260.5,
+     "callPnl": 160.7421,
+     "putPnl": -44.7579,
+     "callPnlPct": 269.4994,
+     "putPnlPct": -91.9143
+    }
+   ],
+   "marketRisk": {
+    "benchmark": "^NSEI",
+    "beta": 0.9608,
+    "correlation": 0.602315,
+    "stockVolatility": 0.254404,
+    "benchmarkVolatility": 0.159483,
+    "volatilityRatio": 1.595179,
+    "relative20d": -0.057354,
+    "relative60d": 0.018333,
+    "stockReturn20d": -0.000924,
+    "benchmarkReturn20d": 0.05643,
+    "direction20d": "disagree",
+    "windowSessions": 60,
+    "benchmarkOutlookLabel": "Bullish",
+    "benchmarkOutlookScore": 67,
+    "benchmarkRsi": 64.77,
+    "benchmarkPriceVsSma50": "above"
+   },
+   "fundamentals": {
+    "pe": 40.46072,
+    "pb": 8.108556,
+    "roe": 0.179094,
+    "roce": 0.166863,
+    "debtToEquity": 1.31099,
+    "grossMargin": 0.695917,
+    "operatingMargin": 0.321497,
+    "netMargin": 0.126534,
+    "revenueGrowth": 0.2196,
+    "earningsGrowth": -0.204461,
+    "fcfTrend": "rising",
+    "fundamentalStrength": "strong"
+   }
+  },
+  "outlook": {
+   "stock": {
+    "detail": "The available indicators are mixed or neutral.",
+    "label": "Neutral",
+    "score": 100,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "neutral"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   },
+   "market": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   }
+  },
+  "overallStatus": "complete",
+  "agents": [
+   {
+    "agentName": "technical",
+    "status": "completed",
+    "findings": [
+     "Price (2055) is above the 50-period simple moving average (1964.79).",
+     "RSI is 49.79, between 30 and 70.",
+     "MACD histogram is -18.0626 (MACD below its signal line), suggesting negative momentum.",
+     "Price is inside the Bollinger Bands (%B 0.1524).",
+     "Latest volume is below average (0.598x the 20-session average).",
+     "20-session support is 2013.8 (2% below price) and resistance is 2172.9 (5.74% above).",
+     "Momentum: -4.25% over 5 sessions and -4.94% over 10 sessions.",
+     "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability)."
+    ],
+    "metrics": {
+     "currentPrice": 2055,
+     "sma50": 1964.79,
+     "rsi": 49.79,
+     "macd": 21.5243,
+     "macdSignal": 39.5869,
+     "macdHistogram": -18.0626,
+     "bollingerUpper": 2175.43,
+     "bollingerLower": 2033.35,
+     "bollingerPercentB": 0.1524,
+     "volumeRatio": 0.598,
+     "support": 2013.8,
+     "resistance": 2172.9,
+     "distanceToSupportPct": 2,
+     "distanceToResistancePct": 5.74,
+     "roc5": -0.042538,
+     "roc10": -0.049359,
+     "outlookLabel": "Neutral",
+     "outlookScore": 100,
+     "signalsAvailable": 3,
+     "lastBarDate": "2026-12-07"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "technical.c1",
+      "text": "Price (2055) is above the 50-period simple moving average (1964.79).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.currentPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.sma50"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "technical.c2",
+      "text": "RSI is 49.79, between 30 and 70.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.rsi"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c3",
+      "text": "MACD histogram is -18.0626 (MACD below its signal line), suggesting negative momentum.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macd"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdSignal"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdHistogram"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c4",
+      "text": "Price is inside the Bollinger Bands (%B 0.1524).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.bollingerPercentB"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c5",
+      "text": "Latest volume is below average (0.598x the 20-session average).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.volumeRatio"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c6",
+      "text": "20-session support is 2013.8 (2% below price) and resistance is 2172.9 (5.74% above).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.support"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.resistance"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c7",
+      "text": "Momentum: -4.25% over 5 sessions and -4.94% over 10 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc5"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc10"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c8",
+      "text": "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookLabel"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookScore"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "BHARTIARTL.NS",
+    "outlook": {
+     "detail": "The available indicators are mixed or neutral.",
+     "label": "Neutral",
+     "score": 100,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "neutral"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "uncertainty": {
+     "conflictCount": null,
+     "dataCompleteness": 1,
+     "dataRecencyDays": 0,
+     "indicatorAgreement": 0.3333,
+     "missingIndicators": [],
+     "notes": "Components are reported separately. conflictCount is filled by the report pipeline (null when only the indicator outlook was computed).",
+     "warnings": []
+    },
+    "indicators": {
+     "asOf": null,
+     "barsUsed": 494,
+     "bollinger": {
+      "bandwidth": 0.0675,
+      "lower": 2033.35,
+      "middle": 2104.39,
+      "numStd": 2,
+      "percentB": 0.1524,
+      "period": 20,
+      "position": "inside bands",
+      "upper": 2175.43
+     },
+     "hv20": 0.246083,
+     "lastBarDate": "2026-12-07",
+     "macd": 21.5243,
+     "macdHistogram": -18.0626,
+     "macdMomentum": "Bearish",
+     "macdSignal": 39.5869,
+     "momentum": {
+      "roc10": -0.049359,
+      "roc5": -0.042538
+     },
+     "price": 2055,
+     "priceVsSma50": "above",
+     "rsi": 49.79,
+     "rsiSignal": "Neutral",
+     "sma50": 1964.79,
+     "stale": false,
+     "supportResistance": {
+      "distanceToResistancePct": 5.74,
+      "distanceToSupportPct": 2,
+      "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+      "pivot": {
+       "P": 2043.83,
+       "R1": 2066.17,
+       "S1": 2032.67
+      },
+      "resistance": 2172.9,
+      "support": 2013.8
+     },
+     "ticker": "BHARTIARTL.NS",
+     "volume": {
+      "avg20": 6973486,
+      "latest": 4168333,
+      "ratio": 0.598,
+      "trend": "below average"
+     }
+    },
+    "stale": false,
+    "source": "analytics /outlook"
+   },
+   {
+    "agentName": "options",
+    "status": "completed",
+    "findings": [
+     "The call and put are at the money.",
+     "Modelled call price is 59.644702 and put price is 48.69521 (Black-Scholes, European; theoretical, not a market quote).",
+     "Call delta is 0.545346 and put delta is -0.454654: sensitivity of option price to a small move in the underlying.",
+     "Gamma is 0.00292027 per unit of spot and vega is 2.335169 per volatility point.",
+     "Theta is -1.085576 per calendar day for the call and -0.721567 for the put.",
+     "Across the 5 price scenarios the call price moves from 3.640841 to 220.386825 and the put price from 198.191348 to 3.937333.",
+     "Volatility used: 0.23037891 (annualized historical volatility); this is historical, not implied, volatility."
+    ],
+    "metrics": {
+     "spot": 2055,
+     "strike": 2055,
+     "callPrice": 59.644702,
+     "putPrice": 48.69521,
+     "callDelta": 0.545346,
+     "putDelta": -0.454654,
+     "gamma": 0.00292027,
+     "vega": 233.516945,
+     "vegaPerVolPoint": 2.335169,
+     "callThetaPerDay": -1.085576,
+     "putThetaPerDay": -0.721567,
+     "callRho": 87.208909,
+     "putRho": -80.795242,
+     "daysToExpiry": 30,
+     "volatility": 0.23037891,
+     "riskFreeRate": 0.065,
+     "dividendYield": 0,
+     "volatilitySource": "annualized historical volatility",
+     "scenarioCount": 5
+    },
+    "warnings": [
+     "Latest available closing price; not necessarily a live quote."
+    ],
+    "claims": [
+     {
+      "id": "options.c1",
+      "text": "The call and put are at the money.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.spot"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.strike"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c2",
+      "text": "Modelled call price is 59.644702 and put price is 48.69521 (Black-Scholes, European; theoretical, not a market quote).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putPrice"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c3",
+      "text": "Call delta is 0.545346 and put delta is -0.454654: sensitivity of option price to a small move in the underlying.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callDelta"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putDelta"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c4",
+      "text": "Gamma is 0.00292027 per unit of spot and vega is 2.335169 per volatility point.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.gamma"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.vegaPerVolPoint"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c5",
+      "text": "Theta is -1.085576 per calendar day for the call and -0.721567 for the put.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callThetaPerDay"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "options.c6",
+      "text": "Across the 5 price scenarios the call price moves from 3.640841 to 220.386825 and the put price from 198.191348 to 3.937333.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.scenarioCount"
+       },
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "scenario",
+        "ref": "10"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c7",
+      "text": "Volatility used: 0.23037891 (annualized historical volatility); this is historical, not implied, volatility.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.volatility"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "BHARTIARTL.NS",
+    "model": "Black-Scholes",
+    "exerciseStyle": "European",
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.069262,
+       "gamma": 0.00109023,
+       "price": 3.640841,
+       "rho": 10.229535,
+       "rho_per_rate_point": 0.102295,
+       "theta_per_day": -0.293301,
+       "vega": 70.615043,
+       "vega_per_vol_point": 0.70615
+      },
+      "put": {
+       "delta": -0.930738,
+       "gamma": 0.00109023,
+       "price": 198.191348,
+       "rho": -157.774617,
+       "rho_per_rate_point": -1.577746,
+       "theta_per_day": 0.070708,
+       "vega": 70.615043,
+       "vega_per_vol_point": 0.70615
+      },
+      "scenario_spot": 1849.5,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.253762,
+       "gamma": 0.00248401,
+       "price": 18.982317,
+       "rho": 39.158113,
+       "rho_per_rate_point": 0.391581,
+       "theta_per_day": -0.773156,
+       "vega": 179.264813,
+       "vega_per_vol_point": 1.792648
+      },
+      "put": {
+       "delta": -0.746238,
+       "gamma": 0.00248401,
+       "price": 110.782825,
+       "rho": -128.846038,
+       "rho_per_rate_point": -1.28846,
+       "theta_per_day": -0.409147,
+       "vega": 179.264813,
+       "vega_per_vol_point": 1.792648
+      },
+      "scenario_spot": 1952.25,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.545346,
+       "gamma": 0.00292027,
+       "price": 59.644702,
+       "rho": 87.208909,
+       "rho_per_rate_point": 0.872089,
+       "theta_per_day": -1.085576,
+       "vega": 233.516945,
+       "vega_per_vol_point": 2.335169
+      },
+      "put": {
+       "delta": -0.454654,
+       "gamma": 0.00292027,
+       "price": 48.69521,
+       "rho": -80.795242,
+       "rho_per_rate_point": -0.807952,
+       "theta_per_day": -0.721567,
+       "vega": 233.516945,
+       "vega_per_vol_point": 2.335169
+      },
+      "scenario_spot": 2055,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.803066,
+       "gamma": 0.00194622,
+       "price": 129.79974,
+       "rho": 131.754761,
+       "rho_per_rate_point": 1.317548,
+       "theta_per_day": -0.944275,
+       "vega": 171.579838,
+       "vega_per_vol_point": 1.715798
+      },
+      "put": {
+       "delta": -0.196934,
+       "gamma": 0.00194622,
+       "price": 16.100247,
+       "rho": -36.249391,
+       "rho_per_rate_point": -0.362494,
+       "theta_per_day": -0.580266,
+       "vega": 171.579838,
+       "vega_per_vol_point": 1.715798
+      },
+      "scenario_spot": 2157.75,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.940261,
+       "gamma": 0.00079516,
+       "price": 220.386825,
+       "rho": 156.581287,
+       "rho_per_rate_point": 1.565813,
+       "theta_per_day": -0.634669,
+       "vega": 76.936655,
+       "vega_per_vol_point": 0.769367
+      },
+      "put": {
+       "delta": -0.059739,
+       "gamma": 0.00079516,
+       "price": 3.937333,
+       "rho": -11.422864,
+       "rho_per_rate_point": -0.114229,
+       "theta_per_day": -0.27066,
+       "vega": 76.936655,
+       "vega_per_vol_point": 0.769367
+      },
+      "scenario_spot": 2260.5,
+      "stock_change_percent": 10
+     }
+    ],
+    "assumptions": {
+     "days_to_expiry": 30,
+     "dividend_yield": 0,
+     "risk_free_rate": 0.065,
+     "theta_convention": "per calendar day (annual theta / 365)",
+     "time_convention": "Time to expiry T = days/365 (calendar), volatility annualised with sqrt(252) (trading days). The mixed convention is intentional and documented, not an error.",
+     "time_to_expiry_years": 0.0821917808219178,
+     "volatility": 0.23037891,
+     "volatility_source": "annualized historical volatility",
+     "volatility_window_sessions": 126
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 2055,
+     "strike": 2055
+    },
+    "call": {
+     "delta": 0.545346,
+     "gamma": 0.00292027,
+     "price": 59.644702,
+     "rho": 87.208909,
+     "rho_per_rate_point": 0.872089,
+     "theta_per_day": -1.085576,
+     "vega": 233.516945,
+     "vega_per_vol_point": 2.335169
+    },
+    "put": {
+     "delta": -0.454654,
+     "gamma": 0.00292027,
+     "price": 48.69521,
+     "rho": -80.795242,
+     "rho_per_rate_point": -0.807952,
+     "theta_per_day": -0.721567,
+     "vega": 233.516945,
+     "vega_per_vol_point": 2.335169
+    },
+    "stale": false,
+    "source": "analytics /options"
+   },
+   {
+    "agentName": "riskScenario",
+    "status": "completed",
+    "findings": [
+     "In the -10% scenario a long call changes by -56.0039 (-93.8958% of its 59.644702 modelled premium) and a long put by 149.4961 (307.0038%).",
+     "In the +10% scenario a long call changes by 160.7421 (269.4994%) and a long put by -44.7579 (-91.9143%).",
+     "Maximum premium loss across scenarios is -56.0039 for the call and -44.7579 for the put; a long option cannot lose more than its premium.",
+     "Breakeven at expiry: 2114.6447 for the call (2.9024% from spot) and 2006.3048 for the put (-2.3696% from spot).",
+     "Greeks exposure for quantity 1: call delta-equivalent 0.5453, put delta-equivalent -0.4547, theta -1.0856/day (call) and -0.7216/day (put)."
+    ],
+    "metrics": {
+     "quantity": 1,
+     "entryCallPremium": 59.644702,
+     "entryPutPremium": 48.69521,
+     "callPnlDown": -56.0039,
+     "callPnlDownPct": -93.8958,
+     "putPnlDown": 149.4961,
+     "putPnlDownPct": 307.0038,
+     "callPnlUp": 160.7421,
+     "callPnlUpPct": 269.4994,
+     "putPnlUp": -44.7579,
+     "putPnlUpPct": -91.9143,
+     "worstCallPnl": -56.0039,
+     "worstPutPnl": -44.7579,
+     "bestCallPnl": 160.7421,
+     "bestPutPnl": 149.4961,
+     "largestDownMovePct": -10,
+     "largestUpMovePct": 10,
+     "callBreakeven": 2114.6447,
+     "callBreakevenMovePct": 2.9024,
+     "putBreakeven": 2006.3048,
+     "putBreakevenMovePct": -2.3696,
+     "scenariosAnalyzed": 5,
+     "deltaEquivalentCall": 0.5453,
+     "deltaEquivalentPut": -0.4547,
+     "gamma": 0.0029,
+     "vegaPerVolPoint": 2.3352,
+     "callThetaPerDay": -1.0856,
+     "putThetaPerDay": -0.7216
+    },
+    "warnings": [
+     "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "Entry premium is the modelled base-case price, not a traded market premium."
+    ],
+    "claims": [
+     {
+      "id": "riskScenario.c1",
+      "text": "In the -10% scenario a long call changes by -56.0039 (-93.8958% of its 59.644702 modelled premium) and a long put by 149.4961 (307.0038%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlDown"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlDown"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c2",
+      "text": "In the +10% scenario a long call changes by 160.7421 (269.4994%) and a long put by -44.7579 (-91.9143%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlUp"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlUp"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c3",
+      "text": "Maximum premium loss across scenarios is -56.0039 for the call and -44.7579 for the put; a long option cannot lose more than its premium.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstCallPnl"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstPutPnl"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c4",
+      "text": "Breakeven at expiry: 2114.6447 for the call (2.9024% from spot) and 2006.3048 for the put (-2.3696% from spot).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callBreakeven"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putBreakeven"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c5",
+      "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5453, put delta-equivalent -0.4547, theta -1.0856/day (call) and -0.7216/day (put).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentCall"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentPut"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     }
+    ],
+    "pnlTable": [
+     {
+      "changePct": -10,
+      "spot": 1849.5,
+      "callPnl": -56.0039,
+      "putPnl": 149.4961,
+      "callPnlPct": -93.8958,
+      "putPnlPct": 307.0038
+     },
+     {
+      "changePct": -5,
+      "spot": 1952.25,
+      "callPnl": -40.6624,
+      "putPnl": 62.0876,
+      "callPnlPct": -68.1743,
+      "putPnlPct": 127.5025
+     },
+     {
+      "changePct": 0,
+      "spot": 2055,
+      "callPnl": 0,
+      "putPnl": 0,
+      "callPnlPct": 0,
+      "putPnlPct": 0
+     },
+     {
+      "changePct": 5,
+      "spot": 2157.75,
+      "callPnl": 70.155,
+      "putPnl": -32.595,
+      "callPnlPct": 117.6216,
+      "putPnlPct": -66.9367
+     },
+     {
+      "changePct": 10,
+      "spot": 2260.5,
+      "callPnl": 160.7421,
+      "putPnl": -44.7579,
+      "callPnlPct": 269.4994,
+      "putPnlPct": -91.9143
+     }
+    ]
+   },
+   {
+    "agentName": "marketRisk",
+    "status": "completed",
+    "findings": [
+     "Beta versus ^NSEI over 60 sessions is 0.9608 with correlation 0.602315.",
+     "Over 20 sessions the stock returned -0.09% versus 5.64% for the benchmark (relative -5.74%).",
+     "Stock volatility is 25.44% annualised versus 15.95% for the benchmark (ratio 1.595179).",
+     "Stock and benchmark moved in opposite directions over 20 sessions.",
+     "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic)."
+    ],
+    "metrics": {
+     "benchmark": "^NSEI",
+     "beta": 0.9608,
+     "correlation": 0.602315,
+     "stockVolatility": 0.254404,
+     "benchmarkVolatility": 0.159483,
+     "volatilityRatio": 1.595179,
+     "relative20d": -0.057354,
+     "relative60d": 0.018333,
+     "stockReturn20d": -0.000924,
+     "benchmarkReturn20d": 0.05643,
+     "direction20d": "disagree",
+     "windowSessions": 60,
+     "benchmarkOutlookLabel": "Bullish",
+     "benchmarkOutlookScore": 67,
+     "benchmarkRsi": 64.77,
+     "benchmarkPriceVsSma50": "above"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "marketRisk.c1",
+      "text": "Beta versus ^NSEI over 60 sessions is 0.9608 with correlation 0.602315.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.beta"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.correlation"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c2",
+      "text": "Over 20 sessions the stock returned -0.09% versus 5.64% for the benchmark (relative -5.74%).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.relative20d"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "marketRisk.c3",
+      "text": "Stock volatility is 25.44% annualised versus 15.95% for the benchmark (ratio 1.595179).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.volatilityRatio"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "marketRisk.c4",
+      "text": "Stock and benchmark moved in opposite directions over 20 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.direction20d"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "marketRisk.c5",
+      "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkOutlookLabel"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "benchmarkTicker": "^NSEI",
+    "benchmarkOutlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "stale": false,
+    "source": "analytics /marketrisk"
+   },
+   {
+    "agentName": "fundamental",
+    "status": "completed",
+    "findings": [
+     "Trailing P/E is 40.46072 and P/B is 8.108556: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+     "ROE is 17.9% and net margin is 12.7%: profitability is strong on generic thresholds (<8% weak, >=15% strong).",
+     "Debt-to-equity is 1.31099: leverage is moderate (<0.5 low, >1.5 high).",
+     "Revenue growth is 22.0% and earnings growth is -20.4% year over year (latest vs prior annual statements).",
+     "Free cash flow trend over the last annual periods is rising."
+    ],
+    "metrics": {
+     "pe": 40.46072,
+     "pb": 8.108556,
+     "roe": 0.179094,
+     "roce": 0.166863,
+     "debtToEquity": 1.31099,
+     "grossMargin": 0.695917,
+     "operatingMargin": 0.321497,
+     "netMargin": 0.126534,
+     "revenueGrowth": 0.2196,
+     "earningsGrowth": -0.204461,
+     "fcfTrend": "rising",
+     "fundamentalStrength": "strong"
+    },
+    "warnings": [
+     "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting."
+    ],
+    "claims": [
+     {
+      "id": "fundamental.c1",
+      "text": "Trailing P/E is 40.46072 and P/B is 8.108556: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pb"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "fundamental.c2",
+      "text": "ROE is 17.9% and net margin is 12.7%: profitability is strong on generic thresholds (<8% weak, >=15% strong).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.roe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.netMargin"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "fundamental.c3",
+      "text": "Debt-to-equity is 1.31099: leverage is moderate (<0.5 low, >1.5 high).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.debtToEquity"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c4",
+      "text": "Revenue growth is 22.0% and earnings growth is -20.4% year over year (latest vs prior annual statements).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.revenueGrowth"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "fundamental.c5",
+      "text": "Free cash flow trend over the last annual periods is rising.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.fcfTrend"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "BHARTIARTL.NS",
+    "assessment": {
+     "valuation": "high",
+     "profitability": "strong",
+     "leverage": "moderate",
+     "growth": "strong",
+     "overall": "strong"
+    },
+    "rules": {
+     "pe": {
+      "low": 15,
+      "high": 30
+     },
+     "pb": {
+      "low": 1.5,
+      "high": 4
+     },
+     "roe": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "roce": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "debtToEquity": {
+      "low": 0.5,
+      "high": 1.5
+     },
+     "netMargin": {
+      "weak": 0.05,
+      "strong": 0.15
+     },
+     "growth": {
+      "weak": 0,
+      "strong": 0.1
+     }
+    },
+    "source": "analytics /fundamentals"
+   },
+   {
+    "agentName": "news",
+    "status": "completed",
+    "findings": [
+     "other event (neutral): \"Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity.\" (Kalkine Media, 2026-12-07).",
+     "other event (positive): \"Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%.\" (The Economic Times, 2026-12-06).",
+     "other event (positive): \"Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London.\" (Techish Kenya, 2026-12-04)."
+    ],
+    "metrics": {
+     "articlesRetrieved": 10,
+     "eventsValidated": 3,
+     "eventsUnsupported": 0,
+     "positiveEvents": 2,
+     "negativeEvents": 0,
+     "neutralEvents": 1
+    },
+    "warnings": [
+     "Headline + snippet only; full article text is not retrieved."
+    ],
+    "claims": [
+     {
+      "id": "news.c1",
+      "text": "other event (neutral): \"Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity.\" (Kalkine Media, 2026-12-07).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "BHARTIARTL.NS:1e91f38ee3bc9e471a57"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "news.c2",
+      "text": "other event (positive): \"Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%.\" (The Economic Times, 2026-12-06).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "BHARTIARTL.NS:e1f84e9159224b180ae2"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "news.c3",
+      "text": "other event (positive): \"Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London.\" (Techish Kenya, 2026-12-04).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "BHARTIARTL.NS:791b2b95ffbbee238c93"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "BHARTIARTL.NS",
+    "articles": [
+     {
+      "excerpt": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity. Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity    Kalkine Media",
+      "id": "BHARTIARTL.NS:1e91f38ee3bc9e471a57",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T12:19:00+00:00",
+      "published_ts": 1796645940,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Kalkine Media",
+      "text": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity. Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity    Kalkine Media",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYUJvSGJpZDlobHdKVHZmc2stc1BWLWhZV3hkSG5waVFtZXFmU1JXNzJMQkU5ZGJfX1VMR3ljTUVQSHRfVjZNSVVLYXJ0Z3pvNC11YmxoWk5mTnJ6aUktUHlIS3k2YUk1V1ZzeGpYeUFwRmExeW1nM3NGUWpLNzRqZW9Qa0Mtb1g2T3Y4Z0VkXzFRdU1oLVYwZ2E2TDZCLWlOT3FYMFpOWEJFNGZKTG5hc1JmdlNIdTJBZ2oyTi1JVVlJakdaSGp5TUNuVC03NzYwX1JUZi1ka2o0TFVC?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%. Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%    The Economic Times",
+      "id": "BHARTIARTL.NS:e1f84e9159224b180ae2",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-06T09:05:01+00:00",
+      "published_ts": 1796547901,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "The Economic Times",
+      "text": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%. Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%    The Economic Times",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQV1FtX0EtSmgtcWZJQzJ1TUhMVjhWNWhwTkx2Q1lXQWhlelZKcEc1WGhNUER3UUVKSmY4OFNtMzdxZm9UbEEzWW1GRVdDWFFqQ3llWS0yOWNNVS1XMVBzWF91aXM0V0pkSUNXek0taS1BblpiTWRFODdsRjBJeGtONmhjZW9JNDc2dFFYel9EdlRXc2dFRFhVcml3dFlPTmVicHZvX2pFOG5lZU5zSzVNN2dHNm5QZkV0UjVxbHhEMW9ZaFFoUWlqWEJqQnByMzlWMUMyRVQtVjJMQ1FFTEtyc0QtbndRZzl2LVNReTI3REVrNTR1MWpmanhNMA?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel Leads Kantar India Brands at $43.22 Billion. Bharti Airtel Leads Kantar India Brands at $43.22 Billion    Multibagg AI",
+      "id": "BHARTIARTL.NS:cc023112c2eb8fbeaa65",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T01:00:35+00:00",
+      "published_ts": 1796432435,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Multibagg AI",
+      "text": "Bharti Airtel Leads Kantar India Brands at $43.22 Billion. Bharti Airtel Leads Kantar India Brands at $43.22 Billion    Multibagg AI",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel Leads Kantar India Brands at $43.22 Billion",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQeHZmbFpDUjNFUk5WYzBxVGJNcWE1dlVvNUdZbTVkNWNSdFBCZEZhVEZGTjBKd2hYejRZbWk5d2w1ZlZZTFhSS3ZrTk1qQmZhZ2E2LUJxODBHNEZmSVhlbE5jZlhMd19zT3NaOGtDUFg3WmZOY2YzQUtsMnR5M3NSWFM0WHBBd0xwT0Z4SXBJTFAwankwcHg4eUtDVHRDblZTVnMtWmxNM2M?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel Limited (BHARTIARTL.NS) Stock Price, News, Quote & History. Bharti Airtel Limited (BHARTIARTL.NS) Stock Price, News, Quote & History    Yahoo! Finance Canada",
+      "id": "BHARTIARTL.NS:5f3c1c9fdd64ac578e0c",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T17:28:49+00:00",
+      "published_ts": 1796405329,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Yahoo! Finance Canada",
+      "text": "Bharti Airtel Limited (BHARTIARTL.NS) Stock Price, News, Quote & History. Bharti Airtel Limited (BHARTIARTL.NS) Stock Price, News, Quote & History    Yahoo! Finance Canada",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel Limited (BHARTIARTL.NS) Stock Price, News, Quote & History",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5TZjJoZjRXSmlMZWk2czVVTkNLT2FPWHNaVm9hUTVVQ2tDdTNEaEVnUm5DaGRhZ1dyVTcxU0NVMEVVZE5OY2ZIcTFnVTdLdTYzS2NzZk93RmZ0X2Q1cHc?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history. Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history    Yahoo Finance Singapore",
+      "id": "BHARTIARTL.NS:0a8d48ec42178f48bbfa",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T14:35:52+00:00",
+      "published_ts": 1796394952,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Yahoo Finance Singapore",
+      "text": "Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history. Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history    Yahoo Finance Singapore",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel Limited (BHARTIARTL.NS) stock price, news, quote and history",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1qLTh0RWhrcTJKWmcyVHJMQUMxNVp3MHNNTzJab1VpUl9wQ0dsVUp0azBGZ0tSYjBwZ0Y3bWFtRmV2QUZtVFlaSnREdVh1aVE4MHdiM0o5M3FfMG5RTGc?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel Share Price Prediction for Monday: Key Levels for 7 Dec 2026. Bharti Airtel Share Price Prediction for Monday: Key Levels for 7 Dec 2026    Univest",
+      "id": "BHARTIARTL.NS:5d416f005e30ea57045d",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T13:02:56+00:00",
+      "published_ts": 1796389376,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Univest",
+      "text": "Bharti Airtel Share Price Prediction for Monday: Key Levels for 7 Dec 2026. Bharti Airtel Share Price Prediction for Monday: Key Levels for 7 Dec 2026    Univest",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel Share Price Prediction for Monday: Key Levels for 7 Dec 2026",
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdDl4MG1BdWc4S1g0LTdlZWZFdU5vN0RQQ2RLaXJOQnZncE5UOE5hVnp4bHFVN2RJdkt4RDhGQXFRM1JpdWRJVjc1TTgzU3J1OEhYR3lMeS1WOFdUQXJ5bjh0UDJXbnVXSEtDZlMwZHl6R05CR1ZfMGZFeWQzVGZHVzdSZnU4V3VmZW1neG8yU1FfUQ?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel rallies Friday, underperforms market. Bharti Airtel rallies Friday, underperforms market    MarketWatch",
+      "id": "BHARTIARTL.NS:79191be0e8310e8915f2",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T10:33:00+00:00",
+      "published_ts": 1796380380,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "MarketWatch",
+      "text": "Bharti Airtel rallies Friday, underperforms market. Bharti Airtel rallies Friday, underperforms market    MarketWatch",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Bharti Airtel rallies Friday, underperforms market",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNc0c2LUNLWjZBZEdMN0l0cEc5T1lnajJvbDVULVRIcXlXcl9EVXhVbFF2X25ELXQwSmZzbEZxN2tVMWhFWXhVYTU5bExSZUJXdHI0aFVOVzZXWFdqaFdmNnd4dkoxczhSdW9SZVVuZ1FLaS05UVFQNzkyLTZTLTFIUFprV08wdG5CdDItbVh6SDhDZko0dXAtUy1DWVpSSUxPYnB5QUhJTEJwMWZFSHU0YVliWlFhOVZOSmxUM0swbm0?oc=5"
+     },
+     {
+      "excerpt": "Jefferies’ Chris Wood buys Groww shares to sell Bharti Airtel from GREED & fear portfolio. Jefferies’ Chris Wood buys Groww shares to sell Bharti Airtel from GREED & fear portfolio    The Economic Times",
+      "id": "BHARTIARTL.NS:4fc84c6c6e545a43a5d5",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T05:14:57+00:00",
+      "published_ts": 1796361297,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "The Economic Times",
+      "text": "Jefferies’ Chris Wood buys Groww shares to sell Bharti Airtel from GREED & fear portfolio. Jefferies’ Chris Wood buys Groww shares to sell Bharti Airtel from GREED & fear portfolio    The Economic Times",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Jefferies’ Chris Wood buys Groww shares to sell Bharti Airtel from GREED & fear portfolio",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPa0FnWW9ibmlPMC1xUl9GRjAtNVkwLUZtcWk1Q25NTVZTWExWT3Z0VWk0ZDRtWlVFN2JRaW44Mll1emJTQXc2bk5hd2pjWVZ6eTU3TWc4ZElnOWdpVXlmOS01S2RDUDB3dDNCN1plZVA4VXU5aWlJT1NIeEVmZ2psdHBlZVpSRXJZUVdJSVlJZ05jNGxucHB4aWtjMUtuZUVMbDhuVTgxSmlQTnRRdnlOMGVuOE5qRURRY2lENFBfSU5hYU8yVkJGcHNSaGpNaWZrMDYtQWswUHJSRVA0R0lmay1ST3h3UXVGTktVWkZsMjJ3d9IB9wFBVV95cUxOYmxfb1N1cFlEQ2pqUjQ3SjNONldhQXJXX1B0M3poRERtZVlibkMtcjhWMDdJaFhDSVVfSXRqT3BqWDZzWWFLZExJUU5KVTdEMjNTZ0RNNWdCdkVpX3g3RHZFUW9BRDZ3b29ZekZ6aW50VlZJWWtUUW5vWXZ6a19aazRzbk85WlFPaVduLW1rUFFYOW5fUDNYTjYwVmVZZVhJMzI4dC1yZG02QWJIRFItYnNXUVRkTHlOVEpCYUdpcU95VzBsUmtIanNjMFA0VlhnOGI3VUJTaGZjeHBjVHp1aGV1WjVKSHN6SkxrS0ExWGd6Z0pROTk4?oc=5"
+     },
+     {
+      "excerpt": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London. Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London    Techish Kenya",
+      "id": "BHARTIARTL.NS:791b2b95ffbbee238c93",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T03:16:00+00:00",
+      "published_ts": 1796354160,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Techish Kenya",
+      "text": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London. Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London    Techish Kenya",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "exact",
+      "title": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRUVWQnpXVGhSUXZCd1MtSjlIUGRRVU1wdTA2S0xNS0NpTGF3dTU0cEtOcUpvOGxscDJUSFlDTkxqSUdQVUczYXlrT1RqMDJwbnFZaW1oOXB1Mkk2dV84Y1d1Tkx5RjVTRGR6cTVXanpKZ1Y3d3pMX0hDZjJ1b0JseDh4RlRRQm91dWdJSVhRMWNNemRHRmFXcjcxemRhZ2YxWElKUHI3S24zRGpZeVdCUW0zWXRadzUyc2J0TUJLRU1sOGFzcHp5djVjazE?oc=5"
+     },
+     {
+      "excerpt": "Bharti Airtel (BSE:532454) Stock Forecast & Analyst Predictions. Bharti Airtel (BSE:532454) Stock Forecast & Analyst Predictions    Simply Wall St",
+      "id": "BHARTIARTL.NS:e61f6681c888cba94e12",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-03T08:00:00+00:00",
+      "published_ts": 1796342399,
+      "retrieved_at": "2026-12-07T12:47:48.787935+00:00",
+      "source": "Simply Wall St",
+      "text": "Bharti Airtel (BSE:532454) Stock Forecast & Analyst Predictions. Bharti Airtel (BSE:532454) Stock Forecast & Analyst Predictions    Simply Wall St",
+      "ticker": "BHARTIARTL.NS",
+      "time_precision": "day",
+      "title": "Bharti Airtel (BSE:532454) Stock Forecast & Analyst Predictions",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPeUxLeWFhVWZqek9HejJBRzJLbmV2ODRTN2N1Q0I5NlRsRmFrUUhiMWhPd3REN0IyVW0xSjc1NHNybnd1QTZHWTVDRFJaQ2F5WHVoNUZaWjBLYTNfWVluX25DUFFleU05b2QwcVpMQ1RacUlHYTA5dGZOZExUcTNkbkM5NzM?oc=5"
+     }
+    ],
+    "events": [
+     {
+      "article_id": "BHARTIARTL.NS:1e91f38ee3bc9e471a57",
+      "event_type": "other",
+      "sentiment": "neutral",
+      "excerpt": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity.",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYUJvSGJpZDlobHdKVHZmc2stc1BWLWhZV3hkSG5waVFtZXFmU1JXNzJMQkU5ZGJfX1VMR3ljTUVQSHRfVjZNSVVLYXJ0Z3pvNC11YmxoWk5mTnJ6aUktUHlIS3k2YUk1V1ZzeGpYeUFwRmExeW1nM3NGUWpLNzRqZW9Qa0Mtb1g2T3Y4Z0VkXzFRdU1oLVYwZ2E2TDZCLWlOT3FYMFpOWEJFNGZKTG5hc1JmdlNIdTJBZ2oyTi1JVVlJakdaSGp5TUNuVC03NzYwX1JUZi1ka2o0TFVC?oc=5",
+      "source": "Kalkine Media",
+      "publishedAt": "2026-12-07T12:19:00+00:00",
+      "title": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity"
+     },
+     {
+      "article_id": "BHARTIARTL.NS:e1f84e9159224b180ae2",
+      "event_type": "other",
+      "sentiment": "positive",
+      "excerpt": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%.",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQV1FtX0EtSmgtcWZJQzJ1TUhMVjhWNWhwTkx2Q1lXQWhlelZKcEc1WGhNUER3UUVKSmY4OFNtMzdxZm9UbEEzWW1GRVdDWFFqQ3llWS0yOWNNVS1XMVBzWF91aXM0V0pkSUNXek0taS1BblpiTWRFODdsRjBJeGtONmhjZW9JNDc2dFFYel9EdlRXc2dFRFhVcml3dFlPTmVicHZvX2pFOG5lZU5zSzVNN2dHNm5QZkV0UjVxbHhEMW9ZaFFoUWlqWEJqQnByMzlWMUMyRVQtVjJMQ1FFTEtyc0QtbndRZzl2LVNReTI3REVrNTR1MWpmanhNMA?oc=5",
+      "source": "The Economic Times",
+      "publishedAt": "2026-12-06T09:05:01+00:00",
+      "title": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%"
+     },
+     {
+      "article_id": "BHARTIARTL.NS:791b2b95ffbbee238c93",
+      "event_type": "other",
+      "sentiment": "positive",
+      "excerpt": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London.",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRUVWQnpXVGhSUXZCd1MtSjlIUGRRVU1wdTA2S0xNS0NpTGF3dTU0cEtOcUpvOGxscDJUSFlDTkxqSUdQVUczYXlrT1RqMDJwbnFZaW1oOXB1Mkk2dV84Y1d1Tkx5RjVTRGR6cTVXanpKZ1Y3d3pMX0hDZjJ1b0JseDh4RlRRQm91dWdJSVhRMWNNemRHRmFXcjcxemRhZ2YxWElKUHI3S24zRGpZeVdCUW0zWXRadzUyc2J0TUJLRU1sOGFzcHp5djVjazE?oc=5",
+      "source": "Techish Kenya",
+      "publishedAt": "2026-12-04T03:16:00+00:00",
+      "title": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London"
+     }
+    ],
+    "llmMeta": [
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 7711,
+      "tokens": {
+       "input": 1055,
+       "output": 195
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 1,
+      "inputHash": "20f2f7d86e2aee83"
+     },
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1186,
+      "tokens": {
+       "input": 432,
+       "output": 103
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 1,
+      "inputHash": "ebfe2ff412a6a656"
+     }
+    ],
+    "source": "analytics /news + event extraction"
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "stock_vs_benchmark_direction",
+    "severity": "medium",
+    "agents": [
+     "technical",
+     "marketRisk"
+    ],
+    "description": "The stock and the benchmark point in different directions (stock outlook Neutral, benchmark outlook Bullish, 20-session direction disagree).",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.direction20d"
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkOutlookLabel"
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel"
+     }
+    ],
+    "claimIds": [
+     "marketRisk.c4",
+     "marketRisk.c5"
+    ]
+   }
+  ],
+  "synthesis": {
+   "mode": "llm",
+   "promptVersion": "synthesis-v1.0",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 2,
+   "attemptsLog": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "fidelityOk": true,
+     "claimIdsOk": false
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "fidelityOk": true,
+     "claimIdsOk": true
+    }
+   ],
+   "overall": {
+    "text": "The analysis indicates a neutral overall market outlook with a mix of bullish profitability factors, elevated valuation metrics, and divergent benchmark performance.",
+    "claimIds": [
+     "technical.c8",
+     "fundamental.c2",
+     "fundamental.c1"
+    ]
+   },
+   "supporting": [
+    {
+     "text": "Price (2055) is above the 50-period simple moving average (1964.79).",
+     "claimIds": [
+      "technical.c1"
+     ]
+    },
+    {
+     "text": "ROE is 17.9% and net margin is 12.7%: profitability is strong on generic thresholds.",
+     "claimIds": [
+      "fundamental.c2"
+     ]
+    },
+    {
+     "text": "Revenue growth is 22.0% and earnings growth is -20.4% year over year.",
+     "claimIds": [
+      "fundamental.c4"
+     ]
+    },
+    {
+     "text": "Free cash flow trend over the last annual periods is rising.",
+     "claimIds": [
+      "fundamental.c5"
+     ]
+    }
+   ],
+   "opposing": [
+    {
+     "text": "MACD histogram is -18.0626, suggesting negative momentum.",
+     "claimIds": [
+      "technical.c3"
+     ]
+    },
+    {
+     "text": "Trailing P/E is 40.46072 and P/B is 8.108556: valuation looks high on generic thresholds.",
+     "claimIds": [
+      "fundamental.c1"
+     ]
+    },
+    {
+     "text": "Over 20 sessions the stock returned -0.09% versus 5.64% for the benchmark.",
+     "claimIds": [
+      "marketRisk.c2"
+     ]
+    },
+    {
+     "text": "Stock volatility is 25.44% annualised versus 15.95% for the benchmark.",
+     "claimIds": [
+      "marketRisk.c3"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "text": "The stock and the benchmark point in different directions (stock outlook Neutral, benchmark outlook Bullish, 20-session direction disagree).",
+     "claimIds": [
+      "marketRisk.c4",
+      "marketRisk.c5"
+     ],
+     "conflictId": "stock_vs_benchmark_direction"
+    }
+   ],
+   "limitations": [
+    {
+     "text": "Fundamentals are the latest snapshot available from yfinance, not point-in-time data.",
+     "claimIds": [
+      "fundamental.c1"
+     ]
+    },
+    {
+     "text": "Headline + snippet only; full article text is not retrieved.",
+     "claimIds": [
+      "news.c1"
+     ]
+    },
+    {
+     "text": "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "claimIds": [
+      "riskScenario.c1"
+     ]
+    },
+    {
+     "text": "Latest available closing price; not necessarily a live quote.",
+     "claimIds": [
+      "options.c2"
+     ]
+    }
+   ],
+   "checks": {
+    "fidelity": {
+     "ok": true,
+     "unsupported": []
+    },
+    "claimIds": {
+     "ok": true,
+     "invalid": [],
+     "uncited": []
+    },
+    "ok": true
+   },
+   "llmMeta": [
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 2870,
+     "tokens": {
+      "input": 3417,
+      "output": 790
+     },
+     "estimatedCost": null,
+     "cached": true,
+     "attempts": 1,
+     "inputHash": "bb6686924844f084"
+    },
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 3672,
+     "tokens": {
+      "input": 3479,
+      "output": 816
+     },
+     "estimatedCost": null,
+     "cached": true,
+     "attempts": 3,
+     "inputHash": "ca9e61dbf649d287"
+    }
+   ]
+  },
+  "uncertainty": {
+   "conflictCount": 1,
+   "dataCompleteness": 1,
+   "dataRecencyDays": 0,
+   "indicatorAgreement": 0.3333,
+   "missingIndicators": [],
+   "notes": "Components are separate by design; no blended confidence number is produced.",
+   "warnings": [],
+   "agentCoverage": {
+    "completed": 6,
+    "total": 6,
+    "notCompleted": []
+   },
+   "newsRecencyDays": 0
+  },
+  "evidence": [
+   {
+    "claimId": "technical.c1",
+    "agent": "technical",
+    "text": "Price (2055) is above the 50-period simple moving average (1964.79).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.currentPrice",
+      "value": 2055
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.sma50",
+      "value": 1964.79
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c2",
+    "agent": "technical",
+    "text": "RSI is 49.79, between 30 and 70.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.rsi",
+      "value": 49.79
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c3",
+    "agent": "technical",
+    "text": "MACD histogram is -18.0626 (MACD below its signal line), suggesting negative momentum.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macd",
+      "value": 21.5243
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdSignal",
+      "value": 39.5869
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdHistogram",
+      "value": -18.0626
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c4",
+    "agent": "technical",
+    "text": "Price is inside the Bollinger Bands (%B 0.1524).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.bollingerPercentB",
+      "value": 0.1524
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c5",
+    "agent": "technical",
+    "text": "Latest volume is below average (0.598x the 20-session average).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.volumeRatio",
+      "value": 0.598
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c6",
+    "agent": "technical",
+    "text": "20-session support is 2013.8 (2% below price) and resistance is 2172.9 (5.74% above).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.support",
+      "value": 2013.8
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.resistance",
+      "value": 2172.9
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c7",
+    "agent": "technical",
+    "text": "Momentum: -4.25% over 5 sessions and -4.94% over 10 sessions.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc5",
+      "value": -0.042538
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc10",
+      "value": -0.049359
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c8",
+    "agent": "technical",
+    "text": "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel",
+      "value": "Neutral"
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookScore",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "claimId": "options.c1",
+    "agent": "options",
+    "text": "The call and put are at the money.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.spot",
+      "value": 2055
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.strike",
+      "value": 2055
+     }
+    ]
+   },
+   {
+    "claimId": "options.c2",
+    "agent": "options",
+    "text": "Modelled call price is 59.644702 and put price is 48.69521 (Black-Scholes, European; theoretical, not a market quote).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callPrice",
+      "value": 59.644702
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putPrice",
+      "value": 48.69521
+     }
+    ]
+   },
+   {
+    "claimId": "options.c3",
+    "agent": "options",
+    "text": "Call delta is 0.545346 and put delta is -0.454654: sensitivity of option price to a small move in the underlying.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callDelta",
+      "value": 0.545346
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putDelta",
+      "value": -0.454654
+     }
+    ]
+   },
+   {
+    "claimId": "options.c4",
+    "agent": "options",
+    "text": "Gamma is 0.00292027 per unit of spot and vega is 2.335169 per volatility point.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.gamma",
+      "value": 0.00292027
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.vegaPerVolPoint",
+      "value": 2.335169
+     }
+    ]
+   },
+   {
+    "claimId": "options.c5",
+    "agent": "options",
+    "text": "Theta is -1.085576 per calendar day for the call and -0.721567 for the put.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callThetaPerDay",
+      "value": -1.085576
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putThetaPerDay",
+      "value": -0.721567
+     }
+    ]
+   },
+   {
+    "claimId": "options.c6",
+    "agent": "options",
+    "text": "Across the 5 price scenarios the call price moves from 3.640841 to 220.386825 and the put price from 198.191348 to 3.937333.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.scenarioCount",
+      "value": 5
+     },
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1849.5,
+       "callPnl": -56.0039,
+       "putPnl": 149.4961,
+       "callPnlPct": -93.8958,
+       "putPnlPct": 307.0038
+      }
+     },
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 2260.5,
+       "callPnl": 160.7421,
+       "putPnl": -44.7579,
+       "callPnlPct": 269.4994,
+       "putPnlPct": -91.9143
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "options.c7",
+    "agent": "options",
+    "text": "Volatility used: 0.23037891 (annualized historical volatility); this is historical, not implied, volatility.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.volatility",
+      "value": 0.23037891
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c1",
+    "agent": "riskScenario",
+    "text": "In the -10% scenario a long call changes by -56.0039 (-93.8958% of its 59.644702 modelled premium) and a long put by 149.4961 (307.0038%).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1849.5,
+       "callPnl": -56.0039,
+       "putPnl": 149.4961,
+       "callPnlPct": -93.8958,
+       "putPnlPct": 307.0038
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDown",
+      "value": -56.0039
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlDown",
+      "value": 149.4961
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c2",
+    "agent": "riskScenario",
+    "text": "In the +10% scenario a long call changes by 160.7421 (269.4994%) and a long put by -44.7579 (-91.9143%).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 2260.5,
+       "callPnl": 160.7421,
+       "putPnl": -44.7579,
+       "callPnlPct": 269.4994,
+       "putPnlPct": -91.9143
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlUp",
+      "value": 160.7421
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlUp",
+      "value": -44.7579
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c3",
+    "agent": "riskScenario",
+    "text": "Maximum premium loss across scenarios is -56.0039 for the call and -44.7579 for the put; a long option cannot lose more than its premium.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstCallPnl",
+      "value": -56.0039
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstPutPnl",
+      "value": -44.7579
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c4",
+    "agent": "riskScenario",
+    "text": "Breakeven at expiry: 2114.6447 for the call (2.9024% from spot) and 2006.3048 for the put (-2.3696% from spot).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callBreakeven",
+      "value": 2114.6447
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putBreakeven",
+      "value": 2006.3048
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c5",
+    "agent": "riskScenario",
+    "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5453, put delta-equivalent -0.4547, theta -1.0856/day (call) and -0.7216/day (put).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentCall",
+      "value": 0.5453
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentPut",
+      "value": -0.4547
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callThetaPerDay",
+      "value": -1.0856
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c1",
+    "agent": "marketRisk",
+    "text": "Beta versus ^NSEI over 60 sessions is 0.9608 with correlation 0.602315.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.beta",
+      "value": 0.9608
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.correlation",
+      "value": 0.602315
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c2",
+    "agent": "marketRisk",
+    "text": "Over 20 sessions the stock returned -0.09% versus 5.64% for the benchmark (relative -5.74%).",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockReturn20d",
+      "value": -0.000924
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkReturn20d",
+      "value": 0.05643
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.relative20d",
+      "value": -0.057354
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c3",
+    "agent": "marketRisk",
+    "text": "Stock volatility is 25.44% annualised versus 15.95% for the benchmark (ratio 1.595179).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockVolatility",
+      "value": 0.254404
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkVolatility",
+      "value": 0.159483
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.volatilityRatio",
+      "value": 1.595179
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c4",
+    "agent": "marketRisk",
+    "text": "Stock and benchmark moved in opposite directions over 20 sessions.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.direction20d",
+      "value": "disagree"
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c5",
+    "agent": "marketRisk",
+    "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkOutlookLabel",
+      "value": "Bullish"
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c1",
+    "agent": "fundamental",
+    "text": "Trailing P/E is 40.46072 and P/B is 8.108556: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pe",
+      "value": 40.46072
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pb",
+      "value": 8.108556
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c2",
+    "agent": "fundamental",
+    "text": "ROE is 17.9% and net margin is 12.7%: profitability is strong on generic thresholds (<8% weak, >=15% strong).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.roe",
+      "value": 0.179094
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.netMargin",
+      "value": 0.126534
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c3",
+    "agent": "fundamental",
+    "text": "Debt-to-equity is 1.31099: leverage is moderate (<0.5 low, >1.5 high).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.debtToEquity",
+      "value": 1.31099
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c4",
+    "agent": "fundamental",
+    "text": "Revenue growth is 22.0% and earnings growth is -20.4% year over year (latest vs prior annual statements).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.revenueGrowth",
+      "value": 0.2196
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c5",
+    "agent": "fundamental",
+    "text": "Free cash flow trend over the last annual periods is rising.",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.fcfTrend",
+      "value": "rising"
+     }
+    ]
+   },
+   {
+    "claimId": "news.c1",
+    "agent": "news",
+    "text": "other event (neutral): \"Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity.\" (Kalkine Media, 2026-12-07).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "BHARTIARTL.NS:1e91f38ee3bc9e471a57",
+      "value": {
+       "title": "Bharti Airtel (NSE:BHARTIARTL) Approves Conversion of 191,481 Partly Paid Shares to Fully Paid Equity",
+       "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOYUJvSGJpZDlobHdKVHZmc2stc1BWLWhZV3hkSG5waVFtZXFmU1JXNzJMQkU5ZGJfX1VMR3ljTUVQSHRfVjZNSVVLYXJ0Z3pvNC11YmxoWk5mTnJ6aUktUHlIS3k2YUk1V1ZzeGpYeUFwRmExeW1nM3NGUWpLNzRqZW9Qa0Mtb1g2T3Y4Z0VkXzFRdU1oLVYwZ2E2TDZCLWlOT3FYMFpOWEJFNGZKTG5hc1JmdlNIdTJBZ2oyTi1JVVlJakdaSGp5TUNuVC03NzYwX1JUZi1ka2o0TFVC?oc=5",
+       "source": "Kalkine Media",
+       "publishedAt": "2026-12-07T12:19:00+00:00"
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "news.c2",
+    "agent": "news",
+    "text": "other event (positive): \"Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%.\" (The Economic Times, 2026-12-06).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "BHARTIARTL.NS:e1f84e9159224b180ae2",
+      "value": {
+       "title": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%",
+       "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQV1FtX0EtSmgtcWZJQzJ1TUhMVjhWNWhwTkx2Q1lXQWhlelZKcEc1WGhNUER3UUVKSmY4OFNtMzdxZm9UbEEzWW1GRVdDWFFqQ3llWS0yOWNNVS1XMVBzWF91aXM0V0pkSUNXek0taS1BblpiTWRFODdsRjBJeGtONmhjZW9JNDc2dFFYel9EdlRXc2dFRFhVcml3dFlPTmVicHZvX2pFOG5lZU5zSzVNN2dHNm5QZkV0UjVxbHhEMW9ZaFFoUWlqWEJqQnByMzlWMUMyRVQtVjJMQ1FFTEtyc0QtbndRZzl2LVNReTI3REVrNTR1MWpmanhNMA?oc=5",
+       "source": "The Economic Times",
+       "publishedAt": "2026-12-06T09:05:01+00:00"
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "news.c3",
+    "agent": "news",
+    "text": "other event (positive): \"Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London.\" (Techish Kenya, 2026-12-04).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "BHARTIARTL.NS:791b2b95ffbbee238c93",
+      "value": {
+       "title": "Airtel Money will join the FTSE 100 on 21st December, less than three months after listing in London",
+       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRUVWQnpXVGhSUXZCd1MtSjlIUGRRVU1wdTA2S0xNS0NpTGF3dTU0cEtOcUpvOGxscDJUSFlDTkxqSUdQVUczYXlrT1RqMDJwbnFZaW1oOXB1Mkk2dV84Y1d1Tkx5RjVTRGR6cTVXanpKZ1Y3d3pMX0hDZjJ1b0JseDh4RlRRQm91dWdJSVhRMWNNemRHRmFXcjcxemRhZ2YxWElKUHI3S24zRGpZeVdCUW0zWXRadzUyc2J0TUJLRU1sOGFzcHp5djVjazE?oc=5",
+       "source": "Techish Kenya",
+       "publishedAt": "2026-12-04T03:16:00+00:00"
+      }
+     }
+    ]
+   }
+  ],
+  "meta": {
+   "modelVersion": "gemini-3.5-flash-lite",
+   "promptVersion": {
+    "synthesis": "synthesis-v1.0",
+    "events": "events-v1.0"
+   },
+   "latencyMs": 523,
+   "mode": "llm",
+   "generatedAt": "2026-12-07T12:49:42.667Z",
+   "stale": false
+  }
+ },
+ "runs": [
+  {
+   "system_id": "S0",
+   "prompt_version": null,
+   "model_version": "rule-based",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.246083,
+    "alignment_score": 100
+   },
+   "probabilities": null,
+   "risk_flags": [],
+   "evidence_references": [],
+   "latency_ms": 0,
+   "estimated_cost": 0,
+   "tokens": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S1",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.254404,
+    "reasoning": "The technical outlook indicates mixed or neutral signals with an indicator agreement of 0.3333. The stock volatility is 0.254404 while hv20 is 0.246083, which sits above the hv20_threshold of 0.24477475. Given the conflicting signals between price versus sma50, rsi14, and macd, probabilities remain balanced."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.6
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [],
+   "tokens": {
+    "input": 2867,
+    "output": 202
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1517,
+   "input_data_hash": "03414f156a8090706e90b174100653ec",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S2",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.254404,
+    "reasoning": "The technical outlook labels the available indicators as mixed or neutral, with a price of 2055 and indicator agreement at 0.3333. The hv20 historical volatility is 0.246083 and stock volatility is 0.254404, indicating elevated volatility above the threshold level. Given the mixed signals and balanced probabilities, the five-session direction is estimated as neutral."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.6
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [],
+   "tokens": {
+    "input": 3709,
+    "output": 198
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1656,
+   "input_data_hash": "37c2342585fe2770f105a94d4bd3d42c",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S3",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.2544,
+    "reasoning": "The technical outlook is neutral with mixed signals such as price being above the 50-period simple moving average of 1964.79 alongside negative momentum shown by the MACD histogram of -18.0626. Fundamental strength is supported by a strong ROE of 17.9% and revenue growth of 22.0%, though offset by high valuation metrics like trailing P/E of 40.46072. Stock volatility is 25.44% annualised, and hv20 is 0.246083 which is above the threshold of 0.24477475."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.55
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "marketRisk.c3",
+    "fundamental.c1",
+    "fundamental.c2",
+    "fundamental.c4"
+   ],
+   "tokens": {
+    "input": 3541,
+    "output": 302
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 2056,
+   "input_data_hash": "abc74387358969ef926c385ecffee278",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S3-nf",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.254404,
+    "reasoning": "Technical indicators show a neutral outlook with price 2055 above the sma50 1964.79, while negative momentum and recent underperformance relative to the benchmark suggest mixed signals. The stock volatility is 25.44% annualised and hv20 is 0.246083, which is above the hv20_threshold of 0.24477475. Therefore, probabilities are kept spread across directions with elevated risk."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.55
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "marketRisk.c2",
+    "marketRisk.c3",
+    "news.c2"
+   ],
+   "tokens": {
+    "input": 3128,
+    "output": 258
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1759,
+   "input_data_hash": "b1713e3d58f2f31336ed6e07c3a8a8ec",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-A",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.2544,
+    "reasoning": "The technical indicator outlook is Neutral with alignment score 100/100, while the RSI is 49.79 and MACD histogram is -18.0626. Stock volatility is 25.44% annualised versus 15.95% for the benchmark, and hv20 of 0.246083 is above its threshold of 0.24477475. Given the mixed signals and conflicting performance relative to the benchmark outlook of Bullish, probabilities remain evenly distributed."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.33,
+     "Bearish": 0.33,
+     "Neutral": 0.34
+    },
+    "high_risk": 0.55
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c2",
+    "technical.c3",
+    "technical.c8",
+    "marketRisk.c3",
+    "marketRisk.c5"
+   ],
+   "tokens": {
+    "input": 3272,
+    "output": 270
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1570,
+   "input_data_hash": "a0b7d1a2f439857af71a056f0fbf3d0e",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-B-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.23037891,
+    "reasoning": "Technical indicators show a neutral outlook with price at 2055 above the 50-period simple moving average of 1964.79, while MACD histogram is negative at -18.0626 and momentum over 5 sessions is -4.25%. Fundamentals indicate strong profitability with ROE of 17.9% and net margin of 12.7%, offset by a high trailing P/E of 40.46072. Given the mixed signals, the direction is classified as Neutral with balanced probabilities."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.3,
+     "Neutral": 0.35
+    },
+    "high_risk": 0.52
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "fundamental.c1",
+    "fundamental.c2"
+   ],
+   "tokens": {
+    "input": 3084,
+    "output": 273
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1758,
+   "input_data_hash": "184115a8ce7db7bb53ffc62cab1db32d",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-C-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.254404,
+    "reasoning": "Technical indicators display mixed signals with price above the sma50 of 1964.79 but negative momentum. Fundamental metrics show strong roe of 17.9% and rising free cash flow alongside a high trailing p/e of 40.46072. Historical volatility hv20 of 0.246083 exceeds the hv20_threshold of 0.24477475, indicating elevated volatility risk."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.55
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "fundamental.c1",
+    "fundamental.c2",
+    "fundamental.c5"
+   ],
+   "tokens": {
+    "input": 3462,
+    "output": 253
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 2429,
+   "input_data_hash": "04ad48572e1fe4bf421592501053d42b",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  }
+ ]
+}

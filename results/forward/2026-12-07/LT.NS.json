@@ -1,0 +1,2786 @@
+{
+ "case_id": "LT.NS|2026-12-07",
+ "ticker": "LT.NS",
+ "decision_date": "2026-12-07",
+ "decision_timestamp": "2026-12-07T12:49:45.768Z",
+ "input_data_hash": "b9681697f911d7e6255caeeccf1b8045",
+ "newsArticleIds": [
+  "LT.NS:c4a5d0c4f2d5085f0f73",
+  "LT.NS:a4ecb9afcf3798d20b96",
+  "LT.NS:a6693b963025ab64a4f7",
+  "LT.NS:0fcb9475a0661748a78f",
+  "LT.NS:3e7c755e0581896de748",
+  "LT.NS:f9a2a230a70f4f46dc8f",
+  "LT.NS:31545a44c5b919144e7a",
+  "LT.NS:8248bbb5a1f2859dd0b4",
+  "LT.NS:918def324b9d9ea229f7",
+  "LT.NS:943f9e8fc8db39976876"
+ ],
+ "outcomes": null,
+ "report": {
+  "reportId": "LT.NS-20261207124946-144c31",
+  "inputs": {
+   "ticker": "LT.NS",
+   "strike": 4150,
+   "days": 30,
+   "rate": 0.065,
+   "marketTicker": "^NSEI",
+   "asOf": null,
+   "dividendYield": 0,
+   "quantity": 1
+  },
+  "assumptions": {
+   "model": "Black-Scholes",
+   "exerciseStyle": "European",
+   "timeConvention": "T = days/365 (calendar); volatility annualised with sqrt(252). Mixed convention, kept deliberately.",
+   "thetaConvention": "per calendar day (annual / 365)",
+   "volatility": 0.20186215,
+   "volatilitySource": "annualized historical volatility",
+   "riskFreeRate": 0.065,
+   "dividendYield": 0,
+   "scenarioShocks": "instantaneous price shocks of -10/-5/0/+5/+10%; time and volatility held fixed",
+   "entryPremium": "modelled base-case premium, not a market quote",
+   "outlookRule": "docs/CONFIDENCE_RULE.md (indicator alignment; not a probability)",
+   "conflictThresholds": {
+    "highVolatility": 0.35,
+    "highVolRatio": 1.5,
+    "largeCallDownsidePct": 50
+   },
+   "fundamentalRules": {
+    "pe": {
+     "low": 15,
+     "high": 30
+    },
+    "pb": {
+     "low": 1.5,
+     "high": 4
+    },
+    "roe": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "roce": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "debtToEquity": {
+     "low": 0.5,
+     "high": 1.5
+    },
+    "netMargin": {
+     "weak": 0.05,
+     "strong": 0.15
+    },
+    "growth": {
+     "weak": 0,
+     "strong": 0.1
+    }
+   }
+  },
+  "quant": {
+   "indicators": {
+    "asOf": null,
+    "barsUsed": 494,
+    "bollinger": {
+     "bandwidth": 0.0338,
+     "lower": 4080.98,
+     "middle": 4151.1,
+     "numStd": 2,
+     "percentB": 0.4922,
+     "period": 20,
+     "position": "inside bands",
+     "upper": 4221.21
+    },
+    "hv20": 0.187074,
+    "lastBarDate": "2026-12-07",
+    "macd": 56.5783,
+    "macdHistogram": -16.1355,
+    "macdMomentum": "Bearish",
+    "macdSignal": 72.7138,
+    "momentum": {
+     "roc10": -0.014041,
+     "roc5": -0.011905
+    },
+    "price": 4150,
+    "priceVsSma50": "above",
+    "rsi": 57.9,
+    "rsiSignal": "Neutral",
+    "sma50": 3914.59,
+    "stale": false,
+    "supportResistance": {
+     "distanceToResistancePct": 2.63,
+     "distanceToSupportPct": 3.71,
+     "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+     "pivot": {
+      "P": 4130.37,
+      "R1": 4169.63,
+      "S1": 4110.73
+     },
+     "resistance": 4259,
+     "support": 3996.1
+    },
+    "ticker": "LT.NS",
+    "volume": {
+     "avg20": 1836597,
+     "latest": 1028350,
+     "ratio": 0.56,
+     "trend": "below average"
+    }
+   },
+   "options": {
+    "call": {
+     "delta": 0.548254,
+     "gamma": 0.00164892,
+     "price": 107.007802,
+     "rho": 178.212002,
+     "rho_per_rate_point": 1.78212,
+     "theta_per_day": -1.971324,
+     "vega": 471.172457,
+     "vega_per_vol_point": 4.711725
+    },
+    "put": {
+     "delta": -0.451746,
+     "gamma": 0.00164892,
+     "price": 84.895689,
+     "rho": -161.066455,
+     "rho_per_rate_point": -1.610665,
+     "theta_per_day": -1.236221,
+     "vega": 471.172457,
+     "vega_per_vol_point": 4.711725
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 4150,
+     "strike": 4150
+    },
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.044629,
+       "gamma": 0.00043561,
+       "price": 3.876635,
+       "rho": 13.381864,
+       "rho_per_rate_point": 0.133819,
+       "theta_per_day": -0.368198,
+       "vega": 100.82256,
+       "vega_per_vol_point": 1.008226
+      },
+      "put": {
+       "delta": -0.955371,
+       "gamma": 0.00043561,
+       "price": 396.764521,
+       "rho": -325.896593,
+       "rho_per_rate_point": -3.258966,
+       "theta_per_day": 0.366905,
+       "vega": 100.82256,
+       "vega_per_vol_point": 1.008226
+      },
+      "scenario_spot": 3735,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.222115,
+       "gamma": 0.00130487,
+       "price": 28.354647,
+       "rho": 69.643766,
+       "rho_per_rate_point": 0.696438,
+       "theta_per_day": -1.283024,
+       "vega": 336.505707,
+       "vega_per_vol_point": 3.365057
+      },
+      "put": {
+       "delta": -0.777885,
+       "gamma": 0.00130487,
+       "price": 213.742533,
+       "rho": -269.63469,
+       "rho_per_rate_point": -2.696347,
+       "theta_per_day": -0.547921,
+       "vega": 336.505707,
+       "vega_per_vol_point": 3.365057
+      },
+      "scenario_spot": 3942.5,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.548254,
+       "gamma": 0.00164892,
+       "price": 107.007802,
+       "rho": 178.212002,
+       "rho_per_rate_point": 1.78212,
+       "theta_per_day": -1.971324,
+       "vega": 471.172457,
+       "vega_per_vol_point": 4.711725
+      },
+      "put": {
+       "delta": -0.451746,
+       "gamma": 0.00164892,
+       "price": 84.895689,
+       "rho": -161.066455,
+       "rho_per_rate_point": -1.610665,
+       "theta_per_day": -1.236221,
+       "vega": 471.172457,
+       "vega_per_vol_point": 4.711725
+      },
+      "scenario_spot": 4150,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.832557,
+       "gamma": 0.00099375,
+       "price": 252.698211,
+       "rho": 277.411254,
+       "rho_per_rate_point": 2.774113,
+       "theta_per_day": -1.654321,
+       "vega": 313.064259,
+       "vega_per_vol_point": 3.130643
+      },
+      "put": {
+       "delta": -0.167443,
+       "gamma": 0.00099375,
+       "price": 23.086097,
+       "rho": -61.867202,
+       "rho_per_rate_point": -0.618672,
+       "theta_per_day": -0.919218,
+       "vega": 313.064259,
+       "vega_per_vol_point": 3.130643
+      },
+      "scenario_spot": 4357.5,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.961483,
+       "gamma": 0.00031631,
+       "price": 441.283654,
+       "rho": 324.483846,
+       "rho_per_rate_point": 3.244838,
+       "theta_per_day": -1.070991,
+       "vega": 109.364478,
+       "vega_per_vol_point": 1.093645
+      },
+      "put": {
+       "delta": -0.038517,
+       "gamma": 0.00031631,
+       "price": 4.171541,
+       "rho": -14.79461,
+       "rho_per_rate_point": -0.147946,
+       "theta_per_day": -0.335887,
+       "vega": 109.364478,
+       "vega_per_vol_point": 1.093645
+      },
+      "scenario_spot": 4565,
+      "stock_change_percent": 10
+     }
+    ]
+   },
+   "riskScenario": [
+    {
+     "changePct": -10,
+     "spot": 3735,
+     "callPnl": -103.1312,
+     "putPnl": 311.8688,
+     "callPnlPct": -96.3772,
+     "putPnlPct": 367.3553
+    },
+    {
+     "changePct": -5,
+     "spot": 3942.5,
+     "callPnl": -78.6532,
+     "putPnl": 128.8468,
+     "callPnlPct": -73.5023,
+     "putPnlPct": 151.7708
+    },
+    {
+     "changePct": 0,
+     "spot": 4150,
+     "callPnl": 0,
+     "putPnl": 0,
+     "callPnlPct": 0,
+     "putPnlPct": 0
+    },
+    {
+     "changePct": 5,
+     "spot": 4357.5,
+     "callPnl": 145.6904,
+     "putPnl": -61.8096,
+     "callPnlPct": 136.1493,
+     "putPnlPct": -72.8065
+    },
+    {
+     "changePct": 10,
+     "spot": 4565,
+     "callPnl": 334.2759,
+     "putPnl": -80.7241,
+     "callPnlPct": 312.3846,
+     "putPnlPct": -95.0863
+    }
+   ],
+   "marketRisk": {
+    "benchmark": "^NSEI",
+    "beta": 0.95356,
+    "correlation": 0.711134,
+    "stockVolatility": 0.213851,
+    "benchmarkVolatility": 0.159483,
+    "volatilityRatio": 1.340901,
+    "relative20d": -0.031739,
+    "relative60d": -0.052322,
+    "stockReturn20d": 0.024691,
+    "benchmarkReturn20d": 0.05643,
+    "direction20d": "agree",
+    "windowSessions": 60,
+    "benchmarkOutlookLabel": "Bullish",
+    "benchmarkOutlookScore": 67,
+    "benchmarkRsi": 64.77,
+    "benchmarkPriceVsSma50": "above"
+   },
+   "fundamentals": {
+    "pe": 31.967337,
+    "pb": 5.051624,
+    "roe": 0.147168,
+    "roce": 0.145531,
+    "debtToEquity": 1.148296,
+    "grossMargin": 0.320789,
+    "operatingMargin": 0.095243,
+    "netMargin": 0.056589,
+    "revenueGrowth": 0.118078,
+    "earningsGrowth": 0.06962,
+    "fcfTrend": "mixed",
+    "fundamentalStrength": "mixed"
+   }
+  },
+  "outlook": {
+   "stock": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   },
+   "market": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   }
+  },
+  "overallStatus": "complete",
+  "agents": [
+   {
+    "agentName": "technical",
+    "status": "completed",
+    "findings": [
+     "Price (4150) is above the 50-period simple moving average (3914.59).",
+     "RSI is 57.9, between 30 and 70.",
+     "MACD histogram is -16.1355 (MACD below its signal line), suggesting negative momentum.",
+     "Price is inside the Bollinger Bands (%B 0.4922).",
+     "Latest volume is below average (0.56x the 20-session average).",
+     "20-session support is 3996.1 (3.71% below price) and resistance is 4259 (2.63% above).",
+     "Momentum: -1.19% over 5 sessions and -1.40% over 10 sessions.",
+     "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability)."
+    ],
+    "metrics": {
+     "currentPrice": 4150,
+     "sma50": 3914.59,
+     "rsi": 57.9,
+     "macd": 56.5783,
+     "macdSignal": 72.7138,
+     "macdHistogram": -16.1355,
+     "bollingerUpper": 4221.21,
+     "bollingerLower": 4080.98,
+     "bollingerPercentB": 0.4922,
+     "volumeRatio": 0.56,
+     "support": 3996.1,
+     "resistance": 4259,
+     "distanceToSupportPct": 3.71,
+     "distanceToResistancePct": 2.63,
+     "roc5": -0.011905,
+     "roc10": -0.014041,
+     "outlookLabel": "Bullish",
+     "outlookScore": 67,
+     "signalsAvailable": 3,
+     "lastBarDate": "2026-12-07"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "technical.c1",
+      "text": "Price (4150) is above the 50-period simple moving average (3914.59).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.currentPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.sma50"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "technical.c2",
+      "text": "RSI is 57.9, between 30 and 70.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.rsi"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c3",
+      "text": "MACD histogram is -16.1355 (MACD below its signal line), suggesting negative momentum.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macd"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdSignal"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdHistogram"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c4",
+      "text": "Price is inside the Bollinger Bands (%B 0.4922).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.bollingerPercentB"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c5",
+      "text": "Latest volume is below average (0.56x the 20-session average).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.volumeRatio"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c6",
+      "text": "20-session support is 3996.1 (3.71% below price) and resistance is 4259 (2.63% above).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.support"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.resistance"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c7",
+      "text": "Momentum: -1.19% over 5 sessions and -1.40% over 10 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc5"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc10"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c8",
+      "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookLabel"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookScore"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "LT.NS",
+    "outlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "uncertainty": {
+     "conflictCount": null,
+     "dataCompleteness": 1,
+     "dataRecencyDays": 0,
+     "indicatorAgreement": 0.6667,
+     "missingIndicators": [],
+     "notes": "Components are reported separately. conflictCount is filled by the report pipeline (null when only the indicator outlook was computed).",
+     "warnings": []
+    },
+    "indicators": {
+     "asOf": null,
+     "barsUsed": 494,
+     "bollinger": {
+      "bandwidth": 0.0338,
+      "lower": 4080.98,
+      "middle": 4151.1,
+      "numStd": 2,
+      "percentB": 0.4922,
+      "period": 20,
+      "position": "inside bands",
+      "upper": 4221.21
+     },
+     "hv20": 0.187074,
+     "lastBarDate": "2026-12-07",
+     "macd": 56.5783,
+     "macdHistogram": -16.1355,
+     "macdMomentum": "Bearish",
+     "macdSignal": 72.7138,
+     "momentum": {
+      "roc10": -0.014041,
+      "roc5": -0.011905
+     },
+     "price": 4150,
+     "priceVsSma50": "above",
+     "rsi": 57.9,
+     "rsiSignal": "Neutral",
+     "sma50": 3914.59,
+     "stale": false,
+     "supportResistance": {
+      "distanceToResistancePct": 2.63,
+      "distanceToSupportPct": 3.71,
+      "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+      "pivot": {
+       "P": 4130.37,
+       "R1": 4169.63,
+       "S1": 4110.73
+      },
+      "resistance": 4259,
+      "support": 3996.1
+     },
+     "ticker": "LT.NS",
+     "volume": {
+      "avg20": 1836597,
+      "latest": 1028350,
+      "ratio": 0.56,
+      "trend": "below average"
+     }
+    },
+    "stale": false,
+    "source": "analytics /outlook"
+   },
+   {
+    "agentName": "options",
+    "status": "completed",
+    "findings": [
+     "The call and put are at the money.",
+     "Modelled call price is 107.007802 and put price is 84.895689 (Black-Scholes, European; theoretical, not a market quote).",
+     "Call delta is 0.548254 and put delta is -0.451746: sensitivity of option price to a small move in the underlying.",
+     "Gamma is 0.00164892 per unit of spot and vega is 4.711725 per volatility point.",
+     "Theta is -1.971324 per calendar day for the call and -1.236221 for the put.",
+     "Across the 5 price scenarios the call price moves from 3.876635 to 441.283654 and the put price from 396.764521 to 4.171541.",
+     "Volatility used: 0.20186215 (annualized historical volatility); this is historical, not implied, volatility."
+    ],
+    "metrics": {
+     "spot": 4150,
+     "strike": 4150,
+     "callPrice": 107.007802,
+     "putPrice": 84.895689,
+     "callDelta": 0.548254,
+     "putDelta": -0.451746,
+     "gamma": 0.00164892,
+     "vega": 471.172457,
+     "vegaPerVolPoint": 4.711725,
+     "callThetaPerDay": -1.971324,
+     "putThetaPerDay": -1.236221,
+     "callRho": 178.212002,
+     "putRho": -161.066455,
+     "daysToExpiry": 30,
+     "volatility": 0.20186215,
+     "riskFreeRate": 0.065,
+     "dividendYield": 0,
+     "volatilitySource": "annualized historical volatility",
+     "scenarioCount": 5
+    },
+    "warnings": [
+     "Latest available closing price; not necessarily a live quote."
+    ],
+    "claims": [
+     {
+      "id": "options.c1",
+      "text": "The call and put are at the money.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.spot"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.strike"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c2",
+      "text": "Modelled call price is 107.007802 and put price is 84.895689 (Black-Scholes, European; theoretical, not a market quote).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putPrice"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c3",
+      "text": "Call delta is 0.548254 and put delta is -0.451746: sensitivity of option price to a small move in the underlying.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callDelta"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putDelta"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c4",
+      "text": "Gamma is 0.00164892 per unit of spot and vega is 4.711725 per volatility point.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.gamma"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.vegaPerVolPoint"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c5",
+      "text": "Theta is -1.971324 per calendar day for the call and -1.236221 for the put.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callThetaPerDay"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "options.c6",
+      "text": "Across the 5 price scenarios the call price moves from 3.876635 to 441.283654 and the put price from 396.764521 to 4.171541.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.scenarioCount"
+       },
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "scenario",
+        "ref": "10"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c7",
+      "text": "Volatility used: 0.20186215 (annualized historical volatility); this is historical, not implied, volatility.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.volatility"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "LT.NS",
+    "model": "Black-Scholes",
+    "exerciseStyle": "European",
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.044629,
+       "gamma": 0.00043561,
+       "price": 3.876635,
+       "rho": 13.381864,
+       "rho_per_rate_point": 0.133819,
+       "theta_per_day": -0.368198,
+       "vega": 100.82256,
+       "vega_per_vol_point": 1.008226
+      },
+      "put": {
+       "delta": -0.955371,
+       "gamma": 0.00043561,
+       "price": 396.764521,
+       "rho": -325.896593,
+       "rho_per_rate_point": -3.258966,
+       "theta_per_day": 0.366905,
+       "vega": 100.82256,
+       "vega_per_vol_point": 1.008226
+      },
+      "scenario_spot": 3735,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.222115,
+       "gamma": 0.00130487,
+       "price": 28.354647,
+       "rho": 69.643766,
+       "rho_per_rate_point": 0.696438,
+       "theta_per_day": -1.283024,
+       "vega": 336.505707,
+       "vega_per_vol_point": 3.365057
+      },
+      "put": {
+       "delta": -0.777885,
+       "gamma": 0.00130487,
+       "price": 213.742533,
+       "rho": -269.63469,
+       "rho_per_rate_point": -2.696347,
+       "theta_per_day": -0.547921,
+       "vega": 336.505707,
+       "vega_per_vol_point": 3.365057
+      },
+      "scenario_spot": 3942.5,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.548254,
+       "gamma": 0.00164892,
+       "price": 107.007802,
+       "rho": 178.212002,
+       "rho_per_rate_point": 1.78212,
+       "theta_per_day": -1.971324,
+       "vega": 471.172457,
+       "vega_per_vol_point": 4.711725
+      },
+      "put": {
+       "delta": -0.451746,
+       "gamma": 0.00164892,
+       "price": 84.895689,
+       "rho": -161.066455,
+       "rho_per_rate_point": -1.610665,
+       "theta_per_day": -1.236221,
+       "vega": 471.172457,
+       "vega_per_vol_point": 4.711725
+      },
+      "scenario_spot": 4150,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.832557,
+       "gamma": 0.00099375,
+       "price": 252.698211,
+       "rho": 277.411254,
+       "rho_per_rate_point": 2.774113,
+       "theta_per_day": -1.654321,
+       "vega": 313.064259,
+       "vega_per_vol_point": 3.130643
+      },
+      "put": {
+       "delta": -0.167443,
+       "gamma": 0.00099375,
+       "price": 23.086097,
+       "rho": -61.867202,
+       "rho_per_rate_point": -0.618672,
+       "theta_per_day": -0.919218,
+       "vega": 313.064259,
+       "vega_per_vol_point": 3.130643
+      },
+      "scenario_spot": 4357.5,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.961483,
+       "gamma": 0.00031631,
+       "price": 441.283654,
+       "rho": 324.483846,
+       "rho_per_rate_point": 3.244838,
+       "theta_per_day": -1.070991,
+       "vega": 109.364478,
+       "vega_per_vol_point": 1.093645
+      },
+      "put": {
+       "delta": -0.038517,
+       "gamma": 0.00031631,
+       "price": 4.171541,
+       "rho": -14.79461,
+       "rho_per_rate_point": -0.147946,
+       "theta_per_day": -0.335887,
+       "vega": 109.364478,
+       "vega_per_vol_point": 1.093645
+      },
+      "scenario_spot": 4565,
+      "stock_change_percent": 10
+     }
+    ],
+    "assumptions": {
+     "days_to_expiry": 30,
+     "dividend_yield": 0,
+     "risk_free_rate": 0.065,
+     "theta_convention": "per calendar day (annual theta / 365)",
+     "time_convention": "Time to expiry T = days/365 (calendar), volatility annualised with sqrt(252) (trading days). The mixed convention is intentional and documented, not an error.",
+     "time_to_expiry_years": 0.0821917808219178,
+     "volatility": 0.20186215,
+     "volatility_source": "annualized historical volatility",
+     "volatility_window_sessions": 126
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 4150,
+     "strike": 4150
+    },
+    "call": {
+     "delta": 0.548254,
+     "gamma": 0.00164892,
+     "price": 107.007802,
+     "rho": 178.212002,
+     "rho_per_rate_point": 1.78212,
+     "theta_per_day": -1.971324,
+     "vega": 471.172457,
+     "vega_per_vol_point": 4.711725
+    },
+    "put": {
+     "delta": -0.451746,
+     "gamma": 0.00164892,
+     "price": 84.895689,
+     "rho": -161.066455,
+     "rho_per_rate_point": -1.610665,
+     "theta_per_day": -1.236221,
+     "vega": 471.172457,
+     "vega_per_vol_point": 4.711725
+    },
+    "stale": false,
+    "source": "analytics /options"
+   },
+   {
+    "agentName": "riskScenario",
+    "status": "completed",
+    "findings": [
+     "In the -10% scenario a long call changes by -103.1312 (-96.3772% of its 107.007802 modelled premium) and a long put by 311.8688 (367.3553%).",
+     "In the +10% scenario a long call changes by 334.2759 (312.3846%) and a long put by -80.7241 (-95.0863%).",
+     "Maximum premium loss across scenarios is -103.1312 for the call and -80.7241 for the put; a long option cannot lose more than its premium.",
+     "Breakeven at expiry: 4257.0078 for the call (2.5785% from spot) and 4065.1043 for the put (-2.0457% from spot).",
+     "Greeks exposure for quantity 1: call delta-equivalent 0.5483, put delta-equivalent -0.4517, theta -1.9713/day (call) and -1.2362/day (put)."
+    ],
+    "metrics": {
+     "quantity": 1,
+     "entryCallPremium": 107.007802,
+     "entryPutPremium": 84.895689,
+     "callPnlDown": -103.1312,
+     "callPnlDownPct": -96.3772,
+     "putPnlDown": 311.8688,
+     "putPnlDownPct": 367.3553,
+     "callPnlUp": 334.2759,
+     "callPnlUpPct": 312.3846,
+     "putPnlUp": -80.7241,
+     "putPnlUpPct": -95.0863,
+     "worstCallPnl": -103.1312,
+     "worstPutPnl": -80.7241,
+     "bestCallPnl": 334.2759,
+     "bestPutPnl": 311.8688,
+     "largestDownMovePct": -10,
+     "largestUpMovePct": 10,
+     "callBreakeven": 4257.0078,
+     "callBreakevenMovePct": 2.5785,
+     "putBreakeven": 4065.1043,
+     "putBreakevenMovePct": -2.0457,
+     "scenariosAnalyzed": 5,
+     "deltaEquivalentCall": 0.5483,
+     "deltaEquivalentPut": -0.4517,
+     "gamma": 0.0016,
+     "vegaPerVolPoint": 4.7117,
+     "callThetaPerDay": -1.9713,
+     "putThetaPerDay": -1.2362
+    },
+    "warnings": [
+     "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "Entry premium is the modelled base-case price, not a traded market premium."
+    ],
+    "claims": [
+     {
+      "id": "riskScenario.c1",
+      "text": "In the -10% scenario a long call changes by -103.1312 (-96.3772% of its 107.007802 modelled premium) and a long put by 311.8688 (367.3553%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlDown"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlDown"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c2",
+      "text": "In the +10% scenario a long call changes by 334.2759 (312.3846%) and a long put by -80.7241 (-95.0863%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlUp"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlUp"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c3",
+      "text": "Maximum premium loss across scenarios is -103.1312 for the call and -80.7241 for the put; a long option cannot lose more than its premium.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstCallPnl"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstPutPnl"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c4",
+      "text": "Breakeven at expiry: 4257.0078 for the call (2.5785% from spot) and 4065.1043 for the put (-2.0457% from spot).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callBreakeven"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putBreakeven"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c5",
+      "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5483, put delta-equivalent -0.4517, theta -1.9713/day (call) and -1.2362/day (put).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentCall"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentPut"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     }
+    ],
+    "pnlTable": [
+     {
+      "changePct": -10,
+      "spot": 3735,
+      "callPnl": -103.1312,
+      "putPnl": 311.8688,
+      "callPnlPct": -96.3772,
+      "putPnlPct": 367.3553
+     },
+     {
+      "changePct": -5,
+      "spot": 3942.5,
+      "callPnl": -78.6532,
+      "putPnl": 128.8468,
+      "callPnlPct": -73.5023,
+      "putPnlPct": 151.7708
+     },
+     {
+      "changePct": 0,
+      "spot": 4150,
+      "callPnl": 0,
+      "putPnl": 0,
+      "callPnlPct": 0,
+      "putPnlPct": 0
+     },
+     {
+      "changePct": 5,
+      "spot": 4357.5,
+      "callPnl": 145.6904,
+      "putPnl": -61.8096,
+      "callPnlPct": 136.1493,
+      "putPnlPct": -72.8065
+     },
+     {
+      "changePct": 10,
+      "spot": 4565,
+      "callPnl": 334.2759,
+      "putPnl": -80.7241,
+      "callPnlPct": 312.3846,
+      "putPnlPct": -95.0863
+     }
+    ]
+   },
+   {
+    "agentName": "marketRisk",
+    "status": "completed",
+    "findings": [
+     "Beta versus ^NSEI over 60 sessions is 0.95356 with correlation 0.711134.",
+     "Over 20 sessions the stock returned 2.47% versus 5.64% for the benchmark (relative -3.17%).",
+     "Stock volatility is 21.39% annualised versus 15.95% for the benchmark (ratio 1.340901).",
+     "Stock and benchmark moved in the same direction over 20 sessions.",
+     "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic)."
+    ],
+    "metrics": {
+     "benchmark": "^NSEI",
+     "beta": 0.95356,
+     "correlation": 0.711134,
+     "stockVolatility": 0.213851,
+     "benchmarkVolatility": 0.159483,
+     "volatilityRatio": 1.340901,
+     "relative20d": -0.031739,
+     "relative60d": -0.052322,
+     "stockReturn20d": 0.024691,
+     "benchmarkReturn20d": 0.05643,
+     "direction20d": "agree",
+     "windowSessions": 60,
+     "benchmarkOutlookLabel": "Bullish",
+     "benchmarkOutlookScore": 67,
+     "benchmarkRsi": 64.77,
+     "benchmarkPriceVsSma50": "above"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "marketRisk.c1",
+      "text": "Beta versus ^NSEI over 60 sessions is 0.95356 with correlation 0.711134.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.beta"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.correlation"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c2",
+      "text": "Over 20 sessions the stock returned 2.47% versus 5.64% for the benchmark (relative -3.17%).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.relative20d"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "marketRisk.c3",
+      "text": "Stock volatility is 21.39% annualised versus 15.95% for the benchmark (ratio 1.340901).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.volatilityRatio"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c4",
+      "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.direction20d"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c5",
+      "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkOutlookLabel"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "benchmarkTicker": "^NSEI",
+    "benchmarkOutlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "stale": false,
+    "source": "analytics /marketrisk"
+   },
+   {
+    "agentName": "fundamental",
+    "status": "completed",
+    "findings": [
+     "Trailing P/E is 31.967337 and P/B is 5.051624: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+     "ROE is 14.7% and net margin is 5.7%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+     "Debt-to-equity is 1.148296: leverage is moderate (<0.5 low, >1.5 high).",
+     "Revenue growth is 11.8% and earnings growth is 7.0% year over year (latest vs prior annual statements).",
+     "Free cash flow trend over the last annual periods is mixed."
+    ],
+    "metrics": {
+     "pe": 31.967337,
+     "pb": 5.051624,
+     "roe": 0.147168,
+     "roce": 0.145531,
+     "debtToEquity": 1.148296,
+     "grossMargin": 0.320789,
+     "operatingMargin": 0.095243,
+     "netMargin": 0.056589,
+     "revenueGrowth": 0.118078,
+     "earningsGrowth": 0.06962,
+     "fcfTrend": "mixed",
+     "fundamentalStrength": "mixed"
+    },
+    "warnings": [
+     "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting."
+    ],
+    "claims": [
+     {
+      "id": "fundamental.c1",
+      "text": "Trailing P/E is 31.967337 and P/B is 5.051624: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pb"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "fundamental.c2",
+      "text": "ROE is 14.7% and net margin is 5.7%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.roe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.netMargin"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c3",
+      "text": "Debt-to-equity is 1.148296: leverage is moderate (<0.5 low, >1.5 high).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.debtToEquity"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c4",
+      "text": "Revenue growth is 11.8% and earnings growth is 7.0% year over year (latest vs prior annual statements).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.revenueGrowth"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "fundamental.c5",
+      "text": "Free cash flow trend over the last annual periods is mixed.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.fcfTrend"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "LT.NS",
+    "assessment": {
+     "valuation": "high",
+     "profitability": "moderate",
+     "leverage": "moderate",
+     "growth": "strong",
+     "overall": "mixed"
+    },
+    "rules": {
+     "pe": {
+      "low": 15,
+      "high": 30
+     },
+     "pb": {
+      "low": 1.5,
+      "high": 4
+     },
+     "roe": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "roce": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "debtToEquity": {
+      "low": 0.5,
+      "high": 1.5
+     },
+     "netMargin": {
+      "weak": 0.05,
+      "strong": 0.15
+     },
+     "growth": {
+      "weak": 0,
+      "strong": 0.1
+     }
+    },
+    "source": "analytics /fundamentals"
+   },
+   {
+    "agentName": "news",
+    "status": "completed",
+    "findings": [
+     "other event (neutral): \"Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs\" (PSU Connect, 2026-12-07).",
+     "product launch event (positive): \"LTM Inaugurates Gemini Customer Experience Center in Bengaluru\" (Howl.Link, 2026-12-04)."
+    ],
+    "metrics": {
+     "articlesRetrieved": 10,
+     "eventsValidated": 2,
+     "eventsUnsupported": 0,
+     "positiveEvents": 1,
+     "negativeEvents": 0,
+     "neutralEvents": 1
+    },
+    "warnings": [
+     "Headline + snippet only; full article text is not retrieved."
+    ],
+    "claims": [
+     {
+      "id": "news.c1",
+      "text": "other event (neutral): \"Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs\" (PSU Connect, 2026-12-07).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "LT.NS:c4a5d0c4f2d5085f0f73"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "news.c2",
+      "text": "product launch event (positive): \"LTM Inaugurates Gemini Customer Experience Center in Bengaluru\" (Howl.Link, 2026-12-04).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "LT.NS:3e7c755e0581896de748"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "LT.NS",
+    "articles": [
+     {
+      "excerpt": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs. Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs    PSU Connect",
+      "id": "LT.NS:c4a5d0c4f2d5085f0f73",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T10:40:00+00:00",
+      "published_ts": 1796640000,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "PSU Connect",
+      "text": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs. Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs    PSU Connect",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT3JTYTBxSHJ5Rnp5bDlWUVEycE5ibzRtbzB1ZEZzVkdoN0lFMFpocW5HMldSNV84eWxPaXJwQUxXNXAwQkd3d1JHQ01TQTh1Z3NyYlF0NUhZUTJ5UkRYUmxZU20tSmtGNDhCWmF2UGtheDFIc0NITGNHV1hRM0hYT2xMbHJnSndLMGR3ZEFyeTBiZW0wdnhEMjBSQWpjVkZjWEJMYWJzX0RXQ3dhaHdR?oc=5"
+     },
+     {
+      "excerpt": "E2E Networks seeks member approval for Krishnan Mahesh director appointment. E2E Networks seeks member approval for Krishnan Mahesh director appointment    scanx.trade",
+      "id": "LT.NS:a4ecb9afcf3798d20b96",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T10:13:31+00:00",
+      "published_ts": 1796638411,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "scanx.trade",
+      "text": "E2E Networks seeks member approval for Krishnan Mahesh director appointment. E2E Networks seeks member approval for Krishnan Mahesh director appointment    scanx.trade",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "E2E Networks seeks member approval for Krishnan Mahesh director appointment",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNcWNGMXM0ZmJBUWhtVEtscmE1UGx1M0pQTkpuemNUNnlIcVJMRzdvZnlocnYxWmo2WXQ5eGJFZFU4WFQwS3daekpDRWc2SFFDWUtsa1VsbUl6NEJPTkpKS01LZDBYOHhqQUpvLXVFTW5RbXNQdFJGMy1Kam03eXlJNjhwMGdEV2JDRmF3VmFuaUlTaXR6ZFg1akxVVzJ3VlFobWRTWWFhaFZyWUZLckU2MjJMVmFHeVk?oc=5"
+     },
+     {
+      "excerpt": "Larsen & Toubro Ltd. is Rated Hold. Larsen & Toubro Ltd. is Rated Hold    MarketsMojo",
+      "id": "LT.NS:a6693b963025ab64a4f7",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T05:41:37+00:00",
+      "published_ts": 1796449297,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "MarketsMojo",
+      "text": "Larsen & Toubro Ltd. is Rated Hold. Larsen & Toubro Ltd. is Rated Hold    MarketsMojo",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Larsen & Toubro Ltd. is Rated Hold",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWko2STlacGNZZm5McWV6cUtOR1hWR2dfV0Vic2lIeEtJSzNjc28wa0U2VlZZWC1MejRTSWhySGZSOTlfTEtQY2xJY3pJZzBmbGx2Qm9tVVlJdHU4Z202a0M0UXItMnlQX1VPcVNrSHpIMWJJdzVwbVFvX1lKN3UtZ0ZVdzRuT29kWU1Hcy1IT1g0amgwWHpSTVp3QlZUUQ?oc=5"
+     },
+     {
+      "excerpt": "Larsen & Toubro Ltd (LTO.DU) Seasonal returns chart. Larsen & Toubro Ltd (LTO.DU) Seasonal returns chart    Yahoo Finance UK",
+      "id": "LT.NS:0fcb9475a0661748a78f",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T12:29:03+00:00",
+      "published_ts": 1796387343,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "Yahoo Finance UK",
+      "text": "Larsen & Toubro Ltd (LTO.DU) Seasonal returns chart. Larsen & Toubro Ltd (LTO.DU) Seasonal returns chart    Yahoo Finance UK",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Larsen & Toubro Ltd (LTO.DU) Seasonal returns chart",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TcEYwbThlMDFMUzMwZEx0Y3ItZW4xVFMtT1NxU00wU3pqcTVCcTN2UGg4UEg2NGk1M0hnTEsxNy1GN19MenRWUTBVaW82UnY5M3pibHVldFJ4QjNfenlCUTNEYms?oc=5"
+     },
+     {
+      "excerpt": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls. LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls    Howl.Link",
+      "id": "LT.NS:3e7c755e0581896de748",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:47:02+00:00",
+      "published_ts": 1796374022,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "Howl.Link",
+      "text": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls. LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls    Howl.Link",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAyaWtaWkxTTWJ2eVAza3hqdHk5UFNDTlJtR0l2ODljV2VTNUxSZGo1a20yU0Ffay1TOUNz?oc=5"
+     },
+     {
+      "excerpt": "India raises policy rate by a surprise 50 bps as inflation risks grow. BENGALURU, Dec 4 (Reuters) - The Indian central bank raised its benchmark repo rate by an unexpectedly large 50 basis points to 6%, as policymakers stepped up efforts to contain inflation after it",
+      "id": "LT.NS:f9a2a230a70f4f46dc8f",
+      "provider": "yfinance",
+      "published_at": "2026-12-04T05:41:38+00:00",
+      "published_ts": 1796362898,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "Reuters",
+      "text": "India raises policy rate by a surprise 50 bps as inflation risks grow. BENGALURU, Dec 4 (Reuters) - The Indian central bank raised its benchmark repo rate by an unexpectedly large 50 basis points to 6%, as policymakers stepped up efforts to contain inflation after it",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "India raises policy rate by a surprise 50 bps as inflation risks grow",
+      "url": "https://finance.yahoo.com/economy/policy/articles/india-raises-policy-rate-surprise-044638277.html"
+     },
+     {
+      "excerpt": "Green Energy Stocks Witness Mixed Trading As Renewable And Battery Shares Face Selling Pressure (03 December 2026). Green Energy Stocks Witness Mixed Trading As Renewable And Battery Shares Face Selling Pressure (03 December 2026)    SolarQuarter",
+      "id": "LT.NS:31545a44c5b919144e7a",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-03T11:15:39+00:00",
+      "published_ts": 1796296539,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "SolarQuarter",
+      "text": "Green Energy Stocks Witness Mixed Trading As Renewable And Battery Shares Face Selling Pressure (03 December 2026). Green Energy Stocks Witness Mixed Trading As Renewable And Battery Shares Face Selling Pressure (03 December 2026)    SolarQuarter",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Green Energy Stocks Witness Mixed Trading As Renewable And Battery Shares Face Selling Pressure (03 December 2026)",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbENZeTZtbWtJQjNhWjdYSlJMZ294MnRhelM1OU9TLUszREZ6NTcwQmxoMF9rTE94Y2QtQUNHUkxyRGNUSUFiMXM4Q0IzVVdLcWt0MWhISUpjU0tYSmxidWFJSFYyZXE1Yk5zcFJvMDVEa3k2bU9Tc3V5NzY0V2ItZ3BiUEZON20wLWc2OFZaMERtVTFiWUFXVGlNY2ZuNTFqcVlHTXNhUFhXazNhaFRLRWtCSWt4WFN2ZDRaTEZNaHFHc2RKOHRicWwyeWhUQzZHV3c1VnkzRnhMb2YzbFJTMVV1MA?oc=5"
+     },
+     {
+      "excerpt": "Larsen & Toubro rises Thursday, outperforms competitors. Larsen & Toubro rises Thursday, outperforms competitors    MarketWatch",
+      "id": "LT.NS:8248bbb5a1f2859dd0b4",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-03T10:31:00+00:00",
+      "published_ts": 1796293860,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "MarketWatch",
+      "text": "Larsen & Toubro rises Thursday, outperforms competitors. Larsen & Toubro rises Thursday, outperforms competitors    MarketWatch",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Larsen & Toubro rises Thursday, outperforms competitors",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNcDl4bjJtZVVnRDBoQjhFZ0VjejhQYUhoenVHVi1EQy1YRDJQZ1FyTmpOMEFWaWZhZ0djdnRzNE5hSHA1ajh1bm5Ia0VWdjlBUUU0NFpBYmpCWUJad2FNcVh0Uk9obTREdDJtRDR1ak1MbVRUSjY5RHZKRFlIb3dKRFNRbU8tWnFrX245OV9Gb1ZjRFU1U3BPT29qU0c3M09QZ1E4UW5UbVJJdm4t?oc=5"
+     },
+     {
+      "excerpt": "Top 3 Nifty Housing Stocks to Watch in 2027: L&T, Asian Paints and SBI. Top 3 Nifty Housing Stocks to Watch in 2027: L&T, Asian Paints and SBI    Univest",
+      "id": "LT.NS:918def324b9d9ea229f7",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-03T06:32:00+00:00",
+      "published_ts": 1796279520,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "Univest",
+      "text": "Top 3 Nifty Housing Stocks to Watch in 2027: L&T, Asian Paints and SBI. Top 3 Nifty Housing Stocks to Watch in 2027: L&T, Asian Paints and SBI    Univest",
+      "ticker": "LT.NS",
+      "time_precision": "exact",
+      "title": "Top 3 Nifty Housing Stocks to Watch in 2027: L&T, Asian Paints and SBI",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9HREhVS09PelNWaWctUTh2N2UyQVBpdUItZ1VaSXlxNUhvLVNtVUlVbnAxTXBDVUJJRXpKek9yNzhnVG9hT1RhVVFXMVZ4MEVBOVZJajBJLS1qNUYyWjRkOG5mbkZyWkl1WW13?oc=5"
+     },
+     {
+      "excerpt": "Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions. Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions    Simply Wall St",
+      "id": "LT.NS:943f9e8fc8db39976876",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-02T08:00:00+00:00",
+      "published_ts": 1796255999,
+      "retrieved_at": "2026-12-07T12:45:59.434865+00:00",
+      "source": "Simply Wall St",
+      "text": "Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions. Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions    Simply Wall St",
+      "ticker": "LT.NS",
+      "time_precision": "day",
+      "title": "Larsen & Toubro (NSEI:LT) Stock Forecast & Analyst Predictions",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbmZGX3Fjei1iMFA4RGU4cDl2LU9UTUQyWW9DdUp5T1VjMDhVaVM5NFNZTThGaEVwelRJaFdqRDdxZURYdkZldDBJQXV0al9WOGhoTVZ2SXNlU0ExVjI0Zy01ZG5WczhUdjdmT0U0akJBTHo2aVdITVp4VkpCVGJPLTgyVjFDeTQ?oc=5"
+     }
+    ],
+    "events": [
+     {
+      "article_id": "LT.NS:c4a5d0c4f2d5085f0f73",
+      "event_type": "other",
+      "sentiment": "neutral",
+      "excerpt": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT3JTYTBxSHJ5Rnp5bDlWUVEycE5ibzRtbzB1ZEZzVkdoN0lFMFpocW5HMldSNV84eWxPaXJwQUxXNXAwQkd3d1JHQ01TQTh1Z3NyYlF0NUhZUTJ5UkRYUmxZU20tSmtGNDhCWmF2UGtheDFIc0NITGNHV1hRM0hYT2xMbHJnSndLMGR3ZEFyeTBiZW0wdnhEMjBSQWpjVkZjWEJMYWJzX0RXQ3dhaHdR?oc=5",
+      "source": "PSU Connect",
+      "publishedAt": "2026-12-07T10:40:00+00:00",
+      "title": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs"
+     },
+     {
+      "article_id": "LT.NS:3e7c755e0581896de748",
+      "event_type": "product_launch",
+      "sentiment": "positive",
+      "excerpt": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAyaWtaWkxTTWJ2eVAza3hqdHk5UFNDTlJtR0l2ODljV2VTNUxSZGo1a20yU0Ffay1TOUNz?oc=5",
+      "source": "Howl.Link",
+      "publishedAt": "2026-12-04T08:47:02+00:00",
+      "title": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls"
+     }
+    ],
+    "llmMeta": [
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1339,
+      "tokens": {
+       "input": 1006,
+       "output": 178
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 1,
+      "inputHash": "e6f653de3c4b5dfe"
+     },
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1097,
+      "tokens": {
+       "input": 411,
+       "output": 9
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 1,
+      "inputHash": "f5dec695dccf3199"
+     }
+    ],
+    "source": "analytics /news + event extraction"
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "bullish_trend_vs_large_downside_premium_risk",
+    "severity": "medium",
+    "agents": [
+     "technical",
+     "riskScenario"
+    ],
+    "description": "Technical outlook is Bullish but a long call loses 96.3772% of its modelled premium in the -10% scenario.",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel"
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDownPct"
+     }
+    ],
+    "claimIds": [
+     "riskScenario.c1",
+     "riskScenario.c3",
+     "riskScenario.c5"
+    ]
+   }
+  ],
+  "synthesis": {
+   "mode": "fallback",
+   "fallbackReason": "LLM output failed validation after 2 attempt(s).",
+   "promptVersion": "synthesis-v1.0",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 2,
+   "attemptsLog": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "fidelityOk": true,
+     "claimIdsOk": false
+    },
+    {
+     "attempt": 2,
+     "ok": false,
+     "fidelityOk": true,
+     "claimIdsOk": false
+    }
+   ],
+   "overall": {
+    "text": "Indicator outlook is Bullish with alignment score 67/100 (a heuristic, not a probability); 6 of 6 agents produced usable output and 1 conflict(s) were detected.",
+    "claimIds": [
+     "technical.c8"
+    ]
+   },
+   "supporting": [
+    {
+     "text": "Price (4150) is above the 50-period simple moving average (3914.59).",
+     "claimIds": [
+      "technical.c1"
+     ]
+    },
+    {
+     "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+     "claimIds": [
+      "technical.c8"
+     ]
+    },
+    {
+     "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+     "claimIds": [
+      "marketRisk.c5"
+     ]
+    },
+    {
+     "text": "Revenue growth is 11.8% and earnings growth is 7.0% year over year (latest vs prior annual statements).",
+     "claimIds": [
+      "fundamental.c4"
+     ]
+    },
+    {
+     "text": "product launch event (positive): \"LTM Inaugurates Gemini Customer Experience Center in Bengaluru\" (Howl.Link, 2026-12-04).",
+     "claimIds": [
+      "news.c2"
+     ]
+    }
+   ],
+   "opposing": [
+    {
+     "text": "MACD histogram is -16.1355 (MACD below its signal line), suggesting negative momentum.",
+     "claimIds": [
+      "technical.c3"
+     ]
+    },
+    {
+     "text": "Momentum: -1.19% over 5 sessions and -1.40% over 10 sessions.",
+     "claimIds": [
+      "technical.c7"
+     ]
+    },
+    {
+     "text": "Theta is -1.971324 per calendar day for the call and -1.236221 for the put.",
+     "claimIds": [
+      "options.c5"
+     ]
+    },
+    {
+     "text": "In the -10% scenario a long call changes by -103.1312 (-96.3772% of its 107.007802 modelled premium) and a long put by 311.8688 (367.3553%).",
+     "claimIds": [
+      "riskScenario.c1"
+     ]
+    },
+    {
+     "text": "Maximum premium loss across scenarios is -103.1312 for the call and -80.7241 for the put; a long option cannot lose more than its premium.",
+     "claimIds": [
+      "riskScenario.c3"
+     ]
+    },
+    {
+     "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5483, put delta-equivalent -0.4517, theta -1.9713/day (call) and -1.2362/day (put).",
+     "claimIds": [
+      "riskScenario.c5"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "text": "Technical outlook is Bullish but a long call loses 96.3772% of its modelled premium in the -10% scenario.",
+     "claimIds": [
+      "bullish_trend_vs_large_downside_premium_risk"
+     ],
+     "conflictId": "bullish_trend_vs_large_downside_premium_risk"
+    }
+   ],
+   "limitations": [
+    {
+     "text": "Latest available closing price; not necessarily a live quote.",
+     "claimIds": [
+      "w.options.1"
+     ]
+    },
+    {
+     "text": "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "claimIds": [
+      "w.riskScenario.1"
+     ]
+    },
+    {
+     "text": "Entry premium is the modelled base-case price, not a traded market premium.",
+     "claimIds": [
+      "w.riskScenario.2"
+     ]
+    },
+    {
+     "text": "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting.",
+     "claimIds": [
+      "w.fundamental.1"
+     ]
+    },
+    {
+     "text": "Headline + snippet only; full article text is not retrieved.",
+     "claimIds": [
+      "w.news.1"
+     ]
+    }
+   ],
+   "checks": {
+    "fidelity": {
+     "ok": true,
+     "unsupported": []
+    },
+    "claimIds": {
+     "ok": true,
+     "invalid": [],
+     "uncited": []
+    },
+    "ok": true
+   },
+   "llmMeta": [
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 2792,
+     "tokens": {
+      "input": 3370,
+      "output": 802
+     },
+     "estimatedCost": null,
+     "cached": true,
+     "attempts": 1,
+     "inputHash": "ca99464856ce63d7"
+    },
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 2738,
+     "tokens": {
+      "input": 3432,
+      "output": 729
+     },
+     "estimatedCost": null,
+     "cached": true,
+     "attempts": 3,
+     "inputHash": "92eaf9b0124ceba7"
+    }
+   ]
+  },
+  "uncertainty": {
+   "conflictCount": 1,
+   "dataCompleteness": 1,
+   "dataRecencyDays": 0,
+   "indicatorAgreement": 0.6667,
+   "missingIndicators": [],
+   "notes": "Components are separate by design; no blended confidence number is produced.",
+   "warnings": [],
+   "agentCoverage": {
+    "completed": 6,
+    "total": 6,
+    "notCompleted": []
+   },
+   "newsRecencyDays": 0
+  },
+  "evidence": [
+   {
+    "claimId": "technical.c1",
+    "agent": "technical",
+    "text": "Price (4150) is above the 50-period simple moving average (3914.59).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.currentPrice",
+      "value": 4150
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.sma50",
+      "value": 3914.59
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c2",
+    "agent": "technical",
+    "text": "RSI is 57.9, between 30 and 70.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.rsi",
+      "value": 57.9
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c3",
+    "agent": "technical",
+    "text": "MACD histogram is -16.1355 (MACD below its signal line), suggesting negative momentum.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macd",
+      "value": 56.5783
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdSignal",
+      "value": 72.7138
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdHistogram",
+      "value": -16.1355
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c4",
+    "agent": "technical",
+    "text": "Price is inside the Bollinger Bands (%B 0.4922).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.bollingerPercentB",
+      "value": 0.4922
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c5",
+    "agent": "technical",
+    "text": "Latest volume is below average (0.56x the 20-session average).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.volumeRatio",
+      "value": 0.56
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c6",
+    "agent": "technical",
+    "text": "20-session support is 3996.1 (3.71% below price) and resistance is 4259 (2.63% above).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.support",
+      "value": 3996.1
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.resistance",
+      "value": 4259
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c7",
+    "agent": "technical",
+    "text": "Momentum: -1.19% over 5 sessions and -1.40% over 10 sessions.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc5",
+      "value": -0.011905
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc10",
+      "value": -0.014041
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c8",
+    "agent": "technical",
+    "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel",
+      "value": "Bullish"
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookScore",
+      "value": 67
+     }
+    ]
+   },
+   {
+    "claimId": "options.c1",
+    "agent": "options",
+    "text": "The call and put are at the money.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.spot",
+      "value": 4150
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.strike",
+      "value": 4150
+     }
+    ]
+   },
+   {
+    "claimId": "options.c2",
+    "agent": "options",
+    "text": "Modelled call price is 107.007802 and put price is 84.895689 (Black-Scholes, European; theoretical, not a market quote).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callPrice",
+      "value": 107.007802
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putPrice",
+      "value": 84.895689
+     }
+    ]
+   },
+   {
+    "claimId": "options.c3",
+    "agent": "options",
+    "text": "Call delta is 0.548254 and put delta is -0.451746: sensitivity of option price to a small move in the underlying.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callDelta",
+      "value": 0.548254
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putDelta",
+      "value": -0.451746
+     }
+    ]
+   },
+   {
+    "claimId": "options.c4",
+    "agent": "options",
+    "text": "Gamma is 0.00164892 per unit of spot and vega is 4.711725 per volatility point.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.gamma",
+      "value": 0.00164892
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.vegaPerVolPoint",
+      "value": 4.711725
+     }
+    ]
+   },
+   {
+    "claimId": "options.c5",
+    "agent": "options",
+    "text": "Theta is -1.971324 per calendar day for the call and -1.236221 for the put.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callThetaPerDay",
+      "value": -1.971324
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putThetaPerDay",
+      "value": -1.236221
+     }
+    ]
+   },
+   {
+    "claimId": "options.c6",
+    "agent": "options",
+    "text": "Across the 5 price scenarios the call price moves from 3.876635 to 441.283654 and the put price from 396.764521 to 4.171541.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.scenarioCount",
+      "value": 5
+     },
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 3735,
+       "callPnl": -103.1312,
+       "putPnl": 311.8688,
+       "callPnlPct": -96.3772,
+       "putPnlPct": 367.3553
+      }
+     },
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 4565,
+       "callPnl": 334.2759,
+       "putPnl": -80.7241,
+       "callPnlPct": 312.3846,
+       "putPnlPct": -95.0863
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "options.c7",
+    "agent": "options",
+    "text": "Volatility used: 0.20186215 (annualized historical volatility); this is historical, not implied, volatility.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.volatility",
+      "value": 0.20186215
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c1",
+    "agent": "riskScenario",
+    "text": "In the -10% scenario a long call changes by -103.1312 (-96.3772% of its 107.007802 modelled premium) and a long put by 311.8688 (367.3553%).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 3735,
+       "callPnl": -103.1312,
+       "putPnl": 311.8688,
+       "callPnlPct": -96.3772,
+       "putPnlPct": 367.3553
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDown",
+      "value": -103.1312
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlDown",
+      "value": 311.8688
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c2",
+    "agent": "riskScenario",
+    "text": "In the +10% scenario a long call changes by 334.2759 (312.3846%) and a long put by -80.7241 (-95.0863%).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 4565,
+       "callPnl": 334.2759,
+       "putPnl": -80.7241,
+       "callPnlPct": 312.3846,
+       "putPnlPct": -95.0863
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlUp",
+      "value": 334.2759
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlUp",
+      "value": -80.7241
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c3",
+    "agent": "riskScenario",
+    "text": "Maximum premium loss across scenarios is -103.1312 for the call and -80.7241 for the put; a long option cannot lose more than its premium.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstCallPnl",
+      "value": -103.1312
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstPutPnl",
+      "value": -80.7241
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c4",
+    "agent": "riskScenario",
+    "text": "Breakeven at expiry: 4257.0078 for the call (2.5785% from spot) and 4065.1043 for the put (-2.0457% from spot).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callBreakeven",
+      "value": 4257.0078
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putBreakeven",
+      "value": 4065.1043
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c5",
+    "agent": "riskScenario",
+    "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5483, put delta-equivalent -0.4517, theta -1.9713/day (call) and -1.2362/day (put).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentCall",
+      "value": 0.5483
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentPut",
+      "value": -0.4517
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callThetaPerDay",
+      "value": -1.9713
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c1",
+    "agent": "marketRisk",
+    "text": "Beta versus ^NSEI over 60 sessions is 0.95356 with correlation 0.711134.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.beta",
+      "value": 0.95356
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.correlation",
+      "value": 0.711134
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c2",
+    "agent": "marketRisk",
+    "text": "Over 20 sessions the stock returned 2.47% versus 5.64% for the benchmark (relative -3.17%).",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockReturn20d",
+      "value": 0.024691
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkReturn20d",
+      "value": 0.05643
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.relative20d",
+      "value": -0.031739
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c3",
+    "agent": "marketRisk",
+    "text": "Stock volatility is 21.39% annualised versus 15.95% for the benchmark (ratio 1.340901).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockVolatility",
+      "value": 0.213851
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkVolatility",
+      "value": 0.159483
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.volatilityRatio",
+      "value": 1.340901
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c4",
+    "agent": "marketRisk",
+    "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.direction20d",
+      "value": "agree"
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c5",
+    "agent": "marketRisk",
+    "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkOutlookLabel",
+      "value": "Bullish"
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c1",
+    "agent": "fundamental",
+    "text": "Trailing P/E is 31.967337 and P/B is 5.051624: valuation looks high on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pe",
+      "value": 31.967337
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pb",
+      "value": 5.051624
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c2",
+    "agent": "fundamental",
+    "text": "ROE is 14.7% and net margin is 5.7%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.roe",
+      "value": 0.147168
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.netMargin",
+      "value": 0.056589
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c3",
+    "agent": "fundamental",
+    "text": "Debt-to-equity is 1.148296: leverage is moderate (<0.5 low, >1.5 high).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.debtToEquity",
+      "value": 1.148296
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c4",
+    "agent": "fundamental",
+    "text": "Revenue growth is 11.8% and earnings growth is 7.0% year over year (latest vs prior annual statements).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.revenueGrowth",
+      "value": 0.118078
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c5",
+    "agent": "fundamental",
+    "text": "Free cash flow trend over the last annual periods is mixed.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.fcfTrend",
+      "value": "mixed"
+     }
+    ]
+   },
+   {
+    "claimId": "news.c1",
+    "agent": "news",
+    "text": "other event (neutral): \"Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs\" (PSU Connect, 2026-12-07).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "LT.NS:c4a5d0c4f2d5085f0f73",
+      "value": {
+       "title": "Larsen & Toubro Pays ₹107.85 Crore Interest on ₹1,500 Crore NCDs",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT3JTYTBxSHJ5Rnp5bDlWUVEycE5ibzRtbzB1ZEZzVkdoN0lFMFpocW5HMldSNV84eWxPaXJwQUxXNXAwQkd3d1JHQ01TQTh1Z3NyYlF0NUhZUTJ5UkRYUmxZU20tSmtGNDhCWmF2UGtheDFIc0NITGNHV1hRM0hYT2xMbHJnSndLMGR3ZEFyeTBiZW0wdnhEMjBSQWpjVkZjWEJMYWJzX0RXQ3dhaHdR?oc=5",
+       "source": "PSU Connect",
+       "publishedAt": "2026-12-07T10:40:00+00:00"
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "news.c2",
+    "agent": "news",
+    "text": "product launch event (positive): \"LTM Inaugurates Gemini Customer Experience Center in Bengaluru\" (Howl.Link, 2026-12-04).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "LT.NS:3e7c755e0581896de748",
+      "value": {
+       "title": "LTM Inaugurates Gemini Customer Experience Center in Bengaluru | EquityBulls",
+       "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFAyaWtaWkxTTWJ2eVAza3hqdHk5UFNDTlJtR0l2ODljV2VTNUxSZGo1a20yU0Ffay1TOUNz?oc=5",
+       "source": "Howl.Link",
+       "publishedAt": "2026-12-04T08:47:02+00:00"
+      }
+     }
+    ]
+   }
+  ],
+  "meta": {
+   "modelVersion": "gemini-3.5-flash-lite",
+   "promptVersion": {
+    "synthesis": "synthesis-v1.0",
+    "events": "events-v1.0"
+   },
+   "latencyMs": 515,
+   "mode": "fallback",
+   "generatedAt": "2026-12-07T12:49:46.290Z",
+   "stale": false
+  }
+ },
+ "runs": [
+  {
+   "system_id": "S0",
+   "prompt_version": null,
+   "model_version": "rule-based",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.187074,
+    "alignment_score": 67
+   },
+   "probabilities": null,
+   "risk_flags": [],
+   "evidence_references": [],
+   "latency_ms": 0,
+   "estimated_cost": 0,
+   "tokens": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S1",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.213851,
+    "reasoning": "The technical outlook labels the asset as Bullish with an indicator score of 67, though signals show some mixed momentum with a bearish MACD and negative 10-session rate of change of -0.014041. Stock volatility stands at 0.213851 alongside a 20-session historical volatility hv20 of 0.187074, which remains below the hv20_threshold of 0.248014. Given these competing metrics, the probabilities remain relatively spread across possible outcomes."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.4,
+     "Bearish": 0.3,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.25
+   },
+   "risk_flags": [],
+   "evidence_references": [],
+   "tokens": {
+    "input": 2863,
+    "output": 226
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1449,
+   "input_data_hash": "de8534472727059f3cdb246cb71253a7",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S2",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.213851,
+    "reasoning": "Technical indicators show a bullish outlook with price above the sma50 of 3914.59 and an rsi of 57.9, but short-term momentum signals are mixed with roc5 at -0.011905 and macd momentum as bearish. Historical volatility hv20 stands at 0.187074, remaining below the threshold of 0.248014."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.38,
+     "Bearish": 0.22,
+     "Neutral": 0.4
+    },
+    "high_risk": 0.3
+   },
+   "risk_flags": [],
+   "evidence_references": [],
+   "tokens": {
+    "input": 3663,
+    "output": 202
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 2200,
+   "input_data_hash": "49adcc9117f7b71e737fd42fcacbe6ab",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S3",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.20186215,
+    "reasoning": "The technical indicator outlook is Bullish with an alignment score of 67 out of 100, and price (4150) is above the 50-period simple moving average (3914.59). However, MACD histogram is negative at -16.1355 and momentum is -1.19% over 5 sessions, showing mixed signals. Volatility reference hv20 is 0.187074, which is below the threshold of 0.248014."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.4,
+     "Bearish": 0.3,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.25
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "technical.c8",
+    "options.c7"
+   ],
+   "tokens": {
+    "input": 3492,
+    "output": 271
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1428,
+   "input_data_hash": "cd62df96b6318627e4d268a59befe507",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S3-nf",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.20186215,
+    "reasoning": "The technical outlook is Bullish with an alignment score of 67 out of 100, and price (4150) remains above the 50-period simple moving average (3914.59). However, negative momentum is noted via the MACD histogram (-16.1355) and recent short-term returns (-1.19% over 5 sessions), while hv20 is 0.187074 against a threshold of 0.248014. These mixed indicators support a moderately confident bullish stance alongside considerable neutral probability."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.25,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.35
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "technical.c8",
+    "options.c7"
+   ],
+   "tokens": {
+    "input": 3079,
+    "output": 283
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1953,
+   "input_data_hash": "a82dcef72c8f18a5cd9e201730fffe2d",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-A",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.213851,
+    "reasoning": "The technical indicator outlook is Bullish with an alignment score of 67 out of 100, and price (4150) is above the 50-period simple moving average (3914.59). However, MACD histogram is negative at -16.1355 and momentum over 5 sessions is -1.19%, reflecting mixed signals and supporting a Neutral view with spread probabilities. Stock volatility is 21.39% annualised."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.25,
+     "Neutral": 0.4
+    },
+    "high_risk": 0.3
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "technical.c8",
+    "marketRisk.c3"
+   ],
+   "tokens": {
+    "input": 3302,
+    "output": 257
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1509,
+   "input_data_hash": "d40e2d822a032290b7525ad30f011204",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-B-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.187074,
+    "reasoning": "The technical indicator outlook is Bullish with a score of 67 out of 100, and price (4150) remains above the 50-period simple moving average (3914.59). However, MACD histogram is negative at -16.1355 and momentum is negative over 5 and 10 sessions, creating conflicting signals alongside mixed fundamentals and moderate leverage. Consequently, we assign a high probability to a Neutral outcome with volatility anchored by the 20-session annualised historical volatility of 0.187074."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.38,
+     "Bearish": 0.22,
+     "Neutral": 0.4
+    },
+    "high_risk": 0.3
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "technical.c8",
+    "fundamental.c3",
+    "fundamental.c4"
+   ],
+   "tokens": {
+    "input": 3099,
+    "output": 284
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 2175,
+   "input_data_hash": "7513bb41ad0955e9324bf1faf73f201d",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-C-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.213851,
+    "reasoning": "The technical outlook indicates a bullish alignment score of 67 while short-term momentum shows negative returns of -1.19% over 5 sessions. Stock volatility is 21.39% annualised and hv20 is 0.187074, remaining below the threshold of 0.248014. Given mixed signals across technicals and fundamentals, probabilities remain relatively spread out."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.38,
+     "Bearish": 0.28,
+     "Neutral": 0.34
+    },
+    "high_risk": 0.35
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c7",
+    "technical.c8",
+    "marketRisk.c3",
+    "fundamental.c1"
+   ],
+   "tokens": {
+    "input": 3395,
+    "output": 242
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 3023,
+   "input_data_hash": "12df88770e9b100d6df3f1503cd8f342",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  }
+ ]
+}

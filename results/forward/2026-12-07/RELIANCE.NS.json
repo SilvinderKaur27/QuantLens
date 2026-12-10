@@ -1,0 +1,2687 @@
+{
+ "case_id": "RELIANCE.NS|2026-12-07",
+ "ticker": "RELIANCE.NS",
+ "decision_date": "2026-12-07",
+ "decision_timestamp": "2026-12-07T12:37:43.087Z",
+ "input_data_hash": "c199ab4464f18aa3b468e2dd5a876c91",
+ "newsArticleIds": [
+  "RELIANCE.NS:2a9207cedc8c13fd42eb",
+  "RELIANCE.NS:68da55f2083cc54710b5",
+  "RELIANCE.NS:c1b6247b775bf23787b0",
+  "RELIANCE.NS:127dd699ab13e371fe51",
+  "RELIANCE.NS:5f8b2d532542b5924c01",
+  "RELIANCE.NS:fe25c4b9866f128bbf74",
+  "RELIANCE.NS:3ce4b5535dfa59bd2513",
+  "RELIANCE.NS:eafa6f773515f4ec7038",
+  "RELIANCE.NS:ffe1e07dc899f8c4020e",
+  "RELIANCE.NS:2db9c4cc004c54e0e6ce"
+ ],
+ "outcomes": null,
+ "report": {
+  "reportId": "RELIANCE.NS-20261207123754-c78be0",
+  "inputs": {
+   "ticker": "RELIANCE.NS",
+   "strike": 1339,
+   "days": 30,
+   "rate": 0.065,
+   "marketTicker": "^NSEI",
+   "asOf": null,
+   "dividendYield": 0,
+   "quantity": 1
+  },
+  "assumptions": {
+   "model": "Black-Scholes",
+   "exerciseStyle": "European",
+   "timeConvention": "T = days/365 (calendar); volatility annualised with sqrt(252). Mixed convention, kept deliberately.",
+   "thetaConvention": "per calendar day (annual / 365)",
+   "volatility": 0.25023823,
+   "volatilitySource": "annualized historical volatility",
+   "riskFreeRate": 0.065,
+   "dividendYield": 0,
+   "scenarioShocks": "instantaneous price shocks of -10/-5/0/+5/+10%; time and volatility held fixed",
+   "entryPremium": "modelled base-case premium, not a market quote",
+   "outlookRule": "docs/CONFIDENCE_RULE.md (indicator alignment; not a probability)",
+   "conflictThresholds": {
+    "highVolatility": 0.35,
+    "highVolRatio": 1.5,
+    "largeCallDownsidePct": 50
+   },
+   "fundamentalRules": {
+    "pe": {
+     "low": 15,
+     "high": 30
+    },
+    "pb": {
+     "low": 1.5,
+     "high": 4
+    },
+    "roe": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "roce": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "debtToEquity": {
+     "low": 0.5,
+     "high": 1.5
+    },
+    "netMargin": {
+     "weak": 0.05,
+     "strong": 0.15
+    },
+    "growth": {
+     "weak": 0,
+     "strong": 0.1
+    }
+   }
+  },
+  "quant": {
+   "indicators": {
+    "asOf": null,
+    "barsUsed": 494,
+    "bollinger": {
+     "bandwidth": 0.0624,
+     "lower": 1313.17,
+     "middle": 1355.43,
+     "numStd": 2,
+     "percentB": 0.3056,
+     "period": 20,
+     "position": "inside bands",
+     "upper": 1397.7
+    },
+    "hv20": 0.163924,
+    "lastBarDate": "2026-12-07",
+    "macd": 22.3289,
+    "macdHistogram": -8.539,
+    "macdMomentum": "Bearish",
+    "macdSignal": 30.8679,
+    "momentum": {
+     "roc10": -0.027949,
+     "roc5": -0.032095
+    },
+    "price": 1339,
+    "priceVsSma50": "above",
+    "rsi": 53.34,
+    "rsiSignal": "Neutral",
+    "sma50": 1266.58,
+    "stale": false,
+    "supportResistance": {
+     "distanceToResistancePct": 4.68,
+     "distanceToSupportPct": 3.29,
+     "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+     "pivot": {
+      "P": 1335.7,
+      "R1": 1352.1,
+      "S1": 1322.6
+     },
+     "resistance": 1401.7,
+     "support": 1295
+    },
+    "ticker": "RELIANCE.NS",
+    "volume": {
+     "avg20": 16774723,
+     "latest": 19455736,
+     "ratio": 1.16,
+     "trend": "in line with average"
+    }
+   },
+   "options": {
+    "call": {
+     "delta": 0.54393,
+     "gamma": 0.00412779,
+     "price": 41.885725,
+     "rho": 56.419424,
+     "rho_per_rate_point": 0.564194,
+     "theta_per_day": -0.757081,
+     "vega": 152.216287,
+     "vega_per_vol_point": 1.522163
+    },
+    "put": {
+     "delta": -0.45607,
+     "gamma": 0.00412779,
+     "price": 34.751238,
+     "rho": -53.048974,
+     "rho_per_rate_point": -0.53049,
+     "theta_per_day": -0.519899,
+     "vega": 152.216287,
+     "vega_per_vol_point": 1.522163
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 1339,
+     "strike": 1339
+    },
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.087187,
+       "gamma": 0.00183441,
+       "price": 3.37433,
+       "rho": 8.358469,
+       "rho_per_rate_point": 0.083585,
+       "theta_per_day": -0.246632,
+       "vega": 54.793045,
+       "vega_per_vol_point": 0.54793
+      },
+      "put": {
+       "delta": -0.912813,
+       "gamma": 0.00183441,
+       "price": 130.139843,
+       "rho": -101.109929,
+       "rho_per_rate_point": -1.011099,
+       "theta_per_day": -0.00945,
+       "vega": 54.793045,
+       "vega_per_vol_point": 0.54793
+      },
+      "scenario_spot": 1205.1,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.272709,
+       "gamma": 0.00364126,
+       "price": 14.73321,
+       "rho": 27.301389,
+       "rho_per_rate_point": 0.273014,
+       "theta_per_day": -0.564564,
+       "vega": 121.183081,
+       "vega_per_vol_point": 1.211831
+      },
+      "put": {
+       "delta": -0.727291,
+       "gamma": 0.00364126,
+       "price": 74.548723,
+       "rho": -82.167009,
+       "rho_per_rate_point": -0.82167,
+       "theta_per_day": -0.327382,
+       "vega": 121.183081,
+       "vega_per_vol_point": 1.211831
+      },
+      "scenario_spot": 1272.05,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.54393,
+       "gamma": 0.00412779,
+       "price": 41.885725,
+       "rho": 56.419424,
+       "rho_per_rate_point": 0.564194,
+       "theta_per_day": -0.757081,
+       "vega": 152.216287,
+       "vega_per_vol_point": 1.522163
+      },
+      "put": {
+       "delta": -0.45607,
+       "gamma": 0.00412779,
+       "price": 34.751238,
+       "rho": -53.048974,
+       "rho_per_rate_point": -0.53049,
+       "theta_per_day": -0.519899,
+       "vega": 152.216287,
+       "vega_per_vol_point": 1.522163
+      },
+      "scenario_spot": 1339,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.785361,
+       "gamma": 0.00289404,
+       "price": 86.855461,
+       "rho": 83.615523,
+       "rho_per_rate_point": 0.836155,
+       "theta_per_day": -0.671881,
+       "vega": 117.659306,
+       "vega_per_vol_point": 1.176593
+      },
+      "put": {
+       "delta": -0.214639,
+       "gamma": 0.00289404,
+       "price": 12.770975,
+       "rho": -25.852876,
+       "rho_per_rate_point": -0.258529,
+       "theta_per_day": -0.4347,
+       "vega": 117.659306,
+       "vega_per_vol_point": 1.176593
+      },
+      "scenario_spot": 1405.95,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.924906,
+       "gamma": 0.00134091,
+       "price": 144.69301,
+       "rho": 100.076827,
+       "rho_per_rate_point": 1.000768,
+       "theta_per_day": -0.466367,
+       "vega": 59.831204,
+       "vega_per_vol_point": 0.598312
+      },
+      "put": {
+       "delta": -0.075094,
+       "gamma": 0.00134091,
+       "price": 3.658523,
+       "rho": -9.391571,
+       "rho_per_rate_point": -0.093916,
+       "theta_per_day": -0.229186,
+       "vega": 59.831204,
+       "vega_per_vol_point": 0.598312
+      },
+      "scenario_spot": 1472.9,
+      "stock_change_percent": 10
+     }
+    ]
+   },
+   "riskScenario": [
+    {
+     "changePct": -10,
+     "spot": 1205.1,
+     "callPnl": -38.5114,
+     "putPnl": 95.3886,
+     "callPnlPct": -91.944,
+     "putPnlPct": 274.4898
+    },
+    {
+     "changePct": -5,
+     "spot": 1272.05,
+     "callPnl": -27.1525,
+     "putPnl": 39.7975,
+     "callPnlPct": -64.8252,
+     "putPnlPct": 114.5211
+    },
+    {
+     "changePct": 0,
+     "spot": 1339,
+     "callPnl": 0,
+     "putPnl": 0,
+     "callPnlPct": 0,
+     "putPnlPct": 0
+    },
+    {
+     "changePct": 5,
+     "spot": 1405.95,
+     "callPnl": 44.9697,
+     "putPnl": -21.9803,
+     "callPnlPct": 107.3629,
+     "putPnlPct": -63.2503
+    },
+    {
+     "changePct": 10,
+     "spot": 1472.9,
+     "callPnl": 102.8073,
+     "putPnl": -31.0927,
+     "callPnlPct": 245.4471,
+     "putPnlPct": -89.4723
+    }
+   ],
+   "marketRisk": {
+    "benchmark": "^NSEI",
+    "beta": 1.127867,
+    "correlation": 0.572172,
+    "stockVolatility": 0.314373,
+    "benchmarkVolatility": 0.159483,
+    "volatilityRatio": 1.971205,
+    "relative20d": -0.036939,
+    "relative60d": -0.067553,
+    "stockReturn20d": 0.019491,
+    "benchmarkReturn20d": 0.05643,
+    "direction20d": "agree",
+    "windowSessions": 60,
+    "benchmarkOutlookLabel": "Bullish",
+    "benchmarkOutlookScore": 67,
+    "benchmarkRsi": 64.77,
+    "benchmarkPriceVsSma50": "above"
+   },
+   "fundamentals": {
+    "pe": 22.066578,
+    "pb": 1.918569,
+    "roe": 0.08935,
+    "roce": 0.089938,
+    "debtToEquity": 0.440251,
+    "grossMargin": 0.255761,
+    "operatingMargin": 0.114808,
+    "netMargin": 0.076403,
+    "revenueGrowth": 0.095912,
+    "earningsGrowth": 0.159761,
+    "fcfTrend": "rising",
+    "fundamentalStrength": "strong"
+   }
+  },
+  "outlook": {
+   "stock": {
+    "detail": "The available indicators are mixed or neutral.",
+    "label": "Neutral",
+    "score": 100,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "neutral"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   },
+   "market": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   }
+  },
+  "overallStatus": "complete",
+  "agents": [
+   {
+    "agentName": "technical",
+    "status": "completed",
+    "findings": [
+     "Price (1339) is above the 50-period simple moving average (1266.58).",
+     "RSI is 53.34, between 30 and 70.",
+     "MACD histogram is -8.539 (MACD below its signal line), suggesting negative momentum.",
+     "Price is inside the Bollinger Bands (%B 0.3056).",
+     "Latest volume is in line with average (1.16x the 20-session average).",
+     "20-session support is 1295 (3.29% below price) and resistance is 1401.7 (4.68% above).",
+     "Momentum: -3.21% over 5 sessions and -2.79% over 10 sessions.",
+     "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability)."
+    ],
+    "metrics": {
+     "currentPrice": 1339,
+     "sma50": 1266.58,
+     "rsi": 53.34,
+     "macd": 22.3289,
+     "macdSignal": 30.8679,
+     "macdHistogram": -8.539,
+     "bollingerUpper": 1397.7,
+     "bollingerLower": 1313.17,
+     "bollingerPercentB": 0.3056,
+     "volumeRatio": 1.16,
+     "support": 1295,
+     "resistance": 1401.7,
+     "distanceToSupportPct": 3.29,
+     "distanceToResistancePct": 4.68,
+     "roc5": -0.032095,
+     "roc10": -0.027949,
+     "outlookLabel": "Neutral",
+     "outlookScore": 100,
+     "signalsAvailable": 3,
+     "lastBarDate": "2026-12-07"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "technical.c1",
+      "text": "Price (1339) is above the 50-period simple moving average (1266.58).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.currentPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.sma50"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "technical.c2",
+      "text": "RSI is 53.34, between 30 and 70.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.rsi"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c3",
+      "text": "MACD histogram is -8.539 (MACD below its signal line), suggesting negative momentum.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macd"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdSignal"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdHistogram"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c4",
+      "text": "Price is inside the Bollinger Bands (%B 0.3056).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.bollingerPercentB"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c5",
+      "text": "Latest volume is in line with average (1.16x the 20-session average).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.volumeRatio"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c6",
+      "text": "20-session support is 1295 (3.29% below price) and resistance is 1401.7 (4.68% above).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.support"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.resistance"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c7",
+      "text": "Momentum: -3.21% over 5 sessions and -2.79% over 10 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc5"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc10"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c8",
+      "text": "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookLabel"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookScore"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "RELIANCE.NS",
+    "outlook": {
+     "detail": "The available indicators are mixed or neutral.",
+     "label": "Neutral",
+     "score": 100,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "neutral"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "uncertainty": {
+     "conflictCount": null,
+     "dataCompleteness": 1,
+     "dataRecencyDays": 0,
+     "indicatorAgreement": 0.3333,
+     "missingIndicators": [],
+     "notes": "Components are reported separately. conflictCount is filled by the report pipeline (null when only the indicator outlook was computed).",
+     "warnings": []
+    },
+    "indicators": {
+     "asOf": null,
+     "barsUsed": 494,
+     "bollinger": {
+      "bandwidth": 0.0624,
+      "lower": 1313.17,
+      "middle": 1355.43,
+      "numStd": 2,
+      "percentB": 0.3056,
+      "period": 20,
+      "position": "inside bands",
+      "upper": 1397.7
+     },
+     "hv20": 0.163924,
+     "lastBarDate": "2026-12-07",
+     "macd": 22.3289,
+     "macdHistogram": -8.539,
+     "macdMomentum": "Bearish",
+     "macdSignal": 30.8679,
+     "momentum": {
+      "roc10": -0.027949,
+      "roc5": -0.032095
+     },
+     "price": 1339,
+     "priceVsSma50": "above",
+     "rsi": 53.34,
+     "rsiSignal": "Neutral",
+     "sma50": 1266.58,
+     "stale": false,
+     "supportResistance": {
+      "distanceToResistancePct": 4.68,
+      "distanceToSupportPct": 3.29,
+      "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+      "pivot": {
+       "P": 1335.7,
+       "R1": 1352.1,
+       "S1": 1322.6
+      },
+      "resistance": 1401.7,
+      "support": 1295
+     },
+     "ticker": "RELIANCE.NS",
+     "volume": {
+      "avg20": 16774723,
+      "latest": 19455736,
+      "ratio": 1.16,
+      "trend": "in line with average"
+     }
+    },
+    "stale": false,
+    "source": "analytics /outlook"
+   },
+   {
+    "agentName": "options",
+    "status": "completed",
+    "findings": [
+     "The call and put are at the money.",
+     "Modelled call price is 41.885725 and put price is 34.751238 (Black-Scholes, European; theoretical, not a market quote).",
+     "Call delta is 0.54393 and put delta is -0.45607: sensitivity of option price to a small move in the underlying.",
+     "Gamma is 0.00412779 per unit of spot and vega is 1.522163 per volatility point.",
+     "Theta is -0.757081 per calendar day for the call and -0.519899 for the put.",
+     "Across the 5 price scenarios the call price moves from 3.37433 to 144.69301 and the put price from 130.139843 to 3.658523.",
+     "Volatility used: 0.25023823 (annualized historical volatility); this is historical, not implied, volatility."
+    ],
+    "metrics": {
+     "spot": 1339,
+     "strike": 1339,
+     "callPrice": 41.885725,
+     "putPrice": 34.751238,
+     "callDelta": 0.54393,
+     "putDelta": -0.45607,
+     "gamma": 0.00412779,
+     "vega": 152.216287,
+     "vegaPerVolPoint": 1.522163,
+     "callThetaPerDay": -0.757081,
+     "putThetaPerDay": -0.519899,
+     "callRho": 56.419424,
+     "putRho": -53.048974,
+     "daysToExpiry": 30,
+     "volatility": 0.25023823,
+     "riskFreeRate": 0.065,
+     "dividendYield": 0,
+     "volatilitySource": "annualized historical volatility",
+     "scenarioCount": 5
+    },
+    "warnings": [
+     "Latest available closing price; not necessarily a live quote."
+    ],
+    "claims": [
+     {
+      "id": "options.c1",
+      "text": "The call and put are at the money.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.spot"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.strike"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c2",
+      "text": "Modelled call price is 41.885725 and put price is 34.751238 (Black-Scholes, European; theoretical, not a market quote).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putPrice"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c3",
+      "text": "Call delta is 0.54393 and put delta is -0.45607: sensitivity of option price to a small move in the underlying.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callDelta"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putDelta"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c4",
+      "text": "Gamma is 0.00412779 per unit of spot and vega is 1.522163 per volatility point.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.gamma"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.vegaPerVolPoint"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c5",
+      "text": "Theta is -0.757081 per calendar day for the call and -0.519899 for the put.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callThetaPerDay"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "options.c6",
+      "text": "Across the 5 price scenarios the call price moves from 3.37433 to 144.69301 and the put price from 130.139843 to 3.658523.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.scenarioCount"
+       },
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "scenario",
+        "ref": "10"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c7",
+      "text": "Volatility used: 0.25023823 (annualized historical volatility); this is historical, not implied, volatility.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.volatility"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "RELIANCE.NS",
+    "model": "Black-Scholes",
+    "exerciseStyle": "European",
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.087187,
+       "gamma": 0.00183441,
+       "price": 3.37433,
+       "rho": 8.358469,
+       "rho_per_rate_point": 0.083585,
+       "theta_per_day": -0.246632,
+       "vega": 54.793045,
+       "vega_per_vol_point": 0.54793
+      },
+      "put": {
+       "delta": -0.912813,
+       "gamma": 0.00183441,
+       "price": 130.139843,
+       "rho": -101.109929,
+       "rho_per_rate_point": -1.011099,
+       "theta_per_day": -0.00945,
+       "vega": 54.793045,
+       "vega_per_vol_point": 0.54793
+      },
+      "scenario_spot": 1205.1,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.272709,
+       "gamma": 0.00364126,
+       "price": 14.73321,
+       "rho": 27.301389,
+       "rho_per_rate_point": 0.273014,
+       "theta_per_day": -0.564564,
+       "vega": 121.183081,
+       "vega_per_vol_point": 1.211831
+      },
+      "put": {
+       "delta": -0.727291,
+       "gamma": 0.00364126,
+       "price": 74.548723,
+       "rho": -82.167009,
+       "rho_per_rate_point": -0.82167,
+       "theta_per_day": -0.327382,
+       "vega": 121.183081,
+       "vega_per_vol_point": 1.211831
+      },
+      "scenario_spot": 1272.05,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.54393,
+       "gamma": 0.00412779,
+       "price": 41.885725,
+       "rho": 56.419424,
+       "rho_per_rate_point": 0.564194,
+       "theta_per_day": -0.757081,
+       "vega": 152.216287,
+       "vega_per_vol_point": 1.522163
+      },
+      "put": {
+       "delta": -0.45607,
+       "gamma": 0.00412779,
+       "price": 34.751238,
+       "rho": -53.048974,
+       "rho_per_rate_point": -0.53049,
+       "theta_per_day": -0.519899,
+       "vega": 152.216287,
+       "vega_per_vol_point": 1.522163
+      },
+      "scenario_spot": 1339,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.785361,
+       "gamma": 0.00289404,
+       "price": 86.855461,
+       "rho": 83.615523,
+       "rho_per_rate_point": 0.836155,
+       "theta_per_day": -0.671881,
+       "vega": 117.659306,
+       "vega_per_vol_point": 1.176593
+      },
+      "put": {
+       "delta": -0.214639,
+       "gamma": 0.00289404,
+       "price": 12.770975,
+       "rho": -25.852876,
+       "rho_per_rate_point": -0.258529,
+       "theta_per_day": -0.4347,
+       "vega": 117.659306,
+       "vega_per_vol_point": 1.176593
+      },
+      "scenario_spot": 1405.95,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.924906,
+       "gamma": 0.00134091,
+       "price": 144.69301,
+       "rho": 100.076827,
+       "rho_per_rate_point": 1.000768,
+       "theta_per_day": -0.466367,
+       "vega": 59.831204,
+       "vega_per_vol_point": 0.598312
+      },
+      "put": {
+       "delta": -0.075094,
+       "gamma": 0.00134091,
+       "price": 3.658523,
+       "rho": -9.391571,
+       "rho_per_rate_point": -0.093916,
+       "theta_per_day": -0.229186,
+       "vega": 59.831204,
+       "vega_per_vol_point": 0.598312
+      },
+      "scenario_spot": 1472.9,
+      "stock_change_percent": 10
+     }
+    ],
+    "assumptions": {
+     "days_to_expiry": 30,
+     "dividend_yield": 0,
+     "risk_free_rate": 0.065,
+     "theta_convention": "per calendar day (annual theta / 365)",
+     "time_convention": "Time to expiry T = days/365 (calendar), volatility annualised with sqrt(252) (trading days). The mixed convention is intentional and documented, not an error.",
+     "time_to_expiry_years": 0.0821917808219178,
+     "volatility": 0.25023823,
+     "volatility_source": "annualized historical volatility",
+     "volatility_window_sessions": 126
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 1339,
+     "strike": 1339
+    },
+    "call": {
+     "delta": 0.54393,
+     "gamma": 0.00412779,
+     "price": 41.885725,
+     "rho": 56.419424,
+     "rho_per_rate_point": 0.564194,
+     "theta_per_day": -0.757081,
+     "vega": 152.216287,
+     "vega_per_vol_point": 1.522163
+    },
+    "put": {
+     "delta": -0.45607,
+     "gamma": 0.00412779,
+     "price": 34.751238,
+     "rho": -53.048974,
+     "rho_per_rate_point": -0.53049,
+     "theta_per_day": -0.519899,
+     "vega": 152.216287,
+     "vega_per_vol_point": 1.522163
+    },
+    "stale": false,
+    "source": "analytics /options"
+   },
+   {
+    "agentName": "riskScenario",
+    "status": "completed",
+    "findings": [
+     "In the -10% scenario a long call changes by -38.5114 (-91.944% of its 41.885725 modelled premium) and a long put by 95.3886 (274.4898%).",
+     "In the +10% scenario a long call changes by 102.8073 (245.4471%) and a long put by -31.0927 (-89.4723%).",
+     "Maximum premium loss across scenarios is -38.5114 for the call and -31.0927 for the put; a long option cannot lose more than its premium.",
+     "Breakeven at expiry: 1380.8857 for the call (3.1281% from spot) and 1304.2488 for the put (-2.5953% from spot).",
+     "Greeks exposure for quantity 1: call delta-equivalent 0.5439, put delta-equivalent -0.4561, theta -0.7571/day (call) and -0.5199/day (put)."
+    ],
+    "metrics": {
+     "quantity": 1,
+     "entryCallPremium": 41.885725,
+     "entryPutPremium": 34.751238,
+     "callPnlDown": -38.5114,
+     "callPnlDownPct": -91.944,
+     "putPnlDown": 95.3886,
+     "putPnlDownPct": 274.4898,
+     "callPnlUp": 102.8073,
+     "callPnlUpPct": 245.4471,
+     "putPnlUp": -31.0927,
+     "putPnlUpPct": -89.4723,
+     "worstCallPnl": -38.5114,
+     "worstPutPnl": -31.0927,
+     "bestCallPnl": 102.8073,
+     "bestPutPnl": 95.3886,
+     "largestDownMovePct": -10,
+     "largestUpMovePct": 10,
+     "callBreakeven": 1380.8857,
+     "callBreakevenMovePct": 3.1281,
+     "putBreakeven": 1304.2488,
+     "putBreakevenMovePct": -2.5953,
+     "scenariosAnalyzed": 5,
+     "deltaEquivalentCall": 0.5439,
+     "deltaEquivalentPut": -0.4561,
+     "gamma": 0.0041,
+     "vegaPerVolPoint": 1.5222,
+     "callThetaPerDay": -0.7571,
+     "putThetaPerDay": -0.5199
+    },
+    "warnings": [
+     "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "Entry premium is the modelled base-case price, not a traded market premium."
+    ],
+    "claims": [
+     {
+      "id": "riskScenario.c1",
+      "text": "In the -10% scenario a long call changes by -38.5114 (-91.944% of its 41.885725 modelled premium) and a long put by 95.3886 (274.4898%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlDown"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlDown"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c2",
+      "text": "In the +10% scenario a long call changes by 102.8073 (245.4471%) and a long put by -31.0927 (-89.4723%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlUp"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlUp"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c3",
+      "text": "Maximum premium loss across scenarios is -38.5114 for the call and -31.0927 for the put; a long option cannot lose more than its premium.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstCallPnl"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstPutPnl"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c4",
+      "text": "Breakeven at expiry: 1380.8857 for the call (3.1281% from spot) and 1304.2488 for the put (-2.5953% from spot).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callBreakeven"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putBreakeven"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c5",
+      "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5439, put delta-equivalent -0.4561, theta -0.7571/day (call) and -0.5199/day (put).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentCall"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentPut"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     }
+    ],
+    "pnlTable": [
+     {
+      "changePct": -10,
+      "spot": 1205.1,
+      "callPnl": -38.5114,
+      "putPnl": 95.3886,
+      "callPnlPct": -91.944,
+      "putPnlPct": 274.4898
+     },
+     {
+      "changePct": -5,
+      "spot": 1272.05,
+      "callPnl": -27.1525,
+      "putPnl": 39.7975,
+      "callPnlPct": -64.8252,
+      "putPnlPct": 114.5211
+     },
+     {
+      "changePct": 0,
+      "spot": 1339,
+      "callPnl": 0,
+      "putPnl": 0,
+      "callPnlPct": 0,
+      "putPnlPct": 0
+     },
+     {
+      "changePct": 5,
+      "spot": 1405.95,
+      "callPnl": 44.9697,
+      "putPnl": -21.9803,
+      "callPnlPct": 107.3629,
+      "putPnlPct": -63.2503
+     },
+     {
+      "changePct": 10,
+      "spot": 1472.9,
+      "callPnl": 102.8073,
+      "putPnl": -31.0927,
+      "callPnlPct": 245.4471,
+      "putPnlPct": -89.4723
+     }
+    ]
+   },
+   {
+    "agentName": "marketRisk",
+    "status": "completed",
+    "findings": [
+     "Beta versus ^NSEI over 60 sessions is 1.127867 with correlation 0.572172.",
+     "Over 20 sessions the stock returned 1.95% versus 5.64% for the benchmark (relative -3.69%).",
+     "Stock volatility is 31.44% annualised versus 15.95% for the benchmark (ratio 1.971205).",
+     "Stock and benchmark moved in the same direction over 20 sessions.",
+     "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic)."
+    ],
+    "metrics": {
+     "benchmark": "^NSEI",
+     "beta": 1.127867,
+     "correlation": 0.572172,
+     "stockVolatility": 0.314373,
+     "benchmarkVolatility": 0.159483,
+     "volatilityRatio": 1.971205,
+     "relative20d": -0.036939,
+     "relative60d": -0.067553,
+     "stockReturn20d": 0.019491,
+     "benchmarkReturn20d": 0.05643,
+     "direction20d": "agree",
+     "windowSessions": 60,
+     "benchmarkOutlookLabel": "Bullish",
+     "benchmarkOutlookScore": 67,
+     "benchmarkRsi": 64.77,
+     "benchmarkPriceVsSma50": "above"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "marketRisk.c1",
+      "text": "Beta versus ^NSEI over 60 sessions is 1.127867 with correlation 0.572172.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.beta"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.correlation"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c2",
+      "text": "Over 20 sessions the stock returned 1.95% versus 5.64% for the benchmark (relative -3.69%).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.relative20d"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "marketRisk.c3",
+      "text": "Stock volatility is 31.44% annualised versus 15.95% for the benchmark (ratio 1.971205).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.volatilityRatio"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "marketRisk.c4",
+      "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.direction20d"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c5",
+      "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkOutlookLabel"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "benchmarkTicker": "^NSEI",
+    "benchmarkOutlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "stale": false,
+    "source": "analytics /marketrisk"
+   },
+   {
+    "agentName": "fundamental",
+    "status": "completed",
+    "findings": [
+     "Trailing P/E is 22.066578 and P/B is 1.918569: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+     "ROE is 8.9% and net margin is 7.6%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+     "Debt-to-equity is 0.440251: leverage is low (<0.5 low, >1.5 high).",
+     "Revenue growth is 9.6% and earnings growth is 16.0% year over year (latest vs prior annual statements).",
+     "Free cash flow trend over the last annual periods is rising."
+    ],
+    "metrics": {
+     "pe": 22.066578,
+     "pb": 1.918569,
+     "roe": 0.08935,
+     "roce": 0.089938,
+     "debtToEquity": 0.440251,
+     "grossMargin": 0.255761,
+     "operatingMargin": 0.114808,
+     "netMargin": 0.076403,
+     "revenueGrowth": 0.095912,
+     "earningsGrowth": 0.159761,
+     "fcfTrend": "rising",
+     "fundamentalStrength": "strong"
+    },
+    "warnings": [
+     "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting."
+    ],
+    "claims": [
+     {
+      "id": "fundamental.c1",
+      "text": "Trailing P/E is 22.066578 and P/B is 1.918569: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pb"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c2",
+      "text": "ROE is 8.9% and net margin is 7.6%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.roe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.netMargin"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c3",
+      "text": "Debt-to-equity is 0.440251: leverage is low (<0.5 low, >1.5 high).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.debtToEquity"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "fundamental.c4",
+      "text": "Revenue growth is 9.6% and earnings growth is 16.0% year over year (latest vs prior annual statements).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.revenueGrowth"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c5",
+      "text": "Free cash flow trend over the last annual periods is rising.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.fcfTrend"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "RELIANCE.NS",
+    "assessment": {
+     "valuation": "moderate",
+     "profitability": "moderate",
+     "leverage": "low",
+     "growth": "moderate",
+     "overall": "strong"
+    },
+    "rules": {
+     "pe": {
+      "low": 15,
+      "high": 30
+     },
+     "pb": {
+      "low": 1.5,
+      "high": 4
+     },
+     "roe": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "roce": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "debtToEquity": {
+      "low": 0.5,
+      "high": 1.5
+     },
+     "netMargin": {
+      "weak": 0.05,
+      "strong": 0.15
+     },
+     "growth": {
+      "weak": 0,
+      "strong": 0.1
+     }
+    },
+    "source": "analytics /fundamentals"
+   },
+   {
+    "agentName": "news",
+    "status": "completed",
+    "findings": [
+     "earnings event (positive): \"Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley.\" (ET EnergyWorld, 2026-12-05)."
+    ],
+    "metrics": {
+     "articlesRetrieved": 10,
+     "eventsValidated": 1,
+     "eventsUnsupported": 0,
+     "positiveEvents": 1,
+     "negativeEvents": 0,
+     "neutralEvents": 0
+    },
+    "warnings": [
+     "Headline + snippet only; full article text is not retrieved."
+    ],
+    "claims": [
+     {
+      "id": "news.c1",
+      "text": "earnings event (positive): \"Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley.\" (ET EnergyWorld, 2026-12-05).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "RELIANCE.NS:ffe1e07dc899f8c4020e"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "RELIANCE.NS",
+    "articles": [
+     {
+      "excerpt": "Hold or sell? Analysts decode the outlook for Dixon, BEL, Reliance Industries and MCX. Hold or sell? Analysts decode the outlook for Dixon, BEL, Reliance Industries and MCX    CNBC TV18",
+      "id": "RELIANCE.NS:2a9207cedc8c13fd42eb",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T10:35:13+00:00",
+      "published_ts": 1796639713,
+      "retrieved_at": "2026-12-07T11:36:19.488821+00:00",
+      "source": "CNBC TV18",
+      "text": "Hold or sell? Analysts decode the outlook for Dixon, BEL, Reliance Industries and MCX. Hold or sell? Analysts decode the outlook for Dixon, BEL, Reliance Industries and MCX    CNBC TV18",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Hold or sell? Analysts decode the outlook for Dixon, BEL, Reliance Industries and MCX",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPcE5pYmVyWXVzWTY4Q3drN1loRE9LdGFvZUh2aE5ISWZCV1ZGRVJidFBsNTJJUE5jUGRSQVFtWExuTFdLUVN6aTVPSnRwRzFKWjg5bkpEOF9rUFlBVl9Rb0xQVXZFRHpWWVdfVmFpR2p1WmpjcjdCeWdGaXpYLXpnVXNoVlJPLUdCekZ4d01iWHhkNTNMVUxrZ29hYXhpS1o2RTMybjVpYjNkUmN4bVdMNmRiZjE4bWF0UVRJWGZuTWjSAcYBQVVfeXFMTUNROEdkdEFac2xYTEVMUWE4djV6R1MwSnRDZDdyd0NiMmtWU2huUGp2YTYzU3AxSS1hYTRKQmkxQXNZZVN3OFViVG9wblZZM3I2VlN5WHZ1SFpUdVNjdzlHOXRHVGJFVTU5VFZKU1dQWVk0YTN6Yk9zYm82RkNVMnFtdUNPczZYVFZOWWM2WXgxaVZBQ2liTFdsLVBYZkdNN0ZOV2FqQ01ESFB1MTNNRGlKX0FPVHdrS0hRbkxXYm81X1NkNzdR?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries stock: Morgan Stanley sets INR 1,706 target. Reliance Industries stock: Morgan Stanley sets INR 1,706 target    AD HOC NEWS",
+      "id": "RELIANCE.NS:68da55f2083cc54710b5",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T09:48:42+00:00",
+      "published_ts": 1796636922,
+      "retrieved_at": "2026-12-07T11:36:19.488821+00:00",
+      "source": "AD HOC NEWS",
+      "text": "Reliance Industries stock: Morgan Stanley sets INR 1,706 target. Reliance Industries stock: Morgan Stanley sets INR 1,706 target    AD HOC NEWS",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries stock: Morgan Stanley sets INR 1,706 target",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbDRmeElEYmJycENEX3oxVUxCa3VSRXBoQkg1ZWhkWWFMWnBZUlBYWVJZc3VQMEtFMlQ4T3B6eEI2elRndW1nSV91X2F1TTBCaHJBSTNzXy1ZRWlBOXYyT3pfeWtRWFNnYVV4aW9EbFRYbXI4RHBaeGcwTlBJa0RwZ1ZYLXpaSDZja0tmRnBkR0hTbS0xR2RTbTFxVWxRSlZkTHYzTW04TG5JT1BHV21ub1MtejV0dHM4b3VJTGVVa2Izb0E?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries (NSEI:RELIANCE) Stock Looks Above Fair Value On Cash Flow. Reliance Industries (NSEI:RELIANCE) Stock Looks Above Fair Value On Cash Flow    Simply Wall St",
+      "id": "RELIANCE.NS:c1b6247b775bf23787b0",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T09:10:02+00:00",
+      "published_ts": 1796634602,
+      "retrieved_at": "2026-12-07T11:36:19.488821+00:00",
+      "source": "Simply Wall St",
+      "text": "Reliance Industries (NSEI:RELIANCE) Stock Looks Above Fair Value On Cash Flow. Reliance Industries (NSEI:RELIANCE) Stock Looks Above Fair Value On Cash Flow    Simply Wall St",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries (NSEI:RELIANCE) Stock Looks Above Fair Value On Cash Flow",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcVpWZGpzTW92UzM2OXBlbk1hblJCbWxSTlVyUFNMc0VvbzhJbmlpeFRWeUxuWnY1c0pDQmpJb2RYWUpiRnF2dm9fdmdGWDh4T01OVjlDLV9pRFFmTVg1VjlyTHFGTUk3d05SOEozWEJuZ0E2MVM5NkhFQVVMNnJRRml3MEpiTW9YczVINnNWNHZ5MXoxWVBOeUVObEIxLXNXSWNaeUg4YV9iUm5IZ01DQVRoQ2NzZE1oLWc5SFBJV2d4bndOM2xCUU4tQmRRWExDX2FtZWxuMUVYUWVz?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail.... Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail...    Moneycontrol.com",
+      "id": "RELIANCE.NS:127dd699ab13e371fe51",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T06:26:53+00:00",
+      "published_ts": 1796624813,
+      "retrieved_at": "2026-12-07T08:34:36.428632+00:00",
+      "source": "Moneycontrol.com",
+      "text": "Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail.... Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail...    Moneycontrol.com",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries stock rating: Goldman eyes 32% rally as O2C, Jio earnings growth offset retail...",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQLW93NmR3ODNnSUthVnA0Zm1jMm5qMWdqa2RnbFJTT3diYmUwejZIT3NkT1FWWXhSX2dnYktmR09MV19Lc09hMW5weTJXeDZyZmRubllTWGIzYi1WVnJIQ0JVSDNIanVJVTF6SDBMS0lZcFRSQV9HdThTZ2tjR0FlN1d5ZGwzQmFod0xHa0s1Z0RtM1loMVpzUEVCa0hjamY2bERGbXhFc0UySGMteFBVZXAxWHQycy1nakdlODg1b3IzallQVThVZlpLNzc2a2ZHQ0VXQWdQVEhFMnY3ZlluQU55cGJTOHNBVVVWYTIySDgtRGZZUVl0SGRITGgzZ9IBgwJBVV95cUxOTG11MWxGUUJwLWxIMG5DekFYaVpaakViamRwZG53MS1OTEQ2cTZ2Q2VwM1hoc20zWXNtT3l6dk1LWjQyRlFpcmJzVXdWY2RRblFDXy1NZlBxb3lJd2hEWEhObG1EbUl3eVRhQjRSN0QxM0NtbVNBQVlYOG1lLUx6Tlp6aWY5SEpsbU1BWkxtRE1PTEtqb0MtREc5bjcwR1JTOFdEdEVMLXdkNy1xUnpQeVpxcGkyRzBUaHhzSExvcUxZYVpDc0ptd3c1d3ZDR2ZhQkc5c1R3bXNXRXZTZ0J1LThaOHhjeXF4VnYyS3FzRzJsbm5VSHlQa1MtTUhSc3pWZ3NV?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries Shares Down 15% in 2026: What to Do Now?. Reliance Industries Shares Down 15% in 2026: What to Do Now?    Univest",
+      "id": "RELIANCE.NS:5f8b2d532542b5924c01",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T06:22:00+00:00",
+      "published_ts": 1796624520,
+      "retrieved_at": "2026-12-07T11:36:19.488821+00:00",
+      "source": "Univest",
+      "text": "Reliance Industries Shares Down 15% in 2026: What to Do Now?. Reliance Industries Shares Down 15% in 2026: What to Do Now?    Univest",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries Shares Down 15% in 2026: What to Do Now?",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPeHFOakdzVW5Rd3dGTTMwak56M1FEei1fVFdqV1dmS19ialFnX0Y0UzQ4WURjSnlKUzMtYkxLRkhnbDdZMWdxZWhINFo5NmxydTBURjdWZjdia0FyQW8zaUo1VWZKUEhuVFpVdjNsekdDV0JOVG1KaDFvRWdWWG42MlVxWnZ0dmxiLTBKeFhGRkpISEl1VUl5VC0xUlVTZVRwUEdhZU5RV0V6UGx2Nkg0X3dFWnJGckZCWUxsTlY5SlE?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?. Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?    Livemint",
+      "id": "RELIANCE.NS:fe25c4b9866f128bbf74",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T06:12:16+00:00",
+      "published_ts": 1796623936,
+      "retrieved_at": "2026-12-07T08:34:36.428632+00:00",
+      "source": "Livemint",
+      "text": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?. Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?    Livemint",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries shares remain volatile despite stock market rally | Down 15% in 2026 | What should investors do?",
+      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQSDAyRVh3YnYwLXR2blU1X3NOSXlQT1VzQ01xTjQ1MzVkWHk1WlRFd2ZVbk9jY0FVWmZWZVg4a0dGc2s1ZUNsZVZCejYxUTYwdWI1TXdZRG9GTWZPZ2MzQ19MSVNzQVlhdXpmaU95SGJlY1lHSnhHZEM5eUhWeGQ0dExWNmdFTWc5WUlpVnZnUXNlVWpjMTNFOGt0cXAyZXZ1Y0xzYWppQ1gxWFoxUHEtZ09CbmRWbG43dU9QUk45c1FITWplSXBNa09nS1dPN0lhTk9sWlZUWmZZY0ZxQUhIR1dGWGZuVHBaNTliajlLMXJ2UzZtUGpVRzh1UWlYZHF5QkZWZ2s5NTBVRlFC0gGSAkFVX3lxTE1TSzhLN1dVUzZMOURjdHl2TS1vWDNTY3hqWmpBbG5kdS1LaDYyTkJXczFycVp1ZjFqZmNRNS03eW9kVDFyYW1NdVNXOEttVklUTzFMejRkbjh1N3Q1U3NsVE5IRUk2eTdNY3BjMFdxbmxtcEgxWkx3bXBHZUVNSjk5WHNEZXJ2VHV0N2dzUHZsZERrVFR1N3lKT0c0ay1Tb29uRHF3OEgtUWVxLXBqcG5Fd2N5clJiaWljQndRdkNONnRhX3Fub0xHNWJuYU9LNm9XSXNUeHBPSnJiVTgwRlVEVlFuM3Y1UUdzRHA5MUtLVVZ0NG1oalA4Wml3RnFkZVl0Y21jUFhqWVE4TVp0SWR0V1E?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects. Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects    CNBC TV18",
+      "id": "RELIANCE.NS:3ce4b5535dfa59bd2513",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T03:01:27+00:00",
+      "published_ts": 1796612487,
+      "retrieved_at": "2026-12-07T05:53:10.005182+00:00",
+      "source": "CNBC TV18",
+      "text": "Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects. Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects    CNBC TV18",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries share price can rise 32% led by O2C, Jio, Goldman Sachs projects",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPLUdrQnd0Y3NhTVM3TmcxWldRc3hmbUhRWkVoTjhpNEV2cEE5d0JFLVBoYkpweVFNWUdxZFNyRHlNOGI4VmhhVzdzQWJBOUZVREs2RG9uUklMZ2VOOWRKZUE5c2VPVkFMaXBVa2JJQTkwY3hCbTVnUTJDQkVHR2Z3N0VLdjNEMjlIOU5ZQ0hiaDlHVWdlUU1wcnhDSlAtXzEyblM4TzRneDU5eldPaW1IM1RxMDZZbTFOczVYSkdVQVVrcUlzVHVGTzcyckctUdIB0wFBVV95cUxNSTMzcGh4ckJkNmRWVmFYSVljal9vaE5kWkxTaEt3c3FhckZDa0RWRmRGelFTZFJtSW5RQm5maWUtaDNYTS1iRkhrY1hDR082dEg3OHNxSnBZOXdMZ3JwSHYwUmdHaEswSTgzVGdDaVRabDBJd014UURGU2FQRDVlLXNuZ0JFaFo2dVkyZm5ES0pXV1EzZU11aFdVU1hsUl9UZmdZdXZhX3V5OXdIVVF4UWU0ZGJpUFhDaGJubjU1MlM3NGpOT0xqWVJmSEJBS2dQWk80?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries Ltd is Rated Hold. Reliance Industries Ltd is Rated Hold    MarketsMojo",
+      "id": "RELIANCE.NS:eafa6f773515f4ec7038",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-06T19:56:46+00:00",
+      "published_ts": 1796587006,
+      "retrieved_at": "2026-12-06T23:30:38.195696+00:00",
+      "source": "MarketsMojo",
+      "text": "Reliance Industries Ltd is Rated Hold. Reliance Industries Ltd is Rated Hold    MarketsMojo",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries Ltd is Rated Hold",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVXNjSGJrQktXWHhxWlQtcnY2QlRqV3FtbHRQcWJlUHhoQmF5Qm9HMEhNNGtQQXlKUWxXd0ZVeG9TcVZsWnU5ZFAtVHF0UllBeVhnZXZyT1hCVnNpNVFESzJKc0Q5ZjI5VjBsY1pjYWNnSUdDdFJHMnhGNnYtQzhVX1Vud1RSLWx4V2ZGQkwwQnM5elkyQXMwSGpfT0l6djha?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley. Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley    ET EnergyWorld",
+      "id": "RELIANCE.NS:ffe1e07dc899f8c4020e",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T18:16:12+00:00",
+      "published_ts": 1796494572,
+      "retrieved_at": "2026-12-06T03:57:59.209643+00:00",
+      "source": "ET EnergyWorld",
+      "text": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley. Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley    ET EnergyWorld",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNSGU2cUxuOFlJdUxHTDVwekNhSmlHRzd6My1qVFdaVTRyQlVlLTQ0RDZCUlk5dTRzZEJGQUtLNDR5bjdUcU1teUUzanc1SDhaelc4R3Vfekk3RVZRM3ZsTDhDaEI5SllvZHFpbzNIYjZkSkZKYkp4aU1qR3lyeV9WTzdtWWFHMU5WVGw1WkFVN2F5eDN6YnpHNkVfTmRCR0o2RU9rbWg1RWd2ZWFpWXhucnVLUnNMNEpfdldqWm1TeFhkNmM3czFydEd1ZndISThkcWVFQUYxOS1FVFpZQTZrdjZDN3ZqdHZzZ3g0OTR5dEtqU1RyUXF6RNIB_gFBVV95cUxPOTZuYldZY0hVd3lnQk9oQVdPWXBvSTZOaHpqNXlVMWVJaF9lbEZBQnFZRURmQWRVTXRMcmExRzBYNERoNWV0dTF4MFUzZEY1eVNPVVhlbnB6anNZZUhFNnpfY2djYzlGMFBTQXdENl82Tm9XMjZLUWs4aGw5QTQ1NXNNbEJlTWY3MzJJU2pTYy1TY2c1RzhCa0hBMlJHR0o0bXdsUGFEazB6Z0oxdFBiSTNyS1ZiMmF1RS1OclU1WTRhS0Jud0oyenBUVlZKNm5TM0o1SExXSFE3eTdhci1ibHdTUXA2RkF3NTFNSlJRZDQ0Z0ExSGdyZHk2aFVFUQ?oc=5"
+     },
+     {
+      "excerpt": "Reliance Industries Stock: Morgan Stanley’s Bull Case vs KG-D6. Reliance Industries Stock: Morgan Stanley’s Bull Case vs KG-D6    Discovery Alert",
+      "id": "RELIANCE.NS:2db9c4cc004c54e0e6ce",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T11:28:09+00:00",
+      "published_ts": 1796470089,
+      "retrieved_at": "2026-12-06T09:18:59.219703+00:00",
+      "source": "Discovery Alert",
+      "text": "Reliance Industries Stock: Morgan Stanley’s Bull Case vs KG-D6. Reliance Industries Stock: Morgan Stanley’s Bull Case vs KG-D6    Discovery Alert",
+      "ticker": "RELIANCE.NS",
+      "time_precision": "exact",
+      "title": "Reliance Industries Stock: Morgan Stanley’s Bull Case vs KG-D6",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRjVmY2t4SnJLaTdCbzM5YWpsMnh2emllT3I5QXA2djFGV2FCUm53d1ZTeDBBOXdPVEsxUkRtVEs0bG1TeXh0Q1Z5U1dBR2dOMVpNN2ZFRGtleURkTXJha3RZOVEtcklaWDhZcjdkZmlHSi1kRTBBMnBnYm5KX2t3SmlyazhsNGRxQkttclVRTk5ncU10SzMyTEpkNDBUdw?oc=5"
+     }
+    ],
+    "events": [
+     {
+      "article_id": "RELIANCE.NS:ffe1e07dc899f8c4020e",
+      "event_type": "earnings",
+      "sentiment": "positive",
+      "excerpt": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley.",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNSGU2cUxuOFlJdUxHTDVwekNhSmlHRzd6My1qVFdaVTRyQlVlLTQ0RDZCUlk5dTRzZEJGQUtLNDR5bjdUcU1teUUzanc1SDhaelc4R3Vfekk3RVZRM3ZsTDhDaEI5SllvZHFpbzNIYjZkSkZKYkp4aU1qR3lyeV9WTzdtWWFHMU5WVGw1WkFVN2F5eDN6YnpHNkVfTmRCR0o2RU9rbWg1RWd2ZWFpWXhucnVLUnNMNEpfdldqWm1TeFhkNmM3czFydEd1ZndISThkcWVFQUYxOS1FVFpZQTZrdjZDN3ZqdHZzZ3g0OTR5dEtqU1RyUXF6RNIB_gFBVV95cUxPOTZuYldZY0hVd3lnQk9oQVdPWXBvSTZOaHpqNXlVMWVJaF9lbEZBQnFZRURmQWRVTXRMcmExRzBYNERoNWV0dTF4MFUzZEY1eVNPVVhlbnB6anNZZUhFNnpfY2djYzlGMFBTQXdENl82Tm9XMjZLUWs4aGw5QTQ1NXNNbEJlTWY3MzJJU2pTYy1TY2c1RzhCa0hBMlJHR0o0bXdsUGFEazB6Z0oxdFBiSTNyS1ZiMmF1RS1OclU1WTRhS0Jud0oyenBUVlZKNm5TM0o1SExXSFE3eTdhci1ibHdTUXA2RkF3NTFNSlJRZDQ0Z0ExSGdyZHk2aFVFUQ?oc=5",
+      "source": "ET EnergyWorld",
+      "publishedAt": "2026-12-05T18:16:12+00:00",
+      "title": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley"
+     }
+    ],
+    "llmMeta": [
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 942,
+      "tokens": {
+       "input": 1037,
+       "output": 4
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 3,
+      "inputHash": "423630a899eb5ace"
+     },
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1145,
+      "tokens": {
+       "input": 407,
+       "output": 95
+      },
+      "estimatedCost": null,
+      "cached": true,
+      "attempts": 1,
+      "inputHash": "2c52132233c9f34f"
+     }
+    ],
+    "source": "analytics /news + event extraction"
+   }
+  ],
+  "conflicts": [],
+  "synthesis": {
+   "mode": "llm",
+   "promptVersion": "synthesis-v1.0",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 2,
+   "attemptsLog": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "fidelityOk": true,
+     "claimIdsOk": false
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "fidelityOk": true,
+     "claimIdsOk": true
+    }
+   ],
+   "overall": {
+    "text": "Technical indicators show a neutral outlook with price above the 50-period simple moving average of 1266.58, alongside positive fundamental leverage and earnings metrics.",
+    "claimIds": [
+     "technical.c1",
+     "technical.c8",
+     "fundamental.c3"
+    ]
+   },
+   "supporting": [
+    {
+     "text": "Price (1339) is above the 50-period simple moving average (1266.58).",
+     "claimIds": [
+      "technical.c1"
+     ]
+    },
+    {
+     "text": "Debt-to-equity is 0.440251: leverage is low.",
+     "claimIds": [
+      "fundamental.c3"
+     ]
+    },
+    {
+     "text": "Free cash flow trend over the last annual periods is rising.",
+     "claimIds": [
+      "fundamental.c5"
+     ]
+    },
+    {
+     "text": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley.",
+     "claimIds": [
+      "news.c1"
+     ]
+    }
+   ],
+   "opposing": [
+    {
+     "text": "MACD histogram is -8.539 (MACD below its signal line), suggesting negative momentum.",
+     "claimIds": [
+      "technical.c3"
+     ]
+    },
+    {
+     "text": "Momentum: -3.21% over 5 sessions and -2.79% over 10 sessions.",
+     "claimIds": [
+      "technical.c7"
+     ]
+    },
+    {
+     "text": "Over 20 sessions the stock returned 1.95% versus 5.64% for the benchmark (relative -3.69%).",
+     "claimIds": [
+      "marketRisk.c2"
+     ]
+    },
+    {
+     "text": "Stock volatility is 31.44% annualised versus 15.95% for the benchmark (ratio 1.971205).",
+     "claimIds": [
+      "marketRisk.c3"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "limitations": [
+    {
+     "text": "Latest available closing price; not necessarily a live quote.",
+     "claimIds": [
+      "options.c2"
+     ]
+    },
+    {
+     "text": "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "claimIds": [
+      "options.c2"
+     ]
+    },
+    {
+     "text": "Fundamentals are the latest snapshot available from yfinance, not point-in-time data.",
+     "claimIds": [
+      "fundamental.c1"
+     ]
+    },
+    {
+     "text": "Headline plus snippet only; full article text is not retrieved.",
+     "claimIds": [
+      "news.c1"
+     ]
+    }
+   ],
+   "checks": {
+    "fidelity": {
+     "ok": true,
+     "unsupported": []
+    },
+    "claimIds": {
+     "ok": true,
+     "invalid": [],
+     "uncited": []
+    },
+    "ok": true
+   },
+   "llmMeta": [
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 2506,
+     "tokens": {
+      "input": 3208,
+      "output": 633
+     },
+     "estimatedCost": null,
+     "cached": false,
+     "attempts": 2,
+     "inputHash": "7f89822301849c1d"
+    },
+    {
+     "name": "synthesis",
+     "model": "gemini-3.5-flash-lite",
+     "promptVersion": "synthesis-v1.0",
+     "latencyMs": 2281,
+     "tokens": {
+      "input": 3242,
+      "output": 747
+     },
+     "estimatedCost": null,
+     "cached": false,
+     "attempts": 1,
+     "inputHash": "70e47e1714792352"
+    }
+   ]
+  },
+  "uncertainty": {
+   "conflictCount": 0,
+   "dataCompleteness": 1,
+   "dataRecencyDays": 0,
+   "indicatorAgreement": 0.3333,
+   "missingIndicators": [],
+   "notes": "Components are separate by design; no blended confidence number is produced.",
+   "warnings": [],
+   "agentCoverage": {
+    "completed": 6,
+    "total": 6,
+    "notCompleted": []
+   },
+   "newsRecencyDays": 0
+  },
+  "evidence": [
+   {
+    "claimId": "technical.c1",
+    "agent": "technical",
+    "text": "Price (1339) is above the 50-period simple moving average (1266.58).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.currentPrice",
+      "value": 1339
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.sma50",
+      "value": 1266.58
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c2",
+    "agent": "technical",
+    "text": "RSI is 53.34, between 30 and 70.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.rsi",
+      "value": 53.34
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c3",
+    "agent": "technical",
+    "text": "MACD histogram is -8.539 (MACD below its signal line), suggesting negative momentum.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macd",
+      "value": 22.3289
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdSignal",
+      "value": 30.8679
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdHistogram",
+      "value": -8.539
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c4",
+    "agent": "technical",
+    "text": "Price is inside the Bollinger Bands (%B 0.3056).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.bollingerPercentB",
+      "value": 0.3056
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c5",
+    "agent": "technical",
+    "text": "Latest volume is in line with average (1.16x the 20-session average).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.volumeRatio",
+      "value": 1.16
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c6",
+    "agent": "technical",
+    "text": "20-session support is 1295 (3.29% below price) and resistance is 1401.7 (4.68% above).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.support",
+      "value": 1295
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.resistance",
+      "value": 1401.7
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c7",
+    "agent": "technical",
+    "text": "Momentum: -3.21% over 5 sessions and -2.79% over 10 sessions.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc5",
+      "value": -0.032095
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc10",
+      "value": -0.027949
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c8",
+    "agent": "technical",
+    "text": "Indicator outlook: Neutral, alignment score 100/100 (a heuristic, not a probability).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel",
+      "value": "Neutral"
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookScore",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "claimId": "options.c1",
+    "agent": "options",
+    "text": "The call and put are at the money.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.spot",
+      "value": 1339
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.strike",
+      "value": 1339
+     }
+    ]
+   },
+   {
+    "claimId": "options.c2",
+    "agent": "options",
+    "text": "Modelled call price is 41.885725 and put price is 34.751238 (Black-Scholes, European; theoretical, not a market quote).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callPrice",
+      "value": 41.885725
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putPrice",
+      "value": 34.751238
+     }
+    ]
+   },
+   {
+    "claimId": "options.c3",
+    "agent": "options",
+    "text": "Call delta is 0.54393 and put delta is -0.45607: sensitivity of option price to a small move in the underlying.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callDelta",
+      "value": 0.54393
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putDelta",
+      "value": -0.45607
+     }
+    ]
+   },
+   {
+    "claimId": "options.c4",
+    "agent": "options",
+    "text": "Gamma is 0.00412779 per unit of spot and vega is 1.522163 per volatility point.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.gamma",
+      "value": 0.00412779
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.vegaPerVolPoint",
+      "value": 1.522163
+     }
+    ]
+   },
+   {
+    "claimId": "options.c5",
+    "agent": "options",
+    "text": "Theta is -0.757081 per calendar day for the call and -0.519899 for the put.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callThetaPerDay",
+      "value": -0.757081
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putThetaPerDay",
+      "value": -0.519899
+     }
+    ]
+   },
+   {
+    "claimId": "options.c6",
+    "agent": "options",
+    "text": "Across the 5 price scenarios the call price moves from 3.37433 to 144.69301 and the put price from 130.139843 to 3.658523.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.scenarioCount",
+      "value": 5
+     },
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1205.1,
+       "callPnl": -38.5114,
+       "putPnl": 95.3886,
+       "callPnlPct": -91.944,
+       "putPnlPct": 274.4898
+      }
+     },
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 1472.9,
+       "callPnl": 102.8073,
+       "putPnl": -31.0927,
+       "callPnlPct": 245.4471,
+       "putPnlPct": -89.4723
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "options.c7",
+    "agent": "options",
+    "text": "Volatility used: 0.25023823 (annualized historical volatility); this is historical, not implied, volatility.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.volatility",
+      "value": 0.25023823
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c1",
+    "agent": "riskScenario",
+    "text": "In the -10% scenario a long call changes by -38.5114 (-91.944% of its 41.885725 modelled premium) and a long put by 95.3886 (274.4898%).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1205.1,
+       "callPnl": -38.5114,
+       "putPnl": 95.3886,
+       "callPnlPct": -91.944,
+       "putPnlPct": 274.4898
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDown",
+      "value": -38.5114
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlDown",
+      "value": 95.3886
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c2",
+    "agent": "riskScenario",
+    "text": "In the +10% scenario a long call changes by 102.8073 (245.4471%) and a long put by -31.0927 (-89.4723%).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 1472.9,
+       "callPnl": 102.8073,
+       "putPnl": -31.0927,
+       "callPnlPct": 245.4471,
+       "putPnlPct": -89.4723
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlUp",
+      "value": 102.8073
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlUp",
+      "value": -31.0927
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c3",
+    "agent": "riskScenario",
+    "text": "Maximum premium loss across scenarios is -38.5114 for the call and -31.0927 for the put; a long option cannot lose more than its premium.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstCallPnl",
+      "value": -38.5114
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstPutPnl",
+      "value": -31.0927
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c4",
+    "agent": "riskScenario",
+    "text": "Breakeven at expiry: 1380.8857 for the call (3.1281% from spot) and 1304.2488 for the put (-2.5953% from spot).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callBreakeven",
+      "value": 1380.8857
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putBreakeven",
+      "value": 1304.2488
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c5",
+    "agent": "riskScenario",
+    "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5439, put delta-equivalent -0.4561, theta -0.7571/day (call) and -0.5199/day (put).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentCall",
+      "value": 0.5439
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentPut",
+      "value": -0.4561
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callThetaPerDay",
+      "value": -0.7571
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c1",
+    "agent": "marketRisk",
+    "text": "Beta versus ^NSEI over 60 sessions is 1.127867 with correlation 0.572172.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.beta",
+      "value": 1.127867
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.correlation",
+      "value": 0.572172
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c2",
+    "agent": "marketRisk",
+    "text": "Over 20 sessions the stock returned 1.95% versus 5.64% for the benchmark (relative -3.69%).",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockReturn20d",
+      "value": 0.019491
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkReturn20d",
+      "value": 0.05643
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.relative20d",
+      "value": -0.036939
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c3",
+    "agent": "marketRisk",
+    "text": "Stock volatility is 31.44% annualised versus 15.95% for the benchmark (ratio 1.971205).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockVolatility",
+      "value": 0.314373
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkVolatility",
+      "value": 0.159483
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.volatilityRatio",
+      "value": 1.971205
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c4",
+    "agent": "marketRisk",
+    "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.direction20d",
+      "value": "agree"
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c5",
+    "agent": "marketRisk",
+    "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkOutlookLabel",
+      "value": "Bullish"
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c1",
+    "agent": "fundamental",
+    "text": "Trailing P/E is 22.066578 and P/B is 1.918569: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pe",
+      "value": 22.066578
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pb",
+      "value": 1.918569
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c2",
+    "agent": "fundamental",
+    "text": "ROE is 8.9% and net margin is 7.6%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.roe",
+      "value": 0.08935
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.netMargin",
+      "value": 0.076403
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c3",
+    "agent": "fundamental",
+    "text": "Debt-to-equity is 0.440251: leverage is low (<0.5 low, >1.5 high).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.debtToEquity",
+      "value": 0.440251
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c4",
+    "agent": "fundamental",
+    "text": "Revenue growth is 9.6% and earnings growth is 16.0% year over year (latest vs prior annual statements).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.revenueGrowth",
+      "value": 0.095912
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c5",
+    "agent": "fundamental",
+    "text": "Free cash flow trend over the last annual periods is rising.",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.fcfTrend",
+      "value": "rising"
+     }
+    ]
+   },
+   {
+    "claimId": "news.c1",
+    "agent": "news",
+    "text": "earnings event (positive): \"Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley.\" (ET EnergyWorld, 2026-12-05).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "RELIANCE.NS:ffe1e07dc899f8c4020e",
+      "value": {
+       "title": "Reliance Industries poised for multi-year earnings breakout, 18% CAGR growth seen: Morgan Stanley",
+       "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNSGU2cUxuOFlJdUxHTDVwekNhSmlHRzd6My1qVFdaVTRyQlVlLTQ0RDZCUlk5dTRzZEJGQUtLNDR5bjdUcU1teUUzanc1SDhaelc4R3Vfekk3RVZRM3ZsTDhDaEI5SllvZHFpbzNIYjZkSkZKYkp4aU1qR3lyeV9WTzdtWWFHMU5WVGw1WkFVN2F5eDN6YnpHNkVfTmRCR0o2RU9rbWg1RWd2ZWFpWXhucnVLUnNMNEpfdldqWm1TeFhkNmM3czFydEd1ZndISThkcWVFQUYxOS1FVFpZQTZrdjZDN3ZqdHZzZ3g0OTR5dEtqU1RyUXF6RNIB_gFBVV95cUxPOTZuYldZY0hVd3lnQk9oQVdPWXBvSTZOaHpqNXlVMWVJaF9lbEZBQnFZRURmQWRVTXRMcmExRzBYNERoNWV0dTF4MFUzZEY1eVNPVVhlbnB6anNZZUhFNnpfY2djYzlGMFBTQXdENl82Tm9XMjZLUWs4aGw5QTQ1NXNNbEJlTWY3MzJJU2pTYy1TY2c1RzhCa0hBMlJHR0o0bXdsUGFEazB6Z0oxdFBiSTNyS1ZiMmF1RS1OclU1WTRhS0Jud0oyenBUVlZKNm5TM0o1SExXSFE3eTdhci1ibHdTUXA2RkF3NTFNSlJRZDQ0Z0ExSGdyZHk2aFVFUQ?oc=5",
+       "source": "ET EnergyWorld",
+       "publishedAt": "2026-12-05T18:16:12+00:00"
+      }
+     }
+    ]
+   }
+  ],
+  "meta": {
+   "modelVersion": "gemini-3.5-flash-lite",
+   "promptVersion": {
+    "synthesis": "synthesis-v1.0",
+    "events": "events-v1.0"
+   },
+   "latencyMs": 11309,
+   "mode": "llm",
+   "generatedAt": "2026-12-07T12:37:54.405Z",
+   "stale": false
+  }
+ },
+ "runs": [
+  {
+   "system_id": "S0",
+   "prompt_version": null,
+   "model_version": "rule-based",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.163924,
+    "alignment_score": 100
+   },
+   "probabilities": null,
+   "risk_flags": [],
+   "evidence_references": [],
+   "latency_ms": 0,
+   "estimated_cost": 0,
+   "tokens": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S1",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.314373,
+    "reasoning": "The technical outlook is mixed or neutral with competing bullish signals from price_vs_sma50 and bearish signals from macd. The stock volatility is 0.314373 with a beta of 1.127867, and hv20 is 0.163924 which is below the threshold of 0.24141125000000002. Given the mixed indicator agreement of 0.3333 and conflicting momentum readings, probabilities are spread out across directions."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.25
+   },
+   "risk_flags": [],
+   "evidence_references": [],
+   "tokens": {
+    "input": 2861,
+    "output": 227
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 6536,
+   "input_data_hash": "5d2889b7880a75e7c50f6d349231a7a5",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S2",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.314373,
+    "reasoning": "Technical indicators are mixed with a neutral outlook score of 100 and a 20-session historical volatility hv20 of 0.163924. The stock volatility is reported at 0.314373 alongside a beta of 1.127867, reflecting conflicting momentum signals. Therefore, probabilities are spread across directions with no clear dominance."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.36,
+     "Bearish": 0.3,
+     "Neutral": 0.34
+    },
+    "high_risk": 0.35
+   },
+   "risk_flags": [],
+   "evidence_references": [],
+   "tokens": {
+    "input": 3679,
+    "output": 192
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1585,
+   "input_data_hash": "8bca9c7f93afdfe100d2410e42b24f70",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S3",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.314373,
+    "reasoning": "Technical indicators display mixed signals with price above the 50-period simple moving average of 1266.58 alongside negative MACD momentum and negative short-term momentum over 5 sessions of -3.21%. Fundamental metrics show moderate valuation with trailing P/E of 22.066578, while stock volatility is 31.44% annualised compared to the benchmark volatility of 15.95%."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.4
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "fundamental.c1",
+    "marketRisk.c3"
+   ],
+   "tokens": {
+    "input": 3341,
+    "output": 250
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 2105,
+   "input_data_hash": "51afc2c50fba30f6a417291ca61d3770",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S3-nf",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.2502,
+    "reasoning": "The evidence shows mixed technical signals with price above the 50-period simple moving average of 1266.58 but negative momentum indicated by a MACD histogram of -8.539 and short-term negative returns. Positive news cites an earnings growth outlook while market risk shows stock volatility at 31.44%. The probabilities remain balanced reflecting this uncertainty."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.4
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "marketRisk.c3",
+    "news.c1"
+   ],
+   "tokens": {
+    "input": 2928,
+    "output": 222
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1797,
+   "input_data_hash": "f45f5c42eacdbf84d051b1c874718776",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-A",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.314373,
+    "reasoning": "The technical outlook is mixed with price at 1339 above the 50-period simple moving average of 1266.58, while momentum over 5 sessions is negative at -3.21%. Fundamental debt-to-equity is low at 0.440251, pointing to moderate strength. Meanwhile, the stock volatility is 31.44% annualised versus 15.95% for the benchmark, reflecting distinct market divergence."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.35,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.2
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c7",
+    "marketRisk.c3",
+    "fundamental.c3"
+   ],
+   "tokens": {
+    "input": 3208,
+    "output": 249
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1612,
+   "input_data_hash": "4328d419f4c278ad221996221d4b8756",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-B-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.25023823,
+    "reasoning": "Price (1339) is above the 50-period simple moving average (1266.58), but short-term momentum is negative with a 5-session return of -3.21% and a MACD histogram of -8.539. Fundamental metrics show a trailing P/E of 22.066578 and debt-to-equity of 0.440251 alongside positive news highlights regarding a multi-year earnings breakout. Historical volatility sits at 0.25023823 while hv20 is 0.163924, keeping the high risk probability moderate."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.38,
+     "Bearish": 0.32,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.2
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "fundamental.c1",
+    "fundamental.c3",
+    "news.c1",
+    "options.c7"
+   ],
+   "tokens": {
+    "input": 2946,
+    "output": 315
+   },
+   "estimated_cost": null,
+   "cached": true,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1621,
+   "input_data_hash": "628cf43e6f1eb7285f5fbb0e35d6931f",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-C-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": false,
+    "predicted_volatility_5d": 0.314373,
+    "reasoning": "The evidence shows a mix of bullish factors, such as price 1339 being above the 50-period simple moving average 1266.58 and positive earnings news, alongside bearish short-term momentum of -3.21% over 5 sessions. Stock volatility is 31.44% annualised with an hv20 of 0.163924 below its threshold of 0.24141125000000002, leading to a balanced neutral outlook."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.35,
+     "Bearish": 0.25,
+     "Neutral": 0.4
+    },
+    "high_risk": 0.2
+   },
+   "risk_flags": [],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "technical.c7",
+    "marketRisk.c3",
+    "news.c1"
+   ],
+   "tokens": {
+    "input": 3328,
+    "output": 271
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1753,
+   "input_data_hash": "51afc2c50fba30f6a417291ca61d3770",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  }
+ ]
+}

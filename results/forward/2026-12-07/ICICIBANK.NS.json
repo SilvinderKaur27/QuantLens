@@ -1,0 +1,2800 @@
+{
+ "case_id": "ICICIBANK.NS|2026-12-07",
+ "ticker": "ICICIBANK.NS",
+ "decision_date": "2026-12-07",
+ "decision_timestamp": "2026-12-07T12:42:00.810Z",
+ "input_data_hash": "2d0800446cf7abdb74f784b5db86b52b",
+ "newsArticleIds": [
+  "ICICIBANK.NS:1a495733071a113ccaa4",
+  "ICICIBANK.NS:ff4709035dae631a7c04",
+  "ICICIBANK.NS:2ed25f46111c8622f7dd",
+  "ICICIBANK.NS:8706d0f438a667250be5",
+  "ICICIBANK.NS:c777aa97d6f5c9b5ccb3",
+  "ICICIBANK.NS:bdfcbfb93e26198c7936",
+  "ICICIBANK.NS:c94ac9c453ef38d52b99",
+  "ICICIBANK.NS:96f998ceaae1204c1bbd",
+  "ICICIBANK.NS:9505f45927148671db36",
+  "ICICIBANK.NS:afaf297e1baa2081cc09"
+ ],
+ "outcomes": null,
+ "report": {
+  "reportId": "ICICIBANK.NS-20261207124227-ecdd74",
+  "inputs": {
+   "ticker": "ICICIBANK.NS",
+   "strike": 1652,
+   "days": 30,
+   "rate": 0.065,
+   "marketTicker": "^NSEI",
+   "asOf": null,
+   "dividendYield": 0,
+   "quantity": 1
+  },
+  "assumptions": {
+   "model": "Black-Scholes",
+   "exerciseStyle": "European",
+   "timeConvention": "T = days/365 (calendar); volatility annualised with sqrt(252). Mixed convention, kept deliberately.",
+   "thetaConvention": "per calendar day (annual / 365)",
+   "volatility": 0.22736254,
+   "volatilitySource": "annualized historical volatility",
+   "riskFreeRate": 0.065,
+   "dividendYield": 0,
+   "scenarioShocks": "instantaneous price shocks of -10/-5/0/+5/+10%; time and volatility held fixed",
+   "entryPremium": "modelled base-case premium, not a market quote",
+   "outlookRule": "docs/CONFIDENCE_RULE.md (indicator alignment; not a probability)",
+   "conflictThresholds": {
+    "highVolatility": 0.35,
+    "highVolRatio": 1.5,
+    "largeCallDownsidePct": 50
+   },
+   "fundamentalRules": {
+    "pe": {
+     "low": 15,
+     "high": 30
+    },
+    "pb": {
+     "low": 1.5,
+     "high": 4
+    },
+    "roe": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "roce": {
+     "weak": 0.08,
+     "strong": 0.15
+    },
+    "debtToEquity": {
+     "low": 0.5,
+     "high": 1.5
+    },
+    "netMargin": {
+     "weak": 0.05,
+     "strong": 0.15
+    },
+    "growth": {
+     "weak": 0,
+     "strong": 0.1
+    }
+   }
+  },
+  "quant": {
+   "indicators": {
+    "asOf": null,
+    "barsUsed": 494,
+    "bollinger": {
+     "bandwidth": 0.0815,
+     "lower": 1549.62,
+     "middle": 1615.42,
+     "numStd": 2,
+     "percentB": 0.7794,
+     "period": 20,
+     "position": "inside bands",
+     "upper": 1681.23
+    },
+    "hv20": 0.320816,
+    "lastBarDate": "2026-12-07",
+    "macd": 53.3296,
+    "macdHistogram": -2.9316,
+    "macdMomentum": "Bearish",
+    "macdSignal": 56.2612,
+    "momentum": {
+     "roc10": 0.007439,
+     "roc5": -0.019524
+    },
+    "price": 1652.2,
+    "priceVsSma50": "above",
+    "rsi": 62.74,
+    "rsiSignal": "Neutral",
+    "sma50": 1466.89,
+    "stale": false,
+    "supportResistance": {
+     "distanceToResistancePct": 1.99,
+     "distanceToSupportPct": 8.93,
+     "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+     "pivot": {
+      "P": 1655.1,
+      "R1": 1665.1,
+      "S1": 1642.2
+     },
+     "resistance": 1685.1,
+     "support": 1504.6
+    },
+    "ticker": "ICICIBANK.NS",
+    "volume": {
+     "avg20": 17230957,
+     "latest": 8256192,
+     "ratio": 0.479,
+     "trend": "below average"
+    }
+   },
+   "options": {
+    "call": {
+     "delta": 0.546336,
+     "gamma": 0.00367936,
+     "price": 47.490902,
+     "rho": 70.287563,
+     "rho_per_rate_point": 0.702876,
+     "theta_per_day": -0.863523,
+     "vega": 187.691355,
+     "vega_per_vol_point": 1.876914
+    },
+    "put": {
+     "delta": -0.453664,
+     "gamma": 0.00367936,
+     "price": 38.488731,
+     "rho": -64.769788,
+     "rho_per_rate_point": -0.647698,
+     "theta_per_day": -0.570899,
+     "vega": 187.691355,
+     "vega_per_vol_point": 1.876914
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 1652.2,
+     "strike": 1652
+    },
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.06681,
+       "gamma": 0.00133631,
+       "price": 2.770195,
+       "rho": 7.937713,
+       "rho_per_rate_point": 0.079377,
+       "theta_per_day": -0.226432,
+       "vega": 55.21589,
+       "vega_per_vol_point": 0.552159
+      },
+      "put": {
+       "delta": -0.93319,
+       "gamma": 0.00133631,
+       "price": 158.988019,
+       "rho": -127.119639,
+       "rho_per_rate_point": -1.271196,
+       "theta_per_day": 0.066192,
+       "vega": 55.21589,
+       "vega_per_vol_point": 0.552159
+      },
+      "scenario_spot": 1486.98,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.251268,
+       "gamma": 0.00311434,
+       "price": 14.874126,
+       "rho": 31.192895,
+       "rho_per_rate_point": 0.311929,
+       "theta_per_day": -0.610902,
+       "vega": 143.379179,
+       "vega_per_vol_point": 1.433792
+      },
+      "put": {
+       "delta": -0.748732,
+       "gamma": 0.00311434,
+       "price": 88.481952,
+       "rho": -103.864456,
+       "rho_per_rate_point": -1.038645,
+       "theta_per_day": -0.318278,
+       "vega": 143.379179,
+       "vega_per_vol_point": 1.433792
+      },
+      "scenario_spot": 1569.59,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.546336,
+       "gamma": 0.00367936,
+       "price": 47.490902,
+       "rho": 70.287563,
+       "rho_per_rate_point": 0.702876,
+       "theta_per_day": -0.863523,
+       "vega": 187.691355,
+       "vega_per_vol_point": 1.876914
+      },
+      "put": {
+       "delta": -0.453664,
+       "gamma": 0.00367936,
+       "price": 38.488731,
+       "rho": -64.769788,
+       "rho_per_rate_point": -0.647698,
+       "theta_per_day": -0.570899,
+       "vega": 187.691355,
+       "vega_per_vol_point": 1.876914
+      },
+      "scenario_spot": 1652.2,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.806459,
+       "gamma": 0.00242705,
+       "price": 104.100149,
+       "rho": 106.434522,
+       "rho_per_rate_point": 1.064345,
+       "theta_per_day": -0.747855,
+       "vega": 136.499301,
+       "vega_per_vol_point": 1.364993
+      },
+      "put": {
+       "delta": -0.193541,
+       "gamma": 0.00242705,
+       "price": 12.48798,
+       "rho": -28.62283,
+       "rho_per_rate_point": -0.286228,
+       "theta_per_day": -0.455231,
+       "vega": 136.499301,
+       "vega_per_vol_point": 1.364993
+      },
+      "scenario_spot": 1734.8099,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.942787,
+       "gamma": 0.0009687,
+       "price": 177.191037,
+       "rho": 126.267019,
+       "rho_per_rate_point": 1.26267,
+       "theta_per_day": -0.500156,
+       "vega": 59.792724,
+       "vega_per_vol_point": 0.597927
+      },
+      "put": {
+       "delta": -0.057213,
+       "gamma": 0.0009687,
+       "price": 2.968871,
+       "rho": -8.790332,
+       "rho_per_rate_point": -0.087903,
+       "theta_per_day": -0.207531,
+       "vega": 59.792724,
+       "vega_per_vol_point": 0.597927
+      },
+      "scenario_spot": 1817.4199,
+      "stock_change_percent": 10
+     }
+    ]
+   },
+   "riskScenario": [
+    {
+     "changePct": -10,
+     "spot": 1486.98,
+     "callPnl": -44.7207,
+     "putPnl": 120.4993,
+     "callPnlPct": -94.1669,
+     "putPnlPct": 313.0768
+    },
+    {
+     "changePct": -5,
+     "spot": 1569.59,
+     "callPnl": -32.6168,
+     "putPnl": 49.9932,
+     "callPnlPct": -68.6801,
+     "putPnlPct": 129.8905
+    },
+    {
+     "changePct": 0,
+     "spot": 1652.2,
+     "callPnl": 0,
+     "putPnl": 0,
+     "callPnlPct": 0,
+     "putPnlPct": 0
+    },
+    {
+     "changePct": 5,
+     "spot": 1734.8099,
+     "callPnl": 56.6092,
+     "putPnl": -26.0008,
+     "callPnlPct": 119.2002,
+     "putPnlPct": -67.5542
+    },
+    {
+     "changePct": 10,
+     "spot": 1817.4199,
+     "callPnl": 129.7001,
+     "putPnl": -35.5199,
+     "callPnlPct": 273.1052,
+     "putPnlPct": -92.2864
+    }
+   ],
+   "marketRisk": {
+    "benchmark": "^NSEI",
+    "beta": 1.274767,
+    "correlation": 0.72491,
+    "stockVolatility": 0.280453,
+    "benchmarkVolatility": 0.159483,
+    "volatilityRatio": 1.758517,
+    "relative20d": 0.045037,
+    "relative60d": 0.067327,
+    "stockReturn20d": 0.101467,
+    "benchmarkReturn20d": 0.05643,
+    "direction20d": "agree",
+    "windowSessions": 60,
+    "benchmarkOutlookLabel": "Bullish",
+    "benchmarkOutlookScore": 67,
+    "benchmarkRsi": 64.77,
+    "benchmarkPriceVsSma50": "above"
+   },
+   "fundamentals": {
+    "pe": 20.28982,
+    "pb": 3.036077,
+    "roe": 0.149308,
+    "debtToEquity": 0.571853,
+    "grossMargin": 0,
+    "operatingMargin": 0.29953,
+    "netMargin": 0.242641,
+    "revenueGrowth": 0.091307,
+    "earningsGrowth": 0.062288,
+    "fcfTrend": "falling",
+    "fundamentalStrength": "weak"
+   }
+  },
+  "outlook": {
+   "stock": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   },
+   "market": {
+    "detail": "Bullish indicator alignment.",
+    "label": "Bullish",
+    "score": 67,
+    "signals": [
+     {
+      "name": "price_vs_sma50",
+      "vote": "bullish"
+     },
+     {
+      "name": "rsi14",
+      "vote": "bullish"
+     },
+     {
+      "name": "macd",
+      "vote": "bearish"
+     }
+    ],
+    "signalsAvailable": 3,
+    "signalsExpected": 3,
+    "warnings": []
+   }
+  },
+  "overallStatus": "complete",
+  "agents": [
+   {
+    "agentName": "technical",
+    "status": "completed",
+    "findings": [
+     "Price (1652.2) is above the 50-period simple moving average (1466.89).",
+     "RSI is 62.74, between 30 and 70.",
+     "MACD histogram is -2.9316 (MACD below its signal line), suggesting negative momentum.",
+     "Price is inside the Bollinger Bands (%B 0.7794).",
+     "Latest volume is below average (0.479x the 20-session average).",
+     "20-session support is 1504.6 (8.93% below price) and resistance is 1685.1 (1.99% above).",
+     "Momentum: -1.95% over 5 sessions and 0.74% over 10 sessions.",
+     "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability)."
+    ],
+    "metrics": {
+     "currentPrice": 1652.2,
+     "sma50": 1466.89,
+     "rsi": 62.74,
+     "macd": 53.3296,
+     "macdSignal": 56.2612,
+     "macdHistogram": -2.9316,
+     "bollingerUpper": 1681.23,
+     "bollingerLower": 1549.62,
+     "bollingerPercentB": 0.7794,
+     "volumeRatio": 0.479,
+     "support": 1504.6,
+     "resistance": 1685.1,
+     "distanceToSupportPct": 8.93,
+     "distanceToResistancePct": 1.99,
+     "roc5": -0.019524,
+     "roc10": 0.007439,
+     "outlookLabel": "Bullish",
+     "outlookScore": 67,
+     "signalsAvailable": 3,
+     "lastBarDate": "2026-12-07"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "technical.c1",
+      "text": "Price (1652.2) is above the 50-period simple moving average (1466.89).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.currentPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.sma50"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "technical.c2",
+      "text": "RSI is 62.74, between 30 and 70.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.rsi"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c3",
+      "text": "MACD histogram is -2.9316 (MACD below its signal line), suggesting negative momentum.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macd"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdSignal"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.macdHistogram"
+       }
+      ],
+      "stance": "bearish"
+     },
+     {
+      "id": "technical.c4",
+      "text": "Price is inside the Bollinger Bands (%B 0.7794).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.bollingerPercentB"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c5",
+      "text": "Latest volume is below average (0.479x the 20-session average).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.volumeRatio"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c6",
+      "text": "20-session support is 1504.6 (8.93% below price) and resistance is 1685.1 (1.99% above).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.support"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.resistance"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "technical.c7",
+      "text": "Momentum: -1.95% over 5 sessions and 0.74% over 10 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc5"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.roc10"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "technical.c8",
+      "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookLabel"
+       },
+       {
+        "type": "metric",
+        "ref": "technical.metrics.outlookScore"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "ICICIBANK.NS",
+    "outlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "uncertainty": {
+     "conflictCount": null,
+     "dataCompleteness": 1,
+     "dataRecencyDays": 0,
+     "indicatorAgreement": 0.6667,
+     "missingIndicators": [],
+     "notes": "Components are reported separately. conflictCount is filled by the report pipeline (null when only the indicator outlook was computed).",
+     "warnings": []
+    },
+    "indicators": {
+     "asOf": null,
+     "barsUsed": 494,
+     "bollinger": {
+      "bandwidth": 0.0815,
+      "lower": 1549.62,
+      "middle": 1615.42,
+      "numStd": 2,
+      "percentB": 0.7794,
+      "period": 20,
+      "position": "inside bands",
+      "upper": 1681.23
+     },
+     "hv20": 0.320816,
+     "lastBarDate": "2026-12-07",
+     "macd": 53.3296,
+     "macdHistogram": -2.9316,
+     "macdMomentum": "Bearish",
+     "macdSignal": 56.2612,
+     "momentum": {
+      "roc10": 0.007439,
+      "roc5": -0.019524
+     },
+     "price": 1652.2,
+     "priceVsSma50": "above",
+     "rsi": 62.74,
+     "rsiSignal": "Neutral",
+     "sma50": 1466.89,
+     "stale": false,
+     "supportResistance": {
+      "distanceToResistancePct": 1.99,
+      "distanceToSupportPct": 8.93,
+      "method": "20-session rolling min(Low)/max(High); classic pivots from latest bar",
+      "pivot": {
+       "P": 1655.1,
+       "R1": 1665.1,
+       "S1": 1642.2
+      },
+      "resistance": 1685.1,
+      "support": 1504.6
+     },
+     "ticker": "ICICIBANK.NS",
+     "volume": {
+      "avg20": 17230957,
+      "latest": 8256192,
+      "ratio": 0.479,
+      "trend": "below average"
+     }
+    },
+    "stale": false,
+    "source": "analytics /outlook"
+   },
+   {
+    "agentName": "options",
+    "status": "completed",
+    "findings": [
+     "Spot (1652.2) is above the strike (1652): the call is in the money and the put is out of the money.",
+     "Modelled call price is 47.490902 and put price is 38.488731 (Black-Scholes, European; theoretical, not a market quote).",
+     "Call delta is 0.546336 and put delta is -0.453664: sensitivity of option price to a small move in the underlying.",
+     "Gamma is 0.00367936 per unit of spot and vega is 1.876914 per volatility point.",
+     "Theta is -0.863523 per calendar day for the call and -0.570899 for the put.",
+     "Across the 5 price scenarios the call price moves from 2.770195 to 177.191037 and the put price from 158.988019 to 2.968871.",
+     "Volatility used: 0.22736254 (annualized historical volatility); this is historical, not implied, volatility."
+    ],
+    "metrics": {
+     "spot": 1652.2,
+     "strike": 1652,
+     "callPrice": 47.490902,
+     "putPrice": 38.488731,
+     "callDelta": 0.546336,
+     "putDelta": -0.453664,
+     "gamma": 0.00367936,
+     "vega": 187.691355,
+     "vegaPerVolPoint": 1.876914,
+     "callThetaPerDay": -0.863523,
+     "putThetaPerDay": -0.570899,
+     "callRho": 70.287563,
+     "putRho": -64.769788,
+     "daysToExpiry": 30,
+     "volatility": 0.22736254,
+     "riskFreeRate": 0.065,
+     "dividendYield": 0,
+     "volatilitySource": "annualized historical volatility",
+     "scenarioCount": 5
+    },
+    "warnings": [
+     "Latest available closing price; not necessarily a live quote."
+    ],
+    "claims": [
+     {
+      "id": "options.c1",
+      "text": "Spot (1652.2) is above the strike (1652): the call is in the money and the put is out of the money.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.spot"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.strike"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c2",
+      "text": "Modelled call price is 47.490902 and put price is 38.488731 (Black-Scholes, European; theoretical, not a market quote).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callPrice"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putPrice"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c3",
+      "text": "Call delta is 0.546336 and put delta is -0.453664: sensitivity of option price to a small move in the underlying.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callDelta"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putDelta"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c4",
+      "text": "Gamma is 0.00367936 per unit of spot and vega is 1.876914 per volatility point.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.gamma"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.vegaPerVolPoint"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c5",
+      "text": "Theta is -0.863523 per calendar day for the call and -0.570899 for the put.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.callThetaPerDay"
+       },
+       {
+        "type": "metric",
+        "ref": "options.metrics.putThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "options.c6",
+      "text": "Across the 5 price scenarios the call price moves from 2.770195 to 177.191037 and the put price from 158.988019 to 2.968871.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.scenarioCount"
+       },
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "scenario",
+        "ref": "10"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "options.c7",
+      "text": "Volatility used: 0.22736254 (annualized historical volatility); this is historical, not implied, volatility.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "options.metrics.volatility"
+       }
+      ],
+      "stance": "neutral"
+     }
+    ],
+    "ticker": "ICICIBANK.NS",
+    "model": "Black-Scholes",
+    "exerciseStyle": "European",
+    "scenarios": [
+     {
+      "call": {
+       "delta": 0.06681,
+       "gamma": 0.00133631,
+       "price": 2.770195,
+       "rho": 7.937713,
+       "rho_per_rate_point": 0.079377,
+       "theta_per_day": -0.226432,
+       "vega": 55.21589,
+       "vega_per_vol_point": 0.552159
+      },
+      "put": {
+       "delta": -0.93319,
+       "gamma": 0.00133631,
+       "price": 158.988019,
+       "rho": -127.119639,
+       "rho_per_rate_point": -1.271196,
+       "theta_per_day": 0.066192,
+       "vega": 55.21589,
+       "vega_per_vol_point": 0.552159
+      },
+      "scenario_spot": 1486.98,
+      "stock_change_percent": -10
+     },
+     {
+      "call": {
+       "delta": 0.251268,
+       "gamma": 0.00311434,
+       "price": 14.874126,
+       "rho": 31.192895,
+       "rho_per_rate_point": 0.311929,
+       "theta_per_day": -0.610902,
+       "vega": 143.379179,
+       "vega_per_vol_point": 1.433792
+      },
+      "put": {
+       "delta": -0.748732,
+       "gamma": 0.00311434,
+       "price": 88.481952,
+       "rho": -103.864456,
+       "rho_per_rate_point": -1.038645,
+       "theta_per_day": -0.318278,
+       "vega": 143.379179,
+       "vega_per_vol_point": 1.433792
+      },
+      "scenario_spot": 1569.59,
+      "stock_change_percent": -5
+     },
+     {
+      "call": {
+       "delta": 0.546336,
+       "gamma": 0.00367936,
+       "price": 47.490902,
+       "rho": 70.287563,
+       "rho_per_rate_point": 0.702876,
+       "theta_per_day": -0.863523,
+       "vega": 187.691355,
+       "vega_per_vol_point": 1.876914
+      },
+      "put": {
+       "delta": -0.453664,
+       "gamma": 0.00367936,
+       "price": 38.488731,
+       "rho": -64.769788,
+       "rho_per_rate_point": -0.647698,
+       "theta_per_day": -0.570899,
+       "vega": 187.691355,
+       "vega_per_vol_point": 1.876914
+      },
+      "scenario_spot": 1652.2,
+      "stock_change_percent": 0
+     },
+     {
+      "call": {
+       "delta": 0.806459,
+       "gamma": 0.00242705,
+       "price": 104.100149,
+       "rho": 106.434522,
+       "rho_per_rate_point": 1.064345,
+       "theta_per_day": -0.747855,
+       "vega": 136.499301,
+       "vega_per_vol_point": 1.364993
+      },
+      "put": {
+       "delta": -0.193541,
+       "gamma": 0.00242705,
+       "price": 12.48798,
+       "rho": -28.62283,
+       "rho_per_rate_point": -0.286228,
+       "theta_per_day": -0.455231,
+       "vega": 136.499301,
+       "vega_per_vol_point": 1.364993
+      },
+      "scenario_spot": 1734.8099,
+      "stock_change_percent": 5
+     },
+     {
+      "call": {
+       "delta": 0.942787,
+       "gamma": 0.0009687,
+       "price": 177.191037,
+       "rho": 126.267019,
+       "rho_per_rate_point": 1.26267,
+       "theta_per_day": -0.500156,
+       "vega": 59.792724,
+       "vega_per_vol_point": 0.597927
+      },
+      "put": {
+       "delta": -0.057213,
+       "gamma": 0.0009687,
+       "price": 2.968871,
+       "rho": -8.790332,
+       "rho_per_rate_point": -0.087903,
+       "theta_per_day": -0.207531,
+       "vega": 59.792724,
+       "vega_per_vol_point": 0.597927
+      },
+      "scenario_spot": 1817.4199,
+      "stock_change_percent": 10
+     }
+    ],
+    "assumptions": {
+     "days_to_expiry": 30,
+     "dividend_yield": 0,
+     "risk_free_rate": 0.065,
+     "theta_convention": "per calendar day (annual theta / 365)",
+     "time_convention": "Time to expiry T = days/365 (calendar), volatility annualised with sqrt(252) (trading days). The mixed convention is intentional and documented, not an error.",
+     "time_to_expiry_years": 0.0821917808219178,
+     "volatility": 0.22736254,
+     "volatility_source": "annualized historical volatility",
+     "volatility_window_sessions": 126
+    },
+    "inputs": {
+     "lastBarDate": "2026-12-07",
+     "spot": 1652.2,
+     "strike": 1652
+    },
+    "call": {
+     "delta": 0.546336,
+     "gamma": 0.00367936,
+     "price": 47.490902,
+     "rho": 70.287563,
+     "rho_per_rate_point": 0.702876,
+     "theta_per_day": -0.863523,
+     "vega": 187.691355,
+     "vega_per_vol_point": 1.876914
+    },
+    "put": {
+     "delta": -0.453664,
+     "gamma": 0.00367936,
+     "price": 38.488731,
+     "rho": -64.769788,
+     "rho_per_rate_point": -0.647698,
+     "theta_per_day": -0.570899,
+     "vega": 187.691355,
+     "vega_per_vol_point": 1.876914
+    },
+    "stale": false,
+    "source": "analytics /options"
+   },
+   {
+    "agentName": "riskScenario",
+    "status": "completed",
+    "findings": [
+     "In the -10% scenario a long call changes by -44.7207 (-94.1669% of its 47.490902 modelled premium) and a long put by 120.4993 (313.0768%).",
+     "In the +10% scenario a long call changes by 129.7001 (273.1052%) and a long put by -35.5199 (-92.2864%).",
+     "Maximum premium loss across scenarios is -44.7207 for the call and -35.5199 for the put; a long option cannot lose more than its premium.",
+     "Breakeven at expiry: 1699.4909 for the call (2.8623% from spot) and 1613.5113 for the put (-2.3416% from spot).",
+     "Greeks exposure for quantity 1: call delta-equivalent 0.5463, put delta-equivalent -0.4537, theta -0.8635/day (call) and -0.5709/day (put)."
+    ],
+    "metrics": {
+     "quantity": 1,
+     "entryCallPremium": 47.490902,
+     "entryPutPremium": 38.488731,
+     "callPnlDown": -44.7207,
+     "callPnlDownPct": -94.1669,
+     "putPnlDown": 120.4993,
+     "putPnlDownPct": 313.0768,
+     "callPnlUp": 129.7001,
+     "callPnlUpPct": 273.1052,
+     "putPnlUp": -35.5199,
+     "putPnlUpPct": -92.2864,
+     "worstCallPnl": -44.7207,
+     "worstPutPnl": -35.5199,
+     "bestCallPnl": 129.7001,
+     "bestPutPnl": 120.4993,
+     "largestDownMovePct": -10,
+     "largestUpMovePct": 10,
+     "callBreakeven": 1699.4909,
+     "callBreakevenMovePct": 2.8623,
+     "putBreakeven": 1613.5113,
+     "putBreakevenMovePct": -2.3416,
+     "scenariosAnalyzed": 5,
+     "deltaEquivalentCall": 0.5463,
+     "deltaEquivalentPut": -0.4537,
+     "gamma": 0.0037,
+     "vegaPerVolPoint": 1.8769,
+     "callThetaPerDay": -0.8635,
+     "putThetaPerDay": -0.5709
+    },
+    "warnings": [
+     "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "Entry premium is the modelled base-case price, not a traded market premium."
+    ],
+    "claims": [
+     {
+      "id": "riskScenario.c1",
+      "text": "In the -10% scenario a long call changes by -44.7207 (-94.1669% of its 47.490902 modelled premium) and a long put by 120.4993 (313.0768%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "-10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlDown"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlDown"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c2",
+      "text": "In the +10% scenario a long call changes by 129.7001 (273.1052%) and a long put by -35.5199 (-92.2864%).",
+      "evidence": [
+       {
+        "type": "scenario",
+        "ref": "10"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callPnlUp"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putPnlUp"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c3",
+      "text": "Maximum premium loss across scenarios is -44.7207 for the call and -35.5199 for the put; a long option cannot lose more than its premium.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstCallPnl"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.worstPutPnl"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "riskScenario.c4",
+      "text": "Breakeven at expiry: 1699.4909 for the call (2.8623% from spot) and 1613.5113 for the put (-2.3416% from spot).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callBreakeven"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.putBreakeven"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "riskScenario.c5",
+      "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5463, put delta-equivalent -0.4537, theta -0.8635/day (call) and -0.5709/day (put).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentCall"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.deltaEquivalentPut"
+       },
+       {
+        "type": "metric",
+        "ref": "riskScenario.metrics.callThetaPerDay"
+       }
+      ],
+      "stance": "risk"
+     }
+    ],
+    "pnlTable": [
+     {
+      "changePct": -10,
+      "spot": 1486.98,
+      "callPnl": -44.7207,
+      "putPnl": 120.4993,
+      "callPnlPct": -94.1669,
+      "putPnlPct": 313.0768
+     },
+     {
+      "changePct": -5,
+      "spot": 1569.59,
+      "callPnl": -32.6168,
+      "putPnl": 49.9932,
+      "callPnlPct": -68.6801,
+      "putPnlPct": 129.8905
+     },
+     {
+      "changePct": 0,
+      "spot": 1652.2,
+      "callPnl": 0,
+      "putPnl": 0,
+      "callPnlPct": 0,
+      "putPnlPct": 0
+     },
+     {
+      "changePct": 5,
+      "spot": 1734.8099,
+      "callPnl": 56.6092,
+      "putPnl": -26.0008,
+      "callPnlPct": 119.2002,
+      "putPnlPct": -67.5542
+     },
+     {
+      "changePct": 10,
+      "spot": 1817.4199,
+      "callPnl": 129.7001,
+      "putPnl": -35.5199,
+      "callPnlPct": 273.1052,
+      "putPnlPct": -92.2864
+     }
+    ]
+   },
+   {
+    "agentName": "marketRisk",
+    "status": "completed",
+    "findings": [
+     "Beta versus ^NSEI over 60 sessions is 1.274767 with correlation 0.72491.",
+     "Over 20 sessions the stock returned 10.15% versus 5.64% for the benchmark (relative 4.50%).",
+     "Stock volatility is 28.05% annualised versus 15.95% for the benchmark (ratio 1.758517).",
+     "Stock and benchmark moved in the same direction over 20 sessions.",
+     "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic)."
+    ],
+    "metrics": {
+     "benchmark": "^NSEI",
+     "beta": 1.274767,
+     "correlation": 0.72491,
+     "stockVolatility": 0.280453,
+     "benchmarkVolatility": 0.159483,
+     "volatilityRatio": 1.758517,
+     "relative20d": 0.045037,
+     "relative60d": 0.067327,
+     "stockReturn20d": 0.101467,
+     "benchmarkReturn20d": 0.05643,
+     "direction20d": "agree",
+     "windowSessions": 60,
+     "benchmarkOutlookLabel": "Bullish",
+     "benchmarkOutlookScore": 67,
+     "benchmarkRsi": 64.77,
+     "benchmarkPriceVsSma50": "above"
+    },
+    "warnings": [],
+    "claims": [
+     {
+      "id": "marketRisk.c1",
+      "text": "Beta versus ^NSEI over 60 sessions is 1.274767 with correlation 0.72491.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.beta"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.correlation"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "marketRisk.c2",
+      "text": "Over 20 sessions the stock returned 10.15% versus 5.64% for the benchmark (relative 4.50%).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkReturn20d"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.relative20d"
+       }
+      ],
+      "stance": "bullish"
+     },
+     {
+      "id": "marketRisk.c3",
+      "text": "Stock volatility is 28.05% annualised versus 15.95% for the benchmark (ratio 1.758517).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.stockVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkVolatility"
+       },
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.volatilityRatio"
+       }
+      ],
+      "stance": "risk"
+     },
+     {
+      "id": "marketRisk.c4",
+      "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.direction20d"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "marketRisk.c5",
+      "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "marketRisk.metrics.benchmarkOutlookLabel"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "benchmarkTicker": "^NSEI",
+    "benchmarkOutlook": {
+     "detail": "Bullish indicator alignment.",
+     "label": "Bullish",
+     "score": 67,
+     "signals": [
+      {
+       "name": "price_vs_sma50",
+       "vote": "bullish"
+      },
+      {
+       "name": "rsi14",
+       "vote": "bullish"
+      },
+      {
+       "name": "macd",
+       "vote": "bearish"
+      }
+     ],
+     "signalsAvailable": 3,
+     "signalsExpected": 3,
+     "warnings": []
+    },
+    "stale": false,
+    "source": "analytics /marketrisk"
+   },
+   {
+    "agentName": "fundamental",
+    "status": "completed",
+    "findings": [
+     "Trailing P/E is 20.28982 and P/B is 3.036077: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+     "ROE is 14.9% and net margin is 24.3%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+     "Debt-to-equity is 0.571853: leverage is moderate (<0.5 low, >1.5 high).",
+     "Revenue growth is 9.1% and earnings growth is 6.2% year over year (latest vs prior annual statements).",
+     "Free cash flow trend over the last annual periods is falling."
+    ],
+    "metrics": {
+     "pe": 20.28982,
+     "pb": 3.036077,
+     "roe": 0.149308,
+     "debtToEquity": 0.571853,
+     "grossMargin": 0,
+     "operatingMargin": 0.29953,
+     "netMargin": 0.242641,
+     "revenueGrowth": 0.091307,
+     "earningsGrowth": 0.062288,
+     "fcfTrend": "falling",
+     "fundamentalStrength": "weak"
+    },
+    "warnings": [
+     "roce unavailable: needs EBIT, total assets and current liabilities",
+     "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting."
+    ],
+    "claims": [
+     {
+      "id": "fundamental.c1",
+      "text": "Trailing P/E is 20.28982 and P/B is 3.036077: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.pb"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c2",
+      "text": "ROE is 14.9% and net margin is 24.3%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.roe"
+       },
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.netMargin"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c3",
+      "text": "Debt-to-equity is 0.571853: leverage is moderate (<0.5 low, >1.5 high).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.debtToEquity"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c4",
+      "text": "Revenue growth is 9.1% and earnings growth is 6.2% year over year (latest vs prior annual statements).",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.revenueGrowth"
+       }
+      ],
+      "stance": "neutral"
+     },
+     {
+      "id": "fundamental.c5",
+      "text": "Free cash flow trend over the last annual periods is falling.",
+      "evidence": [
+       {
+        "type": "metric",
+        "ref": "fundamental.metrics.fcfTrend"
+       }
+      ],
+      "stance": "bearish"
+     }
+    ],
+    "ticker": "ICICIBANK.NS",
+    "assessment": {
+     "valuation": "moderate",
+     "profitability": "moderate",
+     "leverage": "moderate",
+     "growth": "moderate",
+     "overall": "weak"
+    },
+    "rules": {
+     "pe": {
+      "low": 15,
+      "high": 30
+     },
+     "pb": {
+      "low": 1.5,
+      "high": 4
+     },
+     "roe": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "roce": {
+      "weak": 0.08,
+      "strong": 0.15
+     },
+     "debtToEquity": {
+      "low": 0.5,
+      "high": 1.5
+     },
+     "netMargin": {
+      "weak": 0.05,
+      "strong": 0.15
+     },
+     "growth": {
+      "weak": 0,
+      "strong": 0.1
+     }
+    },
+    "source": "analytics /fundamentals"
+   },
+   {
+    "agentName": "news",
+    "status": "completed",
+    "findings": [
+     "other event (positive): \"ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank.\" (Kotak Neo, 2026-12-07)."
+    ],
+    "metrics": {
+     "articlesRetrieved": 10,
+     "eventsValidated": 1,
+     "eventsUnsupported": 0,
+     "positiveEvents": 1,
+     "negativeEvents": 0,
+     "neutralEvents": 0
+    },
+    "warnings": [
+     "Headline + snippet only; full article text is not retrieved."
+    ],
+    "claims": [
+     {
+      "id": "news.c1",
+      "text": "other event (positive): \"ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank.\" (Kotak Neo, 2026-12-07).",
+      "evidence": [
+       {
+        "type": "article",
+        "ref": "ICICIBANK.NS:1a495733071a113ccaa4"
+       }
+      ],
+      "stance": "bullish"
+     }
+    ],
+    "ticker": "ICICIBANK.NS",
+    "articles": [
+     {
+      "excerpt": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank. ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank    Kotak Neo",
+      "id": "ICICIBANK.NS:1a495733071a113ccaa4",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T09:57:14+00:00",
+      "published_ts": 1796637434,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "Kotak Neo",
+      "text": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank. ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank    Kotak Neo",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "exact",
+      "title": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9EVEFiNHFjNmY0S3UzWFFVYzFxSms3U3c3a0hGNHFtY09BQ0ZIb2M3bVRySUY1cDhUWTlvUXZfRDdPTWxOSUJvTjhKdGhNNEFveE8yMUNmZkV0dmJDWHh6LXVZOUszcl9xd2lPQWh4V2lReHEwUkZyZXVJSFB4aFNkQjlRQmxNQ3Z4UzRHOHBoQ1RCMjRYaFVuTkZodjZTczd1b192eHFHR3Bxd1pRTC11TDFzZmllZGNkRFA0TTdBV0M3ZWtiU1IybEJtb0Q3eVlyUTNB?oc=5"
+     },
+     {
+      "excerpt": "​ICICI, HDFC Bank, Alkem, Dr Reddy's: Banks, NBFCs, pharma & brokerage scorecards post Q2 & top stock picks. ​ICICI, HDFC Bank, Alkem, Dr Reddy's: Banks, NBFCs, pharma & brokerage scorecards post Q2 & top stock picks    The Economic Times",
+      "id": "ICICIBANK.NS:ff4709035dae631a7c04",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-07T05:09:03+00:00",
+      "published_ts": 1796620143,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "The Economic Times",
+      "text": "​ICICI, HDFC Bank, Alkem, Dr Reddy's: Banks, NBFCs, pharma & brokerage scorecards post Q2 & top stock picks. ​ICICI, HDFC Bank, Alkem, Dr Reddy's: Banks, NBFCs, pharma & brokerage scorecards post Q2 & top stock picks    The Economic Times",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "exact",
+      "title": "​ICICI, HDFC Bank, Alkem, Dr Reddy's: Banks, NBFCs, pharma & brokerage scorecards post Q2 & top stock picks",
+      "url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxQWjBGWnp5R0dvSVc0Z2FBTUNxQkswTDdpenI0RklMS1ByMUxfSU14WTJPWFRNR3p0VVRxRU5GWFhzTE1NUWxNNGFCSk9scVQzaDI4VHFzdWJzcldvNU44Z1dNcndkajBkMzlaOEJabnN6M3JTQm8xQzk1YnJPZjdEaEZXM3JKbW01VzFNbEdRUXN0RmFxb0dYMldVa3JBTnNzS2h1YVIyMnZTem9MNk9RN21VQ3plWjduY1c2SHNobTI5OTlzdmdqUFlkVU9sVzBmclJrVDNCcE51UXd0RUY1TXBaTW1rUGItWDc2SEtBMzJ5WmlWc3R6YjVCQVdlZUhfV1BPbWZSbWctNVdkSHFIeU5MTHhDbDBfTTZlTnZmRlotUEpnVEZLS3VhSlRKZjY5NHZSUnB3QkVwYmhRUG56amEtSEhIMWtQUUJza2VZUkVUQQ?oc=5"
+     },
+     {
+      "excerpt": "ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart. ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart    Upstox",
+      "id": "ICICIBANK.NS:2ed25f46111c8622f7dd",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-06T06:39:37+00:00",
+      "published_ts": 1796539177,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "Upstox",
+      "text": "ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart. ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart    Upstox",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "exact",
+      "title": "ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZWlLb1o0emplRlRyWWY3MnhuaG1TMzVobHB2ZVk4NGc5aTFkb3FrX2Q4ZjZaanV6V2oySlFPTlZZa05qUnNicW9pNktGdnlxU1BvalA3VjJVUlBqaUtSSmdaMA?oc=5"
+     },
+     {
+      "excerpt": "ICICI Bank Limited (IBN) Stock Price, News, Quote & History. ICICI Bank Limited (IBN) Stock Price, News, Quote & History    Yahoo! Finance Canada",
+      "id": "ICICIBANK.NS:8706d0f438a667250be5",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T09:43:48+00:00",
+      "published_ts": 1796463828,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "Yahoo! Finance Canada",
+      "text": "ICICI Bank Limited (IBN) Stock Price, News, Quote & History. ICICI Bank Limited (IBN) Stock Price, News, Quote & History    Yahoo! Finance Canada",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "exact",
+      "title": "ICICI Bank Limited (IBN) Stock Price, News, Quote & History",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8yYTd5anN5bjFIWTZrZU1LQmFCbHZ6MlNOeWl6SUwycGFLOVF2N0RldWNDd0tra1JyTHljSTAwdnl1cE9YY3lhN25nUGVtcnpf?oc=5"
+     },
+     {
+      "excerpt": "ICICI Bank Limited (IBN) stock price, news, quote and history. ICICI Bank Limited (IBN) stock price, news, quote and history    Yahoo Finance Singapore",
+      "id": "ICICIBANK.NS:c777aa97d6f5c9b5ccb3",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-05T01:47:16+00:00",
+      "published_ts": 1796435236,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "Yahoo Finance Singapore",
+      "text": "ICICI Bank Limited (IBN) stock price, news, quote and history. ICICI Bank Limited (IBN) stock price, news, quote and history    Yahoo Finance Singapore",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "exact",
+      "title": "ICICI Bank Limited (IBN) stock price, news, quote and history",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1YNk1PczRZNVVwTC1Db0R2ckYtMllKMVNKMGhRNEI4Uk9EVlB1Z2hfeHVmVmQzamlSWFNTcVJEMV9Cb1A2dnFwSHh1ZnJMYUND?oc=5"
+     },
+     {
+      "excerpt": "Brokerage Charges - Equity Pricing Plan Overview. Brokerage Charges - Equity Pricing Plan Overview    ICICI Direct",
+      "id": "ICICIBANK.NS:bdfcbfb93e26198c7936",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "published_ts": 1796428799,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "ICICI Direct",
+      "text": "Brokerage Charges - Equity Pricing Plan Overview. Brokerage Charges - Equity Pricing Plan Overview    ICICI Direct",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "day",
+      "title": "Brokerage Charges - Equity Pricing Plan Overview",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9QMzZncnc2R2Q5aGNOZWZlYnllMEJEaHBZTmxhUGMxWXp3R3o0LTdTbThfSndyY3hLZUNRSGJIYy1nRC1WQmk1QU83S2pPZw?oc=5"
+     },
+     {
+      "excerpt": "iLearn - Learn About Share Market Online. iLearn - Learn About Share Market Online    ICICI Direct",
+      "id": "ICICIBANK.NS:c94ac9c453ef38d52b99",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "published_ts": 1796428799,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "ICICI Direct",
+      "text": "iLearn - Learn About Share Market Online. iLearn - Learn About Share Market Online    ICICI Direct",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "day",
+      "title": "iLearn - Learn About Share Market Online",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE0zaTEwQ2pxTnpnZTV4Rmo4cWo0dUdmb0RoU28xOUxWdzAwZ1d2MTh2bHJzaWp3VEM5MmxyanN2eWFxNDVIeDhuTWRB?oc=5"
+     },
+     {
+      "excerpt": "ICICI Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date. ICICI Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date    Kotak Neo",
+      "id": "ICICIBANK.NS:96f998ceaae1204c1bbd",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "published_ts": 1796428799,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "Kotak Neo",
+      "text": "ICICI Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date. ICICI Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date    Kotak Neo",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "day",
+      "title": "ICICI Bank Stock Splits: Check Stock Splits History, Ratio, Face Value & Split Date",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5tdDlkdzAxWlNUWjJ3N3ZCTFBJMEpoUHd2X2c4d3I4QXZUYXhoZkFMX3ZXT0RBVkdKYlBENmdXUXJReHFJZWZXNFFqWnY1M1I5S3Fqck5NSzQ2MXlnSWhxX09abXYwSk81Y0RlcWFRdkVFLTRRVlpV?oc=5"
+     },
+     {
+      "excerpt": "ICICI 3 in 1 Account: Manage Banking, Investment and Trading Together. ICICI 3 in 1 Account: Manage Banking, Investment and Trading Together    ICICI Direct",
+      "id": "ICICIBANK.NS:9505f45927148671db36",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "published_ts": 1796428799,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "ICICI Direct",
+      "text": "ICICI 3 in 1 Account: Manage Banking, Investment and Trading Together. ICICI 3 in 1 Account: Manage Banking, Investment and Trading Together    ICICI Direct",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "day",
+      "title": "ICICI 3 in 1 Account: Manage Banking, Investment and Trading Together",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5Ub201ZXRjYmJ5RHNVenNyQ3ZPbjVsMDBfZmtuMEFLYUJBaDYybEpUZG5Jd1dCVEdsYU4zZU1mVkhIVE1nRlloQVl1dE1xbDk3S0hZaA?oc=5"
+     },
+     {
+      "excerpt": "Stock Research, Market Insights & Trading Ideas. Stock Research, Market Insights & Trading Ideas    ICICI Direct",
+      "id": "ICICIBANK.NS:afaf297e1baa2081cc09",
+      "provider": "google_news_rss",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "published_ts": 1796428799,
+      "retrieved_at": "2026-12-07T12:42:02.049027+00:00",
+      "source": "ICICI Direct",
+      "text": "Stock Research, Market Insights & Trading Ideas. Stock Research, Market Insights & Trading Ideas    ICICI Direct",
+      "ticker": "ICICIBANK.NS",
+      "time_precision": "day",
+      "title": "Stock Research, Market Insights & Trading Ideas",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBVdFNUWGxZeWM1RnN3ODN2WGh6Vi1JNlBkWm9YUzd3aXZvdTFRNnZDM1RGSlQ5S1Mwd1ZPX2VBekVQOWp1WkkzRHN6Um4?oc=5"
+     }
+    ],
+    "events": [
+     {
+      "article_id": "ICICIBANK.NS:1a495733071a113ccaa4",
+      "event_type": "other",
+      "sentiment": "positive",
+      "excerpt": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank.",
+      "reviewStatus": "auto_verified",
+      "reason": null,
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9EVEFiNHFjNmY0S3UzWFFVYzFxSms3U3c3a0hGNHFtY09BQ0ZIb2M3bVRySUY1cDhUWTlvUXZfRDdPTWxOSUJvTjhKdGhNNEFveE8yMUNmZkV0dmJDWHh6LXVZOUszcl9xd2lPQWh4V2lReHEwUkZyZXVJSFB4aFNkQjlRQmxNQ3Z4UzRHOHBoQ1RCMjRYaFVuTkZodjZTczd1b192eHFHR3Bxd1pRTC11TDFzZmllZGNkRFA0TTdBV0M3ZWtiU1IybEJtb0Q3eVlyUTNB?oc=5",
+      "source": "Kotak Neo",
+      "publishedAt": "2026-12-07T09:57:14+00:00",
+      "title": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank"
+     }
+    ],
+    "llmMeta": [
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1208,
+      "tokens": {
+       "input": 1025,
+       "output": 97
+      },
+      "estimatedCost": null,
+      "cached": false,
+      "attempts": 1,
+      "inputHash": "93751f5172ae9369"
+     },
+     {
+      "name": "event_extraction",
+      "model": "gemini-3.5-flash-lite",
+      "promptVersion": "events-v1.0",
+      "latencyMs": 1048,
+      "tokens": {
+       "input": 389,
+       "output": 9
+      },
+      "estimatedCost": null,
+      "cached": false,
+      "attempts": 1,
+      "inputHash": "22bc06a863694f3c"
+     }
+    ],
+    "source": "analytics /news + event extraction"
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "bullish_trend_vs_high_volatility",
+    "severity": "medium",
+    "agents": [
+     "technical",
+     "marketRisk"
+    ],
+    "description": "Technical outlook is Bullish but realised volatility is elevated (stock 0.280453, ratio to benchmark 1.758517).",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel"
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockVolatility"
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.volatilityRatio"
+     }
+    ],
+    "claimIds": [
+     "marketRisk.c3"
+    ]
+   },
+   {
+    "id": "bullish_trend_vs_large_downside_premium_risk",
+    "severity": "medium",
+    "agents": [
+     "technical",
+     "riskScenario"
+    ],
+    "description": "Technical outlook is Bullish but a long call loses 94.1669% of its modelled premium in the -10% scenario.",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel"
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDownPct"
+     }
+    ],
+    "claimIds": [
+     "riskScenario.c1",
+     "riskScenario.c3",
+     "riskScenario.c5"
+    ]
+   },
+   {
+    "id": "fundamentals_weak_vs_technicals_strong",
+    "severity": "medium",
+    "agents": [
+     "technical",
+     "fundamental"
+    ],
+    "description": "Technical outlook is Bullish while fundamental rule checks lean weak.",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel"
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.fundamentalStrength"
+     }
+    ],
+    "claimIds": [
+     "fundamental.c5"
+    ]
+   }
+  ],
+  "synthesis": {
+   "mode": "fallback",
+   "fallbackReason": "AI service did not respond in time; rule-based summary shown.",
+   "promptVersion": "synthesis-v1.0",
+   "model": "gemini-3.5-flash-lite",
+   "attempts": 2,
+   "attemptsLog": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "error": "AI service unavailable; rule-based summary shown."
+    },
+    {
+     "attempt": 2,
+     "ok": false,
+     "error": "AI service did not respond in time; rule-based summary shown."
+    }
+   ],
+   "overall": {
+    "text": "Indicator outlook is Bullish with alignment score 67/100 (a heuristic, not a probability); 6 of 6 agents produced usable output and 3 conflict(s) were detected.",
+    "claimIds": [
+     "technical.c8"
+    ]
+   },
+   "supporting": [
+    {
+     "text": "Price (1652.2) is above the 50-period simple moving average (1466.89).",
+     "claimIds": [
+      "technical.c1"
+     ]
+    },
+    {
+     "text": "Momentum: -1.95% over 5 sessions and 0.74% over 10 sessions.",
+     "claimIds": [
+      "technical.c7"
+     ]
+    },
+    {
+     "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+     "claimIds": [
+      "technical.c8"
+     ]
+    },
+    {
+     "text": "Over 20 sessions the stock returned 10.15% versus 5.64% for the benchmark (relative 4.50%).",
+     "claimIds": [
+      "marketRisk.c2"
+     ]
+    },
+    {
+     "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+     "claimIds": [
+      "marketRisk.c5"
+     ]
+    },
+    {
+     "text": "other event (positive): \"ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank.\" (Kotak Neo, 2026-12-07).",
+     "claimIds": [
+      "news.c1"
+     ]
+    }
+   ],
+   "opposing": [
+    {
+     "text": "MACD histogram is -2.9316 (MACD below its signal line), suggesting negative momentum.",
+     "claimIds": [
+      "technical.c3"
+     ]
+    },
+    {
+     "text": "Theta is -0.863523 per calendar day for the call and -0.570899 for the put.",
+     "claimIds": [
+      "options.c5"
+     ]
+    },
+    {
+     "text": "In the -10% scenario a long call changes by -44.7207 (-94.1669% of its 47.490902 modelled premium) and a long put by 120.4993 (313.0768%).",
+     "claimIds": [
+      "riskScenario.c1"
+     ]
+    },
+    {
+     "text": "Maximum premium loss across scenarios is -44.7207 for the call and -35.5199 for the put; a long option cannot lose more than its premium.",
+     "claimIds": [
+      "riskScenario.c3"
+     ]
+    },
+    {
+     "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5463, put delta-equivalent -0.4537, theta -0.8635/day (call) and -0.5709/day (put).",
+     "claimIds": [
+      "riskScenario.c5"
+     ]
+    },
+    {
+     "text": "Beta versus ^NSEI over 60 sessions is 1.274767 with correlation 0.72491.",
+     "claimIds": [
+      "marketRisk.c1"
+     ]
+    }
+   ],
+   "conflicts": [
+    {
+     "text": "Technical outlook is Bullish but realised volatility is elevated (stock 0.280453, ratio to benchmark 1.758517).",
+     "claimIds": [
+      "bullish_trend_vs_high_volatility"
+     ],
+     "conflictId": "bullish_trend_vs_high_volatility"
+    },
+    {
+     "text": "Technical outlook is Bullish but a long call loses 94.1669% of its modelled premium in the -10% scenario.",
+     "claimIds": [
+      "bullish_trend_vs_large_downside_premium_risk"
+     ],
+     "conflictId": "bullish_trend_vs_large_downside_premium_risk"
+    },
+    {
+     "text": "Technical outlook is Bullish while fundamental rule checks lean weak.",
+     "claimIds": [
+      "fundamentals_weak_vs_technicals_strong"
+     ],
+     "conflictId": "fundamentals_weak_vs_technicals_strong"
+    }
+   ],
+   "limitations": [
+    {
+     "text": "Latest available closing price; not necessarily a live quote.",
+     "claimIds": [
+      "w.options.1"
+     ]
+    },
+    {
+     "text": "Theoretical Black-Scholes revaluation under instantaneous price shocks; not predictions and not actual portfolio P&L.",
+     "claimIds": [
+      "w.riskScenario.1"
+     ]
+    },
+    {
+     "text": "Entry premium is the modelled base-case price, not a traded market premium.",
+     "claimIds": [
+      "w.riskScenario.2"
+     ]
+    },
+    {
+     "text": "roce unavailable: needs EBIT, total assets and current liabilities",
+     "claimIds": [
+      "w.fundamental.1"
+     ]
+    },
+    {
+     "text": "Fundamentals are the latest snapshot available from yfinance, not point-in-time data. Do not use them for historical backtesting.",
+     "claimIds": [
+      "w.fundamental.2"
+     ]
+    }
+   ],
+   "checks": {
+    "fidelity": {
+     "ok": true,
+     "unsupported": []
+    },
+    "claimIds": {
+     "ok": true,
+     "invalid": [],
+     "uncited": []
+    },
+    "ok": true
+   },
+   "llmMeta": []
+  },
+  "uncertainty": {
+   "conflictCount": 3,
+   "dataCompleteness": 1,
+   "dataRecencyDays": 0,
+   "indicatorAgreement": 0.6667,
+   "missingIndicators": [],
+   "notes": "Components are separate by design; no blended confidence number is produced.",
+   "warnings": [],
+   "agentCoverage": {
+    "completed": 6,
+    "total": 6,
+    "notCompleted": []
+   },
+   "newsRecencyDays": 0
+  },
+  "evidence": [
+   {
+    "claimId": "technical.c1",
+    "agent": "technical",
+    "text": "Price (1652.2) is above the 50-period simple moving average (1466.89).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.currentPrice",
+      "value": 1652.2
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.sma50",
+      "value": 1466.89
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c2",
+    "agent": "technical",
+    "text": "RSI is 62.74, between 30 and 70.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.rsi",
+      "value": 62.74
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c3",
+    "agent": "technical",
+    "text": "MACD histogram is -2.9316 (MACD below its signal line), suggesting negative momentum.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macd",
+      "value": 53.3296
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdSignal",
+      "value": 56.2612
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.macdHistogram",
+      "value": -2.9316
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c4",
+    "agent": "technical",
+    "text": "Price is inside the Bollinger Bands (%B 0.7794).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.bollingerPercentB",
+      "value": 0.7794
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c5",
+    "agent": "technical",
+    "text": "Latest volume is below average (0.479x the 20-session average).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.volumeRatio",
+      "value": 0.479
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c6",
+    "agent": "technical",
+    "text": "20-session support is 1504.6 (8.93% below price) and resistance is 1685.1 (1.99% above).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.support",
+      "value": 1504.6
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.resistance",
+      "value": 1685.1
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c7",
+    "agent": "technical",
+    "text": "Momentum: -1.95% over 5 sessions and 0.74% over 10 sessions.",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc5",
+      "value": -0.019524
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.roc10",
+      "value": 0.007439
+     }
+    ]
+   },
+   {
+    "claimId": "technical.c8",
+    "agent": "technical",
+    "text": "Indicator outlook: Bullish, alignment score 67/100 (a heuristic, not a probability).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookLabel",
+      "value": "Bullish"
+     },
+     {
+      "type": "metric",
+      "ref": "technical.metrics.outlookScore",
+      "value": 67
+     }
+    ]
+   },
+   {
+    "claimId": "options.c1",
+    "agent": "options",
+    "text": "Spot (1652.2) is above the strike (1652): the call is in the money and the put is out of the money.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.spot",
+      "value": 1652.2
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.strike",
+      "value": 1652
+     }
+    ]
+   },
+   {
+    "claimId": "options.c2",
+    "agent": "options",
+    "text": "Modelled call price is 47.490902 and put price is 38.488731 (Black-Scholes, European; theoretical, not a market quote).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callPrice",
+      "value": 47.490902
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putPrice",
+      "value": 38.488731
+     }
+    ]
+   },
+   {
+    "claimId": "options.c3",
+    "agent": "options",
+    "text": "Call delta is 0.546336 and put delta is -0.453664: sensitivity of option price to a small move in the underlying.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callDelta",
+      "value": 0.546336
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putDelta",
+      "value": -0.453664
+     }
+    ]
+   },
+   {
+    "claimId": "options.c4",
+    "agent": "options",
+    "text": "Gamma is 0.00367936 per unit of spot and vega is 1.876914 per volatility point.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.gamma",
+      "value": 0.00367936
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.vegaPerVolPoint",
+      "value": 1.876914
+     }
+    ]
+   },
+   {
+    "claimId": "options.c5",
+    "agent": "options",
+    "text": "Theta is -0.863523 per calendar day for the call and -0.570899 for the put.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.callThetaPerDay",
+      "value": -0.863523
+     },
+     {
+      "type": "metric",
+      "ref": "options.metrics.putThetaPerDay",
+      "value": -0.570899
+     }
+    ]
+   },
+   {
+    "claimId": "options.c6",
+    "agent": "options",
+    "text": "Across the 5 price scenarios the call price moves from 2.770195 to 177.191037 and the put price from 158.988019 to 2.968871.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.scenarioCount",
+      "value": 5
+     },
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1486.98,
+       "callPnl": -44.7207,
+       "putPnl": 120.4993,
+       "callPnlPct": -94.1669,
+       "putPnlPct": 313.0768
+      }
+     },
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 1817.4199,
+       "callPnl": 129.7001,
+       "putPnl": -35.5199,
+       "callPnlPct": 273.1052,
+       "putPnlPct": -92.2864
+      }
+     }
+    ]
+   },
+   {
+    "claimId": "options.c7",
+    "agent": "options",
+    "text": "Volatility used: 0.22736254 (annualized historical volatility); this is historical, not implied, volatility.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "options.metrics.volatility",
+      "value": 0.22736254
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c1",
+    "agent": "riskScenario",
+    "text": "In the -10% scenario a long call changes by -44.7207 (-94.1669% of its 47.490902 modelled premium) and a long put by 120.4993 (313.0768%).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "-10",
+      "value": {
+       "changePct": -10,
+       "spot": 1486.98,
+       "callPnl": -44.7207,
+       "putPnl": 120.4993,
+       "callPnlPct": -94.1669,
+       "putPnlPct": 313.0768
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlDown",
+      "value": -44.7207
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlDown",
+      "value": 120.4993
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c2",
+    "agent": "riskScenario",
+    "text": "In the +10% scenario a long call changes by 129.7001 (273.1052%) and a long put by -35.5199 (-92.2864%).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "scenario",
+      "ref": "10",
+      "value": {
+       "changePct": 10,
+       "spot": 1817.4199,
+       "callPnl": 129.7001,
+       "putPnl": -35.5199,
+       "callPnlPct": 273.1052,
+       "putPnlPct": -92.2864
+      }
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callPnlUp",
+      "value": 129.7001
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putPnlUp",
+      "value": -35.5199
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c3",
+    "agent": "riskScenario",
+    "text": "Maximum premium loss across scenarios is -44.7207 for the call and -35.5199 for the put; a long option cannot lose more than its premium.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstCallPnl",
+      "value": -44.7207
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.worstPutPnl",
+      "value": -35.5199
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c4",
+    "agent": "riskScenario",
+    "text": "Breakeven at expiry: 1699.4909 for the call (2.8623% from spot) and 1613.5113 for the put (-2.3416% from spot).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callBreakeven",
+      "value": 1699.4909
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.putBreakeven",
+      "value": 1613.5113
+     }
+    ]
+   },
+   {
+    "claimId": "riskScenario.c5",
+    "agent": "riskScenario",
+    "text": "Greeks exposure for quantity 1: call delta-equivalent 0.5463, put delta-equivalent -0.4537, theta -0.8635/day (call) and -0.5709/day (put).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentCall",
+      "value": 0.5463
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.deltaEquivalentPut",
+      "value": -0.4537
+     },
+     {
+      "type": "metric",
+      "ref": "riskScenario.metrics.callThetaPerDay",
+      "value": -0.8635
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c1",
+    "agent": "marketRisk",
+    "text": "Beta versus ^NSEI over 60 sessions is 1.274767 with correlation 0.72491.",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.beta",
+      "value": 1.274767
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.correlation",
+      "value": 0.72491
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c2",
+    "agent": "marketRisk",
+    "text": "Over 20 sessions the stock returned 10.15% versus 5.64% for the benchmark (relative 4.50%).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockReturn20d",
+      "value": 0.101467
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkReturn20d",
+      "value": 0.05643
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.relative20d",
+      "value": 0.045037
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c3",
+    "agent": "marketRisk",
+    "text": "Stock volatility is 28.05% annualised versus 15.95% for the benchmark (ratio 1.758517).",
+    "stance": "risk",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.stockVolatility",
+      "value": 0.280453
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkVolatility",
+      "value": 0.159483
+     },
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.volatilityRatio",
+      "value": 1.758517
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c4",
+    "agent": "marketRisk",
+    "text": "Stock and benchmark moved in the same direction over 20 sessions.",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.direction20d",
+      "value": "agree"
+     }
+    ]
+   },
+   {
+    "claimId": "marketRisk.c5",
+    "agent": "marketRisk",
+    "text": "Benchmark indicator outlook is Bullish (alignment 67/100, heuristic).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "marketRisk.metrics.benchmarkOutlookLabel",
+      "value": "Bullish"
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c1",
+    "agent": "fundamental",
+    "text": "Trailing P/E is 20.28982 and P/B is 3.036077: valuation looks moderate on generic thresholds (<15 low, >30 high; not sector-adjusted).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pe",
+      "value": 20.28982
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.pb",
+      "value": 3.036077
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c2",
+    "agent": "fundamental",
+    "text": "ROE is 14.9% and net margin is 24.3%: profitability is moderate on generic thresholds (<8% weak, >=15% strong).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.roe",
+      "value": 0.149308
+     },
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.netMargin",
+      "value": 0.242641
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c3",
+    "agent": "fundamental",
+    "text": "Debt-to-equity is 0.571853: leverage is moderate (<0.5 low, >1.5 high).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.debtToEquity",
+      "value": 0.571853
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c4",
+    "agent": "fundamental",
+    "text": "Revenue growth is 9.1% and earnings growth is 6.2% year over year (latest vs prior annual statements).",
+    "stance": "neutral",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.revenueGrowth",
+      "value": 0.091307
+     }
+    ]
+   },
+   {
+    "claimId": "fundamental.c5",
+    "agent": "fundamental",
+    "text": "Free cash flow trend over the last annual periods is falling.",
+    "stance": "bearish",
+    "evidence": [
+     {
+      "type": "metric",
+      "ref": "fundamental.metrics.fcfTrend",
+      "value": "falling"
+     }
+    ]
+   },
+   {
+    "claimId": "news.c1",
+    "agent": "news",
+    "text": "other event (positive): \"ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank.\" (Kotak Neo, 2026-12-07).",
+    "stance": "bullish",
+    "evidence": [
+     {
+      "type": "article",
+      "ref": "ICICIBANK.NS:1a495733071a113ccaa4",
+      "value": {
+       "title": "ICICI Bank Shares Rank Among Top 10 MSCI Emerging Markets Index Constituents Alongside HDFC Bank",
+       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOE9EVEFiNHFjNmY0S3UzWFFVYzFxSms3U3c3a0hGNHFtY09BQ0ZIb2M3bVRySUY1cDhUWTlvUXZfRDdPTWxOSUJvTjhKdGhNNEFveE8yMUNmZkV0dmJDWHh6LXVZOUszcl9xd2lPQWh4V2lReHEwUkZyZXVJSFB4aFNkQjlRQmxNQ3Z4UzRHOHBoQ1RCMjRYaFVuTkZodjZTczd1b192eHFHR3Bxd1pRTC11TDFzZmllZGNkRFA0TTdBV0M3ZWtiU1IybEJtb0Q3eVlyUTNB?oc=5",
+       "source": "Kotak Neo",
+       "publishedAt": "2026-12-07T09:57:14+00:00"
+      }
+     }
+    ]
+   }
+  ],
+  "meta": {
+   "modelVersion": "gemini-3.5-flash-lite",
+   "promptVersion": {
+    "synthesis": "synthesis-v1.0",
+    "events": "events-v1.0"
+   },
+   "latencyMs": 25012,
+   "mode": "fallback",
+   "generatedAt": "2026-12-07T12:42:27.111Z",
+   "stale": false,
+   "debug": [
+    {
+     "where": "synthesis attempt 1",
+     "kind": "other",
+     "raw": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+    },
+    {
+     "where": "synthesis attempt 2",
+     "kind": "timeout",
+     "raw": "LLM time budget of 25000 ms for this report is spent."
+    }
+   ]
+  }
+ },
+ "runs": [
+  {
+   "system_id": "S0",
+   "prompt_version": null,
+   "model_version": "rule-based",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.320816,
+    "alignment_score": 67
+   },
+   "probabilities": null,
+   "risk_flags": [],
+   "evidence_references": [],
+   "latency_ms": 0,
+   "estimated_cost": 0,
+   "tokens": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S1",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.280453,
+    "reasoning": "The technical outlook indicates a bullish score of 67 with price trading above the sma50 of 1466.89 and rsi at 62.74. The stock volatility is 0.280453, while hv20 is 0.320816, exceeding the hv20_threshold of 0.22695825. These metrics suggest a moderately positive directional bias accompanied by elevated historical volatility."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.25,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.8
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [],
+   "tokens": {
+    "input": 2869,
+    "output": 213
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1577,
+   "input_data_hash": "68a96fa462025c997c04223f9748b7dd",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S2",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Neutral",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.320816,
+    "reasoning": "Technical indicator alignment is bullish with price above sma50, though MACD momentum remains bearish and recent price performance shows mixed signals. The 20-session annualised historical volatility stands at 0.320816, which is above the threshold of 0.22695825. Probabilities reflect mixed signals while accounting for elevated volatility."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.15,
+     "Neutral": 0.4
+    },
+    "high_risk": 0.65
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [],
+   "tokens": {
+    "input": 3642,
+    "output": 186
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": null,
+   "latency_ms": 1662,
+   "input_data_hash": "07f44929e333024cde2a327ccbbb94cc",
+   "agents_used": null,
+   "repeat": 0
+  },
+  {
+   "system_id": "S3",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.320816,
+    "reasoning": "The technical outlook is Bullish with price (1652.2) above the 50-period simple moving average (1466.89), supported by a 10.15% return over 20 sessions compared to 5.64% for the benchmark. However, historical volatility (0.320816) exceeds the 75th-percentile threshold (0.22695825), reflecting elevated risk and conflicting negative momentum indicators such as MACD histogram (-2.9316)."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.2,
+     "Neutral": 0.35
+    },
+    "high_risk": 0.8
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "marketRisk.c2",
+    "marketRisk.c3"
+   ],
+   "tokens": {
+    "input": 3586,
+    "output": 266
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1405,
+   "input_data_hash": "b2e10ff4b1fbe3ad3c4a461044ad19fb",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S3-nf",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.280453,
+    "reasoning": "The technical outlook is Bullish with price above the 50-period simple moving average and positive relative return over the last 20 sessions. However, the market risk shows elevated stock volatility at 0.280453 compared to the benchmark, and historical volatility hv20 of 0.320816 exceeds its threshold. These mixed signals indicate a moderate probability of strong moves or elevated risk."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.5,
+     "Bearish": 0.2,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.8
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "marketRisk.c2",
+    "marketRisk.c3",
+    "news.c1"
+   ],
+   "tokens": {
+    "input": 3121,
+    "output": 231
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1492,
+   "input_data_hash": "b3b08d54073a0891edb8fc6682069d5a",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-A",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.280453,
+    "reasoning": "Technical indicators and recent relative performance support a bullish outlook, with price (1652.2) above the 50-period simple moving average (1466.89) and a 20-session return of 10.15% versus 5.64% for the benchmark. However, conflicting signals include a falling free cash flow trend, negative MACD momentum (-2.9316), and elevated stock volatility of 0.280453 relative to the benchmark's 0.159483."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.2,
+     "Neutral": 0.35
+    },
+    "high_risk": 0.75
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c3",
+    "marketRisk.c2",
+    "marketRisk.c3",
+    "fundamental.c5"
+   ],
+   "tokens": {
+    "input": 3453,
+    "output": 276
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1392,
+   "input_data_hash": "ff1a6ab7a36c9045ec7c2616a8c39e87",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-B-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.22736254,
+    "reasoning": "The technical outlook is Bullish with an alignment score of 67 out of 100, while fundamental rule checks lean weak. The 20-session annualised historical volatility is 0.320816, which exceeds the threshold of 0.22695825. Conflicting signals between technical strength and fundamental weakness keep probabilities spread out."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.25,
+     "Neutral": 0.3
+    },
+    "high_risk": 0.85
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c8",
+    "fundamental.c5"
+   ],
+   "tokens": {
+    "input": 3122,
+    "output": 219
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 2330,
+   "input_data_hash": "cbc94b5bf110f728a327c8e788c5885c",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  },
+  {
+   "system_id": "S4-C-fwd",
+   "prompt_version": "classify-v1.0",
+   "model_version": "gemini-3.5-flash-lite",
+   "error": null,
+   "invalid": false,
+   "prediction": {
+    "direction": "Bullish",
+    "high_risk": true,
+    "predicted_volatility_5d": 0.320816,
+    "reasoning": "Price (1652.2) remains above the 50-period simple moving average (1466.89), and the indicator outlook is Bullish with an alignment score of 67/100. Furthermore, the 20-session return of 10.15% outperforms the benchmark's 5.64%. Historical volatility hv20 of 0.320816 exceeds its threshold of 0.22695825, signaling elevated volatility."
+   },
+   "probabilities": {
+    "direction": {
+     "Bullish": 0.45,
+     "Bearish": 0.2,
+     "Neutral": 0.35
+    },
+    "high_risk": 0.8
+   },
+   "risk_flags": [
+    "high_risk"
+   ],
+   "evidence_references": [
+    "technical.c1",
+    "technical.c8",
+    "marketRisk.c2",
+    "news.c1"
+   ],
+   "tokens": {
+    "input": 3371,
+    "output": 256
+   },
+   "estimated_cost": null,
+   "cached": false,
+   "fidelity_ok": true,
+   "claim_ids_valid": true,
+   "latency_ms": 1912,
+   "input_data_hash": "531cbec952c1325c258703507fb15644",
+   "agents_used": [
+    "technical:completed",
+    "options:completed",
+    "riskScenario:completed",
+    "marketRisk:completed",
+    "fundamental:completed",
+    "news:completed"
+   ],
+   "repeat": 0
+  }
+ ]
+}
