@@ -1,7 +1,7 @@
 # Implementation status (report Table 4.2 matrix)
 
 Status values: **Built** (code + passing offline tests), **Partial**, **Planned**, **Not evaluated** (exists, no validated
-evidence of value). Evidence = file or command. Updated 2026-12-06. All research results are PRELIMINARY.
+evidence of value). Evidence = file or command. Updated 2026-12-08. All research results are PRELIMINARY.
 
 | Component | Status | Evidence |
 |---|---|---|
@@ -25,11 +25,11 @@ evidence of value). Evidence = file or command. Updated 2026-12-06. All research
 | S0, S0m (rules) | Built, evaluated (dev/val/test) | `results/scores_*.json` |
 | S1 (single LLM) | Evaluated on val (n=40) and test (n=120 stratified subsample) | `results/scores_*.json` |
 | S3q (multi-agent, quantitative inputs) | Evaluated on val (n=40) and test (n=120) | same |
-| S4-B (drop marketRisk) | **Partial**: val 40/40, test 75/120 | quota exhausted |
-| S4-C (no conflict reporting) | Evaluated on val (n=40); **test not run** | quota exhausted |
-| S2, S3 (full), S4-A | **Planned: forward test only**; runner/logger built and tested, no entries logged yet | `evaluation/forward_logger.js`, `forward_score.*` |
-| Non-determinism (3 repeats) | **Not run** (code ready) | quota |
-| Evidence support / unsupported-claim rate | **Not run**: judge, CSV export and metric scripts built and tested; no judgments produced (quota) | `evaluation/evidence.js`, `evidence_metrics.py` |
+| S4-B (drop marketRisk) | Evaluated on val (n=40) and test (n=120) | `docs/PROTOCOL_AMENDMENT.md` |
+| S4-C (no conflict reporting) | Evaluated on val (n=40) and test (n=120) | same |
+| S2, S3 (full), S3-nf, S4-A | **Predictions logged** for 9 stocks on 2026-12-07; **not scored** | `results/forward/` |
+| Non-determinism (3 repeats) | **Partial**: 30 test cases; direction changed in S1 6.7%, S3q 20% | `results/scores_test.json` |
+| Evidence support / unsupported-claim rate | **Partial**: automated judge, 15 of 40 validation cases | `docs/UPDATE_FOR_REPORT_PPT_PAPER.md` |
 | Human annotation of evidence | Planned | `results/evidence_annotation.csv` (after `export`) |
 | Historical options-chain analysis; evidence score | Planned / future scope | - |
 
@@ -43,5 +43,5 @@ no LLM system beat S0. The alignment score is not predictive (hit rate 0.29 on t
 The legacy S0 figures in `PROGRESS.md` (31.3% accuracy) used a different rule and overlapping daily dates.
 
 ## Blocks
-* Gemini free tier: 500 requests/day exhausted on 2026-12-06 (see `docs/LIMITATIONS.md`).
+* Gemini free-tier daily quota (see `docs/LIMITATIONS.md`) stopped evidence judging on 2026-12-07.
 * Original Synopsis/Report/Presentation PDFs not available; `docs/REPORT_UPDATES.md` is based on the brief.
