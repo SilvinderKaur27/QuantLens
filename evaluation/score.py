@@ -176,7 +176,9 @@ def main(argv=None):
     missing = [s for s in args.systems if s not in runs]
     if missing:
         out["notes"].append(f"Not run for this split (no run records): {', '.join(missing)}")
-    pairs = [("S0", "S1"), ("S0", "S3q"), ("S1", "S3q"), ("S3q", "S4-B"), ("S3q", "S4-C")]
+    pairs = [("S0", "S1"), ("S0", "S3q"), ("S1", "S3q"), ("S3q", "S4-B"), ("S3q", "S4-C"),
+             # forward test only (docs/PROTOCOL_AMENDMENT.md)
+             ("S1", "S2"), ("S2", "S3-nf"), ("S3-nf", "S3"), ("S3", "S4-A"), ("S3", "S4-B-fwd"), ("S3", "S4-C-fwd")]
     for a, b in pairs:
         if a in runs and b in runs:
             out["paired"][f"{a}->{b}"] = paired(runs[a], runs[b], labels, cfg)

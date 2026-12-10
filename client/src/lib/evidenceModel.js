@@ -52,6 +52,7 @@ export function resultRows(summary) {
     row("S1", `vs matched S0 ${score(acc("S0 (matched subsample)"))}`, diff(p, "S0->S1")),
     row("S3q", `vs S1 ${score(acc("S1"))}`, diff(p, "S1->S3q")),
     row("S4-B", s["S4-B"] ? `vs S3q \u00B7 n = ${fmtInt(s["S4-B"].n_cases)}${partial ? ", partial run" : ""}` : "Not run", diff(p, "S3q->S4-B")),
+    ...(s["S4-C"] ? [row("S4-C", `vs S3q \u00B7 n = ${fmtInt(s["S4-C"].n_cases)}`, diff(p, "S3q->S4-C"))] : []),
   ];
 }
 
@@ -117,8 +118,8 @@ export function notRun(summary) {
   if (!test["S4-C"]) items.push({ name: "S4-C test", note: "Validation only so far." });
   if (!((test.S1?.nondeterminism?.cases_with_repeats ?? 0) > 1)) items.push({ name: "Repeats", note: "Repeated runs for run-to-run variability were not completed." });
   const hasJudge = Object.values(test).some((s) => Object.keys(s).some((k) => /evidence_support|unsupported_claim/i.test(k)));
-  if (!hasJudge) items.push({ name: "Evidence judge", note: "Evidence support and unsupported-claim rates were not measured." });
-  items.push({ name: "Forward test", note: "S2, S3 and S4-A need news and fundamentals logged forward in time." });
+  if (!hasJudge) items.push({ name: "Evidence judge", note: "Not complete: only a partial automated check on validation cases exists, so no rates are shown here." });
+  if (!summary?.splits?.forward) items.push({ name: "Forward test", note: "S2, S3 and S4-A are scored only after their logged predictions mature. No scored results yet." });
   return items;
 }
 

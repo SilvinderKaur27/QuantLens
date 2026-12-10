@@ -17,9 +17,11 @@ test("forward logger saves timestamped entries with input hash before outcomes e
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "fwd-"));
   const analytics = fakeAnalytics();
   const llm = fakeLLM([llmReply]);
-  const opts = { tickers: ["RELIANCE.NS"], liveAnalytics: analytics, llm, outRoot: out, thresholds: { "RELIANCE.NS": 0.2 }, now: () => new Date("2026-12-05T11:00:00Z") };
+  const evidence = path.join(out, "evidence");
+  const opts = { tickers: ["RELIANCE.NS"], liveAnalytics: analytics, llm, outRoot: out, evidenceRoot: evidence, thresholds: { "RELIANCE.NS": 0.2 }, now: () => new Date("2026-12-05T11:00:00Z") };
   const written = await logForward(opts);
   assert.equal(written.length, 1);
+  for (const s of ["S2", "S3-nf"]) assert.ok(JSON.parse(fs.readFileSync(path.join(evidence, `${s}.jsonl`), "utf8").trim()).context, `${s} evidence saved`);
   const e = JSON.parse(fs.readFileSync(written[0], "utf8"));
   assert.equal(e.outcomes, null, "no outcome at logging time");
   assert.equal(e.decision_timestamp, "2026-12-05T11:00:00.000Z");
@@ -34,6 +36,13 @@ test("forward logger saves timestamped entries with input hash before outcomes e
   assert.equal((await logForward(opts)).length, 0);
   // all systems saw identical snapshots: the options endpoint was hit once
   assert.equal(analytics.calls.filter((c) => c.name === "options").length, 1);
+});
+
+test("forward logger does not save an entry when an LLM system fails, so it can be rerun", async () => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), "fwd-"));
+  const llm = { model: "x", available: () => true, generateJson: async () => { throw new Error("quota"); } };
+  const written = await logForward({ tickers: ["RELIANCE.NS"], liveAnalytics: fakeAnalytics(), llm, outRoot: out, thresholds: {} });
+  assert.equal(written.length, 0);
 });
 
 test("forward logger survives a failing ticker and still logs the others", async () => {
